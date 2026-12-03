@@ -276,9 +276,11 @@ struct IconButtonStyle: ButtonStyle {
     }
 }
 
-/// Anton is upright only, so lean it like the website does.
-struct Lean: ViewModifier {
-    func body(content: Content) -> some View {
-        content.transformEffect(CGAffineTransform(a: 1, b: 0, c: Theme.female ? 0 : -0.18, d: 1, tx: 0, ty: 0))
+/// Anton is upright only, so lean it like the website does, keeping its left edge in place.
+struct Lean: GeometryEffect {
+    var animatableData: CGFloat { get { 0 } set {} }
+    func effectValue(size: CGSize) -> ProjectionTransform {
+        let k: CGFloat = Theme.female ? 0 : -0.18
+        return ProjectionTransform(CGAffineTransform(a: 1, b: 0, c: k, d: 1, tx: -k * size.height, ty: 0))
     }
 }

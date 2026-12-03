@@ -157,15 +157,7 @@ struct HeroCard: View {
             : done >= planned ? "\(title) done · \(done) sets. Great work."
             : "\(title) in progress · \(done) of \(planned) sets"
 
-        ZStack(alignment: .topLeading) {
-            Text(title)
-                .font(.gwDisplay(118)).textCase(Theme.female ? nil : .uppercase)
-                .foregroundStyle(Theme.gold.opacity(0.10))
-                .lineLimit(1).fixedSize()
-                .modifier(Lean())
-                .offset(x: -20, y: 92)
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
+        VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(spacing: 0) {
@@ -194,7 +186,18 @@ struct HeroCard: View {
             .padding(.bottom, 54)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .clipped()
+        .background(alignment: .bottomLeading) {
+            Text(title)
+                .font(.gwDisplay(118)).textCase(Theme.female ? nil : .uppercase)
+                .foregroundStyle(Theme.gold.opacity(0.10))
+                .lineLimit(1).fixedSize()
+                .modifier(Lean())
+                .offset(x: -8, y: 40)
+                .frame(width: 10, alignment: .leading)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+        .clipShape(Rectangle())
         .card(tint: Theme.gold, padding: 18)
     }
 }
