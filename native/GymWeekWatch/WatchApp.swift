@@ -14,10 +14,7 @@ struct GymWeekWatchApp: App {
                 .environmentObject(model)
                 .environmentObject(workout)
                 .tint(Color(red: 1, green: 0.23, blue: 0.23))
-                .onAppear {
-                    model.activate()
-                    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
-                }
+                .onAppear { model.activate() }
         }
     }
 }
@@ -78,6 +75,7 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
         restTotal = TimeInterval(seconds)
         restEnds = Date().addingTimeInterval(restTotal)
         let c = UNUserNotificationCenter.current()
+        c.requestAuthorization(options: [.alert, .sound]) { _, _ in }
         c.removePendingNotificationRequests(withIdentifiers: ["watchRest"])
         let content = UNMutableNotificationContent()
         content.title = "Rest over"

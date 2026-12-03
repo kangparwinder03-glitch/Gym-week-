@@ -26,7 +26,7 @@ struct ProgressTab: View {
         let vol = thisWeek.reduce(0) { $0 + $1.volumeKg }
         return HStack(spacing: 12) {
             tile("\(thisWeek.count)", "workouts this week")
-            tile(store.show(vol), "\(store.unit) this week")
+            tile(Units.formatBig(Units.display(vol, unit: store.unit)), "\(store.unit) this week")
             tile("\(Coach.weekStreak(sessions: sessions))", "week streak")
         }
     }
@@ -141,7 +141,7 @@ struct SessionDetail: View {
         List {
             Section {
                 LabeledContent("Sets", value: "\(session.setCount)")
-                LabeledContent("Volume", value: "\(store.show(session.volumeKg)) \(store.unit)")
+                LabeledContent("Volume", value: "\(Units.formatBig(Units.display(session.volumeKg, unit: store.unit))) \(store.unit)")
                 if let e = session.end { LabeledContent("Time", value: "\(Int(e.timeIntervalSince(session.start) / 60)) min") }
             }
             ForEach(session.exercises) { e in

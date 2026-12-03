@@ -38,6 +38,8 @@ enum Units {
     static let lbPerKg = 2.20462
     static func display(_ kg: Double, unit: String) -> Double { unit == "lb" ? kg * lbPerKg : kg }
     static func toKg(_ v: Double, unit: String) -> Double { unit == "lb" ? v / lbPerKg : v }
+    /// Big totals such as weekly volume: "25,393".
+    static func formatBig(_ v: Double) -> String { Int(v.rounded()).formatted(.number.grouping(.automatic)) }
     static func format(_ v: Double) -> String {
         let r = (v * 10).rounded() / 10
         return r.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(r)) : String(format: "%.1f", r)

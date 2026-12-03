@@ -231,7 +231,7 @@ struct SessionSummary: View {
                 Text("Workout done").font(.largeTitle.weight(.black))
                 HStack(spacing: 24) {
                     big("\(session.setCount)", "sets")
-                    big(store.show(session.volumeKg), "\(store.unit) lifted")
+                    big(Units.formatBig(Units.display(session.volumeKg, unit: store.unit)), "\(store.unit) lifted")
                     big("\(Int((session.end ?? Date()).timeIntervalSince(session.start) / 60))", "min")
                 }
                 if session.savedToHealth {

@@ -60,7 +60,7 @@ jobs:
             xcrun simctl install "$PHONE" "build/Build/Products/Debug-iphonesimulator/Gym Week.app"
             shot() { n=$1; shift; xcrun simctl terminate "$PHONE" $BID 2>/dev/null || true; xcrun simctl launch "$PHONE" $BID "$@" >/dev/null; sleep 9; xcrun simctl io "$PHONE" screenshot "$OUT/phone_$n.png"; }
             shot 01_onboarding
-            shot 02_today -demoData YES -day 0
+            sleep 3; shot 02_today -demoData YES -day 0; sleep 2; shot 02_today -demoData YES -day 0
             shot 03_exercise -demoData YES -day 0 -openExercise YES
             shot 04_order -demoData YES -day 1 -showOrder YES
             shot 05_rest -demoData YES -day 0 -showRest YES
@@ -86,8 +86,12 @@ jobs:
           git config user.email "ci@users.noreply.github.com"
           mkdir -p "$RUNNER_TEMP/out" && cp "$RUNNER_TEMP"/*.txt "$RUNNER_TEMP/out/"
           echo "${GITHUB_SHA} ${{ matrix.os }}" > "$RUNNER_TEMP/out/commit.txt"
-          git checkout --orphan ci-logs-tmp
-          git rm -rf . -q
+          mkdir "$RUNNER_TEMP/report" && cd "$RUNNER_TEMP/report"
+          git init -q -b ci-logs-tmp
+          git remote add origin "$(git -C "$GITHUB_WORKSPACE" remote get-url origin)"
+          git config http.https://github.com/.extraheader "$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)"
+          git config user.name "Gym Week CI"
+          git config user.email "ci@users.noreply.github.com"
           cp "$RUNNER_TEMP/out/"* .
           git add -A .
           git commit -qm "Build report for ${GITHUB_SHA}"
