@@ -96,8 +96,12 @@ enum Coach {
                 let info = ExerciseLibrary.shared.info(e.name)
                 let n = Double(e.sets.count)
                 totals[info.group, default: 0] += n
-                let helperGroups = Set(info.secondary.compactMap { muscleGroup[$0] ?? (ExerciseLibrary.groups.contains { g in g.0 == $0 } ? $0 : nil) })
-                    .subtracting([info.group])
+                var helperGroups = Set<String>()
+                for m in info.secondary {
+                    if let g = muscleGroup[m] { helperGroups.insert(g) }
+                    else if ExerciseLibrary.groups.contains(where: { $0.0 == m }) { helperGroups.insert(m) }
+                }
+                helperGroups.remove(info.group)
                 for g in helperGroups { totals[g, default: 0] += n * 0.5 }
             }
         }
