@@ -6,7 +6,8 @@ enum DemoData {
 
     static func make() -> AppData {
         var d = AppData()
-        d.profile.name = "Sam"
+        d.profile.name = UserDefaults.standard.string(forKey: "sex") == "f" ? "Priya" : "Sam"
+        d.profile.sex = UserDefaults.standard.string(forKey: "sex") ?? "m"
         d.profile.onboarded = true
         d.profile.heightCm = 180
         d.plan = Templates.plan(daysPerWeek: 4)

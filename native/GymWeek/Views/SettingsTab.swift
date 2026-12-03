@@ -3,6 +3,7 @@ import UniformTypeIdentifiers
 
 struct SettingsTab: View {
     @EnvironmentObject var store: Store
+    @Environment(\.dismiss) var dismiss
     @State private var importing = false
     @State private var message = ""
     @State private var confirmReset = false
@@ -12,7 +13,7 @@ struct SettingsTab: View {
         Form {
             Section("Profile") {
                 TextField("Name", text: $store.data.profile.name)
-                Picker("Plan style", selection: $store.data.profile.sex) {
+                Picker("Version", selection: $store.data.profile.sex) {
                     Text("Men's").tag("m")
                     Text("Women's").tag("f")
                 }
@@ -79,7 +80,7 @@ struct SettingsTab: View {
                 Text("Everything is stored on this phone. Make a backup now and then and keep it in Files or iCloud Drive.")
             }
 
-            if !message.isEmpty { Section { Text(message).font(.footnote) } }
+            if !message.isEmpty { Section { Text(message).font(.gw(13)) } }
 
             Section {
                 Button("Start again from scratch", role: .destructive) { confirmReset = true }
@@ -90,7 +91,9 @@ struct SettingsTab: View {
                 Link("Privacy policy", destination: URL(string: "https://kangparwinder03-glitch.github.io/Gym-week-/privacy.html")!)
             }
         }
-        .navigationTitle("You")
+        .gwScreen()
+        .navigationTitle("Settings")
+        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { r in
             if case .success(let url) = r { message = store.importFile(url) ? "Backup restored." : "That file isn't a Gym Week backup." }
         }

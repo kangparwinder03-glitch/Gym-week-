@@ -19,6 +19,7 @@
 	<key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
 	<key>NSHealthShareUsageDescription</key><string>Gym Week reads your body weight and workout heart rate so your progress and coaching stay accurate.</string>
 	<key>NSHealthUpdateUsageDescription</key><string>Gym Week saves your finished workouts and body-weight entries to Apple Health.</string>
+	<key>UIAppFonts</key><array><string>Anton-Regular.ttf</string><string>Barlow-Regular.ttf</string><string>Barlow-Medium.ttf</string><string>Barlow-SemiBold.ttf</string><string>Barlow-Bold.ttf</string><string>BarlowCondensed-SemiBold.ttf</string><string>BarlowCondensed-Bold.ttf</string><string>BarlowCondensed-ExtraBoldItalic.ttf</string><string>BarlowCondensed-BlackItalic.ttf</string><string>PlayfairDisplay-BlackItalic.ttf</string></array>
 	<key>UIFileSharingEnabled</key><true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key><false/>
 </dict>

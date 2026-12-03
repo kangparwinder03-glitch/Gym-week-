@@ -5,31 +5,41 @@ struct PlanView: View {
     @State private var showTemplates = false
 
     var body: some View {
-        List {
-            Section {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                GWHeader()
+                GWTitle(text: "Your week")
+                Text("Tap a day to change its exercises, use a ready-made routine, or sort it into the best order.")
+                    .font(.gw(15)).foregroundStyle(Theme.muted)
                 ForEach(0..<7, id: \.self) { i in
                     let d = store.planDay(i)
                     NavigationLink { DayEditorView(dayIndex: i) } label: {
-                        HStack(spacing: 12) {
-                            Text(dayNamesShort[i]).font(.subheadline.weight(.bold)).foregroundStyle(Theme.muted).frame(width: 40, alignment: .leading)
+                        HStack(spacing: 14) {
+                            PlateView(color: Theme.dayColor(d), fill: d.isRest ? 0 : 1, rest: d.isRest, selected: false).frame(width: 44, height: 44)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(d.isRest ? "Rest" : d.title).font(.headline).foregroundStyle(d.isRest ? Theme.muted : .primary)
+                                Text(dayNamesLong[i].uppercased()).font(.gwLabel(12)).tracking(1.3).foregroundStyle(Theme.muted)
+                                Text(d.isRest ? "Rest" : d.title).font(.gwTitle(22)).textCase(Theme.female ? nil : .uppercase)
+                                    .foregroundStyle(d.isRest ? Theme.muted : Theme.ink)
                                 if !d.isRest {
-                                    Text(d.exercises.map(\.name).prefix(3).joined(separator: ", ") + (d.exercises.count > 3 ? " +\(d.exercises.count - 3)" : ""))
-                                        .font(.caption).foregroundStyle(Theme.muted).lineLimit(1)
+                                    Text(d.exercises.map(\.name).prefix(3).joined(separator: " · ") + (d.exercises.count > 3 ? " +\(d.exercises.count - 3)" : ""))
+                                        .font(.gw(13)).foregroundStyle(Theme.muted).lineLimit(1)
                                 }
                             }
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundStyle(Theme.muted)
                         }
+                        .card(tint: d.isRest ? nil : Theme.dayColor(d), padding: 14)
                     }
+                    .buttonStyle(.plain)
                 }
-            } header: { Text("Your week") } footer: {
-                Text("Tap a day to change its exercises, use a ready-made routine, or sort it into the best order.")
-            }
-            Section {
                 Button { showTemplates = true } label: { Label("Start a new weekly plan", systemImage: "wand.and.stars") }
+                    .buttonStyle(BigButtonStyle(filled: false))
             }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 30)
         }
-        .navigationTitle("Plan")
+        .gwScreen()
+        .toolbar(.hidden, for: .navigationBar)
         .confirmationDialog("New weekly plan", isPresented: $showTemplates, titleVisibility: .visible) {
             ForEach([2, 3, 4, 5, 6], id: \.self) { n in
                 Button("\(n) days a week") { store.data.plan = Templates.plan(daysPerWeek: n, sex: store.data.profile.sex) }
@@ -59,7 +69,7 @@ struct DayEditorView: View {
                 Section {
                     ForEach($day.exercises) { $p in
                         VStack(alignment: .leading, spacing: 6) {
-                            Text(p.name).font(.headline)
+                            Text(p.name).font(.gw(17, .semibold))
                             HStack {
                                 Stepper("\(p.sets) sets", value: $p.sets, in: 1...10).fixedSize()
                                 Spacer()
@@ -69,7 +79,7 @@ struct DayEditorView: View {
                                     }
                                 }
                             }
-                            .font(.subheadline)
+                            .font(.gw(15))
                         }
                     }
                     .onDelete { day.exercises.remove(atOffsets: $0) }
@@ -86,6 +96,7 @@ struct DayEditorView: View {
             }
         }
         .environment(\.editMode, .constant(.active))
+        .gwScreen()
         .navigationTitle(day.isRest ? "Rest" : (day.title.isEmpty ? "Workout" : day.title))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { save(); dismiss() } } }
@@ -134,21 +145,23 @@ struct SmartOrderSheet: View {
                         ForEach(OrderStyle.allCases) { Text($0.label).tag($0) }
                     }
                     .pickerStyle(.segmented)
-                    Text(style.about).font(.footnote).foregroundStyle(Theme.muted)
+                    Text(style.about).font(.gw(13)).foregroundStyle(Theme.muted)
                 }
                 Section("Suggested order") {
                     ForEach(Array(ordered.enumerated()), id: \.element.id) { i, item in
                         HStack(alignment: .top, spacing: 12) {
-                            Text("\(i + 1)").font(.title3.weight(.black)).foregroundStyle(Theme.accent).frame(width: 26)
+                            Text("\(i + 1)").font(.gwButton(18)).foregroundStyle(.white)
+                                .frame(width: 30, height: 30).background(Circle().fill(Theme.gradient))
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(item.exercise.name).font(.headline)
-                                Text(item.reason).font(.footnote).foregroundStyle(Theme.muted)
+                                Text(item.exercise.name).font(.gwTitle(19)).textCase(Theme.female ? nil : .uppercase)
+                                Text(item.reason).font(.gw(14)).foregroundStyle(Theme.muted)
                             }
                         }
                         .padding(.vertical, 2)
                     }
                 }
             }
+            .gwScreen()
             .navigationTitle("Sort my workout")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -203,13 +216,14 @@ struct LibraryPicker: View {
                             Circle().fill(Theme.groupColor(e.group)).frame(width: 10, height: 10)
                             VStack(alignment: .leading) {
                                 Text(e.name).foregroundStyle(.primary)
-                                Text("\(ExerciseLibrary.groupName(e.group)) · \(e.equipment)").font(.caption).foregroundStyle(Theme.muted)
+                                Text("\(ExerciseLibrary.groupName(e.group)) · \(e.equipment)").font(.gw(12)).foregroundStyle(Theme.muted)
                             }
                         }
                     }
                 }
                 Button { showCustom = true } label: { Label(query.isEmpty ? "Create your own exercise" : "Create “\(query)”", systemImage: "plus.circle") }
             }
+            .gwScreen()
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search 200 exercises")
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
@@ -222,9 +236,9 @@ struct LibraryPicker: View {
 
     private func chip(_ id: String, _ label: String) -> some View {
         Button(label) { group = id }
-            .font(.subheadline.weight(.semibold))
+            .font(.gw(15, .semibold))
             .padding(.horizontal, 12).padding(.vertical, 6)
-            .background(group == id ? Theme.accent : Theme.card2, in: Capsule())
+            .background(group == id ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.card2), in: Capsule())
             .foregroundStyle(.white)
             .buttonStyle(.plain)
     }
@@ -250,6 +264,7 @@ struct CustomExerciseForm: View {
                 }
                 Toggle("Works several muscles (like a press or row)", isOn: $compound)
             }
+            .gwScreen()
             .navigationTitle("Your exercise")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
@@ -280,19 +295,101 @@ struct RoutinePicker: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack {
-                            Text(r.title).font(.headline).foregroundStyle(.primary)
+                            Text(r.title).font(.gw(17, .semibold)).foregroundStyle(.primary)
                             Spacer()
-                            Text(r.level).font(.caption).foregroundStyle(Theme.muted)
+                            Text(r.level).font(.gw(12)).foregroundStyle(Theme.muted)
                         }
-                        Text(r.about).font(.footnote).foregroundStyle(Theme.muted)
-                        Text(r.items.map(\.name).joined(separator: " · ")).font(.caption2).foregroundStyle(Theme.accent).lineLimit(2)
+                        Text(r.about).font(.gw(13)).foregroundStyle(Theme.muted)
+                        Text(r.items.map(\.name).joined(separator: " · ")).font(.gw(11)).foregroundStyle(Theme.accent).lineLimit(2)
                     }
                     .padding(.vertical, 4)
                 }
             }
+            .gwScreen()
             .navigationTitle("Ready-made routines")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
         }
+    }
+}
+
+
+/// Search button in the header: browse every exercise and read how to do it.
+struct LibraryBrowser: View {
+    @Environment(\.dismiss) var dismiss
+    @State private var query = ""
+
+    var body: some View {
+        let all = ExerciseLibrary.shared.all
+        let filtered = query.isEmpty ? all : all.filter { $0.name.localizedCaseInsensitiveContains(query) || ExerciseLibrary.groupName($0.group).localizedCaseInsensitiveContains(query) }
+        List {
+            ForEach(ExerciseLibrary.groups, id: \.0) { g in
+                let items = filtered.filter { $0.group == g.0 }
+                if !items.isEmpty {
+                    Section(g.1) {
+                        ForEach(items) { e in
+                            NavigationLink { ExerciseInfoView(info: e) } label: {
+                                HStack(spacing: 12) {
+                                    ExerciseIcon(group: e.group, equipment: e.equipment, size: 38)
+                                    VStack(alignment: .leading, spacing: 1) {
+                                        Text(e.name).font(.gw(16, .semibold))
+                                        Text(e.equipment.capitalized).font(.gw(13)).foregroundStyle(Theme.muted)
+                                    }
+                                }
+                            }
+                            .listRowBackground(Theme.card)
+                        }
+                    }
+                }
+            }
+        }
+        .gwScreen()
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search 200 exercises")
+        .navigationTitle("Exercises")
+        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+    }
+}
+
+struct ExerciseInfoView: View {
+    let info: LibraryExercise
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(spacing: 14) {
+                    ExerciseIcon(group: info.group, equipment: info.equipment, size: 60)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(info.name).font(.gwTitle(26)).textCase(Theme.female ? nil : .uppercase)
+                        Text("\(ExerciseLibrary.groupName(info.group)) · \(info.equipment.capitalized) · \(info.sets) × \(info.repLo)–\(info.repHi)")
+                            .font(.gw(13, .semibold)).foregroundStyle(Theme.groupColor(info.group))
+                    }
+                }
+                VStack(alignment: .leading, spacing: 12) {
+                    GWLabel("How to")
+                    if info.steps.isEmpty { Text("No how-to steps for this one yet.").foregroundStyle(Theme.muted) }
+                    ForEach(Array(info.steps.enumerated()), id: \.offset) { i, s in
+                        HStack(alignment: .top, spacing: 12) {
+                            Text("\(i + 1)").font(.gwButton(18)).foregroundStyle(.white).frame(width: 28, height: 28).background(Circle().fill(Theme.gradient))
+                            Text(s).font(.gw(16))
+                        }
+                    }
+                }
+                .card()
+                if !info.primary.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        GWLabel("Muscles")
+                        Text("Works: " + info.primary.map(ExerciseLibrary.muscleName).joined(separator: ", ")).font(.gw(16, .semibold))
+                        if !info.secondary.isEmpty {
+                            Text("Helpers: " + info.secondary.map(ExerciseLibrary.muscleName).joined(separator: ", ")).font(.gw(15)).foregroundStyle(Theme.muted)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .card(tint: Theme.groupColor(info.group))
+                }
+            }
+            .padding(16)
+        }
+        .gwScreen()
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

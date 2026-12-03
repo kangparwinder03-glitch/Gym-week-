@@ -38,22 +38,22 @@ struct OnboardingView: View {
             .padding(24)
             .disabled(page == 1 && name.trimmingCharacters(in: .whitespaces).isEmpty)
         }
-        .background(Theme.bg.ignoresSafeArea())
+        .background(GWBackground())
     }
 
     private var welcome: some View {
         VStack(alignment: .leading, spacing: 18) {
             Spacer()
-            Image(systemName: "dumbbell.fill").font(.system(size: 54)).foregroundStyle(Theme.gradient)
-            Text("Gym Week").font(.system(size: 52, weight: .black, design: .rounded))
+            Image(systemName: "dumbbell.fill").font(.system(size: 54)).foregroundStyle(Theme.gradient).shadow(color: Theme.accent.opacity(0.7), radius: 16)
+            Text(Theme.female ? "Gym Week" : "GYM WEEK").font(.gwTitle(64)).shadow(color: Theme.hot.opacity(0.55), radius: 16)
             Text("Plan your week, log every set in seconds, and get a target for every lift so you keep getting stronger.")
-                .font(.title3).foregroundStyle(Theme.muted)
+                .font(.gw(20)).foregroundStyle(Theme.muted)
             VStack(alignment: .leading, spacing: 10) {
                 Label("Targets that move up as you do", systemImage: "arrow.up.right")
                 Label("Rest timer on your iPhone and Apple Watch", systemImage: "applewatch")
                 Label("Saves to Apple Health", systemImage: "heart.fill")
             }
-            .font(.headline)
+            .font(.gw(17, .semibold))
             Spacer()
         }
         .padding(24)
@@ -61,17 +61,17 @@ struct OnboardingView: View {
 
     private var about: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("What should we call you?").font(.largeTitle.weight(.black))
+            Text("What should we call you?").font(.gwTitle(40)).textCase(Theme.female ? nil : .uppercase)
             TextField("Your name", text: $name).focused($nameFocus)
-                .font(.title2.weight(.semibold)).padding(16).background(Theme.card2, in: RoundedRectangle(cornerRadius: 16))
+                .font(.gw(22, .semibold)).padding(16).well()
                 .textContentType(.givenName).submitLabel(.next)
-            Text("Plans for").font(.headline).padding(.top, 8)
-            Picker("Plans for", selection: $sex) {
+            Text("Plans for").font(.gw(17, .semibold)).padding(.top, 8)
+            Picker("Plans for", selection: Binding(get: { sex }, set: { sex = $0; Theme.female = $0 == "f"; store.data.profile.sex = $0 })) {
                 Text("Men").tag("m")
                 Text("Women").tag("f")
             }
             .pickerStyle(.segmented)
-            Text("Women's plans put more focus on glutes and legs. You can change every exercise later.").font(.footnote).foregroundStyle(Theme.muted)
+            Text("Women's plans put more focus on glutes and legs. You can change every exercise later.").font(.gw(13)).foregroundStyle(Theme.muted)
             Spacer()
         }
         .padding(24)
@@ -80,22 +80,22 @@ struct OnboardingView: View {
 
     private var body2: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("About you").font(.largeTitle.weight(.black))
+            Text("About you").font(.gwTitle(40)).textCase(Theme.female ? nil : .uppercase)
             Picker("Units", selection: $unit) {
                 Text("kg").tag("kg")
                 Text("lb").tag("lb")
             }
             .pickerStyle(.segmented)
             VStack(alignment: .leading) {
-                Text("Height: \(Int(height)) cm (\(Int(height / 30.48))′\(Int((height / 2.54).truncatingRemainder(dividingBy: 12)))″)").font(.headline)
+                Text("Height: \(Int(height)) cm (\(Int(height / 30.48))′\(Int((height / 2.54).truncatingRemainder(dividingBy: 12)))″)").font(.gw(17, .semibold))
                 Slider(value: $height, in: 140...210, step: 1)
             }
             HStack {
                 TextField("Body weight (optional)", text: $weight).keyboardType(.decimalPad)
-                    .font(.title3).padding(14).background(Theme.card2, in: RoundedRectangle(cornerRadius: 14))
+                    .font(.gw(20)).padding(14).well()
                 Text(unit).foregroundStyle(Theme.muted)
             }
-            Text("Used for your BMI and progress. It stays on your phone.").font(.footnote).foregroundStyle(Theme.muted)
+            Text("Used for your BMI and progress. It stays on your phone.").font(.gw(13)).foregroundStyle(Theme.muted)
             Spacer()
         }
         .padding(24)
@@ -103,8 +103,8 @@ struct OnboardingView: View {
 
     private var plan: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("Your plan").font(.largeTitle.weight(.black))
-            Text("Main goal").font(.headline)
+            Text("Your plan").font(.gwTitle(40)).textCase(Theme.female ? nil : .uppercase)
+            Text("Main goal").font(.gw(17, .semibold))
             ForEach(Goal.allCases) { g in
                 Button { goal = g } label: {
                     HStack {
@@ -114,15 +114,16 @@ struct OnboardingView: View {
                     }
                     .padding(14)
                     .background(goal == g ? Theme.accent.opacity(0.15) : Theme.card2, in: RoundedRectangle(cornerRadius: 14))
+                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(goal == g ? Theme.accent : Color.white.opacity(0.06)))
                 }
                 .buttonStyle(.plain)
             }
-            Text("Days a week: \(days)").font(.headline).padding(.top, 6)
+            Text("Days a week: \(days)").font(.gw(17, .semibold)).padding(.top, 6)
             Picker("Days a week", selection: $days) {
                 ForEach(2...6, id: \.self) { Text("\($0)").tag($0) }
             }
             .pickerStyle(.segmented)
-            Text(daysAbout).font(.footnote).foregroundStyle(Theme.muted)
+            Text(daysAbout).font(.gw(13)).foregroundStyle(Theme.muted)
             Spacer()
         }
         .padding(24)
