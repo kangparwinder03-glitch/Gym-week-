@@ -86,7 +86,9 @@ enum Coach {
                 totals[info.group, default: 0] += Double(e.sets.count)
             }
         }
-        return ExerciseLibrary.groups.map { ($0.0, totals[$0.0] ?? 0) }.filter { $0.0 != "other" }
+        var out: [(group: String, sets: Double)] = []
+        for g in ExerciseLibrary.groups where g.0 != "other" { out.append((group: g.0, sets: totals[g.0] ?? 0)) }
+        return out
     }
 
     static func volumeAdvice(_ sets: Double) -> String {

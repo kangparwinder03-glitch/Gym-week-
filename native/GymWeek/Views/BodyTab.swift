@@ -112,7 +112,7 @@ struct BodyTab: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("HISTORY").font(.caption.weight(.heavy)).tracking(1.5).foregroundStyle(Theme.muted)
             if store.data.weights.isEmpty { Text("No weigh-ins yet.").foregroundStyle(Theme.muted) }
-            ForEach(store.data.weights.reversed().prefix(20)) { e in
+            ForEach(Array(store.data.weights.reversed().prefix(20))) { e in
                 HStack {
                     Text(e.date.formatted(.dateTime.weekday(.abbreviated).day().month()))
                     Spacer()

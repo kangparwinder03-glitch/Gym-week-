@@ -29,10 +29,13 @@ struct SettingsTab: View {
                 HStack {
                     Text("Target weight")
                     Spacer()
-                    TextField("optional", value: Binding(
-                        get: { store.data.profile.targetWeightKg.map { (Units.display($0, unit: store.unit) * 10).rounded() / 10 } },
-                        set: { store.data.profile.targetWeightKg = $0.map { Units.toKg($0, unit: store.unit) } }
-                    ), format: .number).keyboardType(.decimalPad).multilineTextAlignment(.trailing).frame(width: 90)
+                    TextField("optional", text: Binding(
+                        get: { store.data.profile.targetWeightKg.map { Units.format(Units.display($0, unit: store.unit)) } ?? "" },
+                        set: { t in
+                            let v = Double(t.replacingOccurrences(of: ",", with: "."))
+                            store.data.profile.targetWeightKg = (v ?? 0) > 20 ? Units.toKg(v!, unit: store.unit) : nil
+                        }
+                    )).keyboardType(.decimalPad).multilineTextAlignment(.trailing).frame(width: 90)
                     Text(store.unit).foregroundStyle(Theme.muted)
                 }
             }
