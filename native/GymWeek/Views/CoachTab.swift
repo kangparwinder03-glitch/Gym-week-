@@ -36,7 +36,7 @@ struct CoachTab: View {
     private func muscleSets(_ rows: [(group: String, sets: Double)]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                GWLabel("Sets per muscle")
+                GWLabel("Sets per muscle · helpers count ½")
                 Spacer()
                 Text("10–20 grows").font(.gwLabel(12)).foregroundStyle(Theme.good)
             }
@@ -46,7 +46,7 @@ struct CoachTab: View {
                         Text(ExerciseLibrary.groupName(r.group)).font(.gw(16, .semibold))
                         Spacer()
                         Text(Coach.volumeAdvice(r.sets)).font(.gw(13)).foregroundStyle(r.sets >= 10 && r.sets <= 20 ? Theme.good : Theme.muted)
-                        Text("\(Int(r.sets))").font(.gwNumber(18)).frame(width: 30, alignment: .trailing)
+                        Text(Units.format(r.sets)).font(.gwNumber(18)).frame(width: 36, alignment: .trailing)
                     }
                     GeometryReader { g in
                         ZStack(alignment: .leading) {

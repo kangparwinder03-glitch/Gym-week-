@@ -14,8 +14,10 @@ struct LibraryExercise: Codable, Identifiable, Hashable {
     var rest: Int              // seconds
     var equipment: String      // machine, cable, barbell, dumbbell, smith, bodyweight, other
     var steps: [String]
+    /// Set for your own exercises; built-in ones work it out from their helper muscles.
+    var compound: Bool? = nil
 
-    var isCompound: Bool { secondary.count >= 2 }
+    var isCompound: Bool { compound ?? (secondary.count >= 2) }
     var isFreeWeight: Bool { ["barbell", "dumbbell", "smith"].contains(equipment) }
     /// The smallest sensible weight jump for this kind of equipment, in kg.
     var increment: Double {

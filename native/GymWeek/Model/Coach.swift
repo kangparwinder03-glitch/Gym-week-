@@ -76,14 +76,29 @@ enum Coach {
 
     // MARK: Weekly volume
 
-    /// Hard sets per muscle group this week (main muscles count 1, helpers count half).
+    /// Which muscle group each helper muscle belongs to.
+    static let muscleGroup: [String: String] = [
+        "chest": "chest", "upperChest": "chest", "serratus": "chest",
+        "lats": "back", "traps": "back", "rhomboids": "back", "lowerBack": "back",
+        "frontDelt": "shoulders", "sideDelt": "shoulders", "rearDelt": "shoulders", "rotator": "shoulders",
+        "biceps": "biceps", "triceps": "triceps", "forearms": "forearms",
+        "quads": "quads", "hams": "hams", "glutes": "glutes", "adductors": "glutes",
+        "calves": "calves", "shins": "calves", "abs": "abs", "obliques": "abs"
+    ]
+
+    /// Hard sets per muscle group this week: the exercise's own group counts 1 per set,
+    /// each other group it uses as a helper counts half.
     static func weeklySets(sessions: [Session], weekOf date: Date = Date()) -> [(group: String, sets: Double)] {
         let start = date.weekStart, end = start.adding(days: 7)
         var totals: [String: Double] = [:]
         for s in sessions where s.day >= start && s.day < end {
             for e in s.exercises {
                 let info = ExerciseLibrary.shared.info(e.name)
-                totals[info.group, default: 0] += Double(e.sets.count)
+                let n = Double(e.sets.count)
+                totals[info.group, default: 0] += n
+                let helperGroups = Set(info.secondary.compactMap { muscleGroup[$0] ?? (ExerciseLibrary.groups.contains { g in g.0 == $0 } ? $0 : nil) })
+                    .subtracting([info.group])
+                for g in helperGroups { totals[g, default: 0] += n * 0.5 }
             }
         }
         var out: [(group: String, sets: Double)] = []

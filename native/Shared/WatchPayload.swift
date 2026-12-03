@@ -18,6 +18,7 @@ struct WatchExercise: Codable, Equatable, Identifiable, Hashable {
     var targetKg: Double?     // always kg; the Watch converts for display
     var targetReps: Int?
     var lastSummary: String   // e.g. "60 kg × 10, 10, 9"
+    var restSeconds: Int? = nil   // this exercise's own rest; falls back to the day's default
 }
 
 /// What the Watch sends back when you log a set on your wrist.

@@ -68,7 +68,8 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
             s.transferUserInfo(msg)
         }
         WKInterfaceDevice.current().play(.success)
-        startRest(seconds: today?.restSeconds ?? 120, next: exercise)
+        let rest = today?.exercises.first { $0.name == exercise }?.restSeconds ?? today?.restSeconds ?? 120
+        startRest(seconds: rest, next: exercise)
     }
 
     func startRest(seconds: Int, next: String) {

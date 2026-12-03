@@ -251,6 +251,7 @@ struct CustomExerciseForm: View {
     @State private var group = "chest"
     @State private var equipment = "machine"
     @State private var compound = false
+    @State private var helpers: Set<String> = []
 
     var body: some View {
         NavigationStack {
@@ -263,6 +264,14 @@ struct CustomExerciseForm: View {
                     ForEach(["machine", "cable", "barbell", "dumbbell", "smith", "bodyweight", "other"], id: \.self) { Text($0.capitalized).tag($0) }
                 }
                 Toggle("Works several muscles (like a press or row)", isOn: $compound)
+                if compound {
+                    Section {
+                        ForEach(ExerciseLibrary.groups.filter { $0.0 != "other" && $0.0 != group }, id: \.0) { g in
+                            Toggle(g.1, isOn: Binding(get: { helpers.contains(g.0) },
+                                                      set: { on in if on { helpers.insert(g.0) } else { helpers.remove(g.0) } }))
+                        }
+                    } header: { Text("Helper muscles") } footer: { Text("Optional. Helpers count as half a set each on the Coach tab.") }
+                }
             }
             .gwScreen()
             .navigationTitle("Your exercise")
@@ -271,9 +280,9 @@ struct CustomExerciseForm: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         let n = name.trimmingCharacters(in: .whitespaces)
-                        onSave(LibraryExercise(name: n, group: group, primary: [group], secondary: compound ? ["helper1", "helper2"] : [],
+                        onSave(LibraryExercise(name: n, group: group, primary: [group], secondary: helpers.sorted().filter { $0 != group },
                                                sets: 3, repLo: compound ? 6 : 10, repHi: compound ? 10 : 15, rest: compound ? 150 : 90,
-                                               equipment: equipment, steps: []))
+                                               equipment: equipment, steps: [], compound: compound))
                         dismiss()
                     }
                     .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)

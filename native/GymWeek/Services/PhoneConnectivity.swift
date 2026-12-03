@@ -37,7 +37,8 @@ final class PhoneConnectivity: NSObject, WCSessionDelegate {
                 summary = "\(store.show(kg)) \(store.unit) × " + log.sets.filter { $0.kg == kg }.map { String($0.reps) }.joined(separator: ", ")
             }
             return WatchExercise(name: name, setsPlanned: planned, setsDone: store.sets(for: name, on: today).count,
-                                 targetKg: t?.kg, targetReps: t?.reps ?? lo, lastSummary: summary)
+                                 targetKg: t?.kg, targetReps: t?.reps ?? lo, lastSummary: summary,
+                                 restSeconds: info.rest > 0 ? info.rest : store.data.profile.restSeconds)
         }
         return WatchToday(dayTitle: pd.isRest && ex.isEmpty ? "Rest day" : pd.title, isRest: pd.isRest && ex.isEmpty,
                           unit: store.unit, restSeconds: store.data.profile.restSeconds, exercises: ex, updated: Date())

@@ -33,6 +33,10 @@ final class Store: ObservableObject {
         } else {
             data = AppData()
         }
+        for i in data.customExercises.indices where data.customExercises[i].secondary.contains("helper1") {
+            data.customExercises[i].secondary.removeAll { $0 == "helper1" || $0 == "helper2" }
+            data.customExercises[i].compound = true
+        }
         if DemoData.requested { data = DemoData.make() }
         if UserDefaults.standard.object(forKey: "day") != nil { selectedDay = UserDefaults.standard.integer(forKey: "day") }
         ExerciseLibrary.shared.custom = data.customExercises
