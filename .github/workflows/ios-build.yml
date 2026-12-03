@@ -1,0 +1,54 @@
+name: iOS build check
+
+on:
+  push:
+    branches: [main]
+    paths: ["native/**", ".github/workflows/ios-build.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Make the Xcode project
+        working-directory: native
+        run: xcodegen generate
+
+      - name: Build iPhone and Watch apps (simulator, no signing)
+        working-directory: native
+        run: |
+          xcodebuild -version | tee "$RUNNER_TEMP/xcode.txt"
+          set +e
+          xcodebuild -project GymWeek.xcodeproj -scheme GymWeek -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build.log" 2>&1
+          echo $? > "$RUNNER_TEMP/status.txt"
+          grep -E "error:|fatal error" "$RUNNER_TEMP/build.log" | sort -u > "$RUNNER_TEMP/errors.txt"
+          grep -E "warning:" "$RUNNER_TEMP/build.log" | grep -v "appintents" | sort -u | head -150 > "$RUNNER_TEMP/warnings.txt"
+          tail -120 "$RUNNER_TEMP/build.log" > "$RUNNER_TEMP/tail.txt"
+          cat "$RUNNER_TEMP/errors.txt" | head -80
+          exit 0
+
+      - name: Save the build report to the ci-logs branch
+        run: |
+          git config user.name "Gym Week CI"
+          git config user.email "ci@users.noreply.github.com"
+          mkdir -p "$RUNNER_TEMP/out" && cp "$RUNNER_TEMP"/*.txt "$RUNNER_TEMP/out/"
+          echo "${GITHUB_SHA}" > "$RUNNER_TEMP/out/commit.txt"
+          git checkout --orphan ci-logs-tmp
+          git rm -rf . -q
+          cp "$RUNNER_TEMP/out/"*.txt .
+          git add *.txt
+          git commit -qm "Build report for ${GITHUB_SHA}"
+          git push -f origin HEAD:ci-logs
+
+      - name: Fail if the build failed
+        run: test "$(cat $RUNNER_TEMP/status.txt)" = "0"

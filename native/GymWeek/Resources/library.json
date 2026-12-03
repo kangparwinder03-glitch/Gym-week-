@@ -1,0 +1,5368 @@
+{
+"exercises": [
+{
+"name": "Chest press",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"frontDelt",
+"triceps"
+],
+"sets": 3,
+"repLo": 6,
+"repHi": 10,
+"rest": 150,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Incline press",
+"group": "chest",
+"primary": [
+"upperChest"
+],
+"secondary": [
+"chest",
+"frontDelt",
+"triceps"
+],
+"sets": 2,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Decline chest press",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"triceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "machine",
+"steps": [
+"Set the seat so the handles line up with your lower chest.",
+"Pull your shoulder blades back and down before you push.",
+"Press down and out without locking your elbows hard.",
+"Take 2 seconds on the way back until you feel a stretch across your chest."
+]
+},
+{
+"name": "Chest flies",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"frontDelt"
+],
+"sets": 2,
+"repLo": 12,
+"repHi": 15,
+"rest": 90,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Pec deck",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"frontDelt"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "machine",
+"steps": [
+"Set the seat so the handles are level with the middle of your chest.",
+"Keep a slight bend in your elbows and your shoulders pinned back.",
+"Squeeze the handles together and hold for a second in the middle.",
+"Open back up slowly until you feel a chest stretch, not a shoulder pinch."
+]
+},
+{
+"name": "Cable crossover",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"frontDelt"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 75,
+"equipment": "cable",
+"steps": [
+"Set both pulleys high and take one step forward into a split stance.",
+"Lean slightly forward with a soft bend in your elbows.",
+"Bring your hands together in a hugging arc down towards your hips.",
+"Let your arms open slowly until you feel a stretch, then repeat."
+]
+},
+{
+"name": "Low-to-high cable fly",
+"group": "chest",
+"primary": [
+"upperChest"
+],
+"secondary": [
+"frontDelt"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Set both pulleys at the bottom and stand in the middle with a split stance.",
+"Keep a soft bend in your elbows and your chest up.",
+"Sweep your hands up and together to chin height, squeezing your upper chest.",
+"Lower slowly back to your sides without letting your shoulders roll forward."
+]
+},
+{
+"name": "High-to-low cable fly",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"frontDelt"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Set both pulleys at the top and step forward into a split stance.",
+"Lean forward slightly with a soft bend in your elbows.",
+"Sweep your hands down and together in front of your hips.",
+"Return slowly until you feel a stretch across your chest."
+]
+},
+{
+"name": "Single-arm cable press",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"frontDelt",
+"triceps",
+"obliques"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Set the pulley at chest height and stand facing away from it.",
+"Brace your abs so your body doesn't twist with the cable.",
+"Press your hand straight forward until your arm is nearly straight.",
+"Return slowly, then finish all reps before switching sides."
+]
+},
+{
+"name": "Barbell bench press",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"frontDelt",
+"triceps"
+],
+"sets": 3,
+"repLo": 5,
+"repHi": 8,
+"rest": 150,
+"equipment": "barbell",
+"steps": [
+"Lie with your eyes under the bar and feet flat on the floor.",
+"Grip just wider than shoulder width and pull your shoulder blades back and down.",
+"Lower the bar under control to your mid chest, elbows about 45° from your body.",
+"Press up and slightly back over your shoulders. Use a spotter or safety arms when going heavy."
+]
+},
+{
+"name": "Incline barbell press",
+"group": "chest",
+"primary": [
+"upperChest"
+],
+"secondary": [
+"chest",
+"frontDelt",
+"triceps"
+],
+"sets": 3,
+"repLo": 6,
+"repHi": 10,
+"rest": 150,
+"equipment": "barbell",
+"steps": [
+"Set the bench to about 30° and lie with your eyes under the bar.",
+"Grip just wider than shoulders with your shoulder blades pinned back.",
+"Lower the bar to your upper chest, just below your collarbones.",
+"Press straight up and keep your lower back on the bench."
+]
+},
+{
+"name": "Decline barbell press",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"triceps"
+],
+"sets": 3,
+"repLo": 6,
+"repHi": 10,
+"rest": 150,
+"equipment": "barbell",
+"steps": [
+"Hook your legs in securely before lying back on the decline bench.",
+"Grip just wider than shoulder width and pull your shoulders back.",
+"Lower the bar slowly to your lower chest.",
+"Press up over your chest. Have a spotter hand you the bar if you can."
+]
+},
+{
+"name": "Smith machine bench press",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"frontDelt",
+"triceps"
+],
+"sets": 3,
+"repLo": 6,
+"repHi": 10,
+"rest": 120,
+"equipment": "smith",
+"steps": [
+"Set the bench so the bar comes down to your mid chest.",
+"Grip just wider than shoulders and set the safety stops.",
+"Unrack, lower under control and touch your chest lightly.",
+"Press up without locking your elbows hard, then twist to re-rack."
+]
+},
+{
+"name": "Smith incline press",
+"group": "chest",
+"primary": [
+"upperChest"
+],
+"secondary": [
+"chest",
+"frontDelt",
+"triceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 10,
+"rest": 120,
+"equipment": "smith",
+"steps": [
+"Set the bench to about 30° so the bar lands on your upper chest.",
+"Set the safety stops just above your chest.",
+"Lower slowly with your elbows tucked slightly in.",
+"Press up and keep your shoulder blades squeezed together."
+]
+},
+{
+"name": "Dumbbell bench press",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"frontDelt",
+"triceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "dumbbell",
+"steps": [
+"Sit with the dumbbells on your thighs, then kick them up as you lie back.",
+"Start with the weights over your chest, palms facing your feet.",
+"Lower until your elbows are just below the bench, about 45° from your body.",
+"Press up and slightly together, without clanging the weights."
+]
+},
+{
+"name": "Incline dumbbell press",
+"group": "chest",
+"primary": [
+"upperChest"
+],
+"secondary": [
+"chest",
+"frontDelt",
+"triceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "dumbbell",
+"steps": [
+"Set the bench to about 30° and kick the dumbbells up as you lie back.",
+"Keep your shoulder blades pulled back and chest up.",
+"Lower the dumbbells to the sides of your upper chest.",
+"Press up and slightly in until your arms are nearly straight."
+]
+},
+{
+"name": "Dumbbell flyes",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"frontDelt"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Lie flat with the dumbbells over your chest, palms facing each other.",
+"Keep a slight bend in your elbows the whole time.",
+"Open your arms wide in an arc until you feel a chest stretch.",
+"Squeeze back up as if hugging a big tree. Go lighter than you think."
+]
+},
+{
+"name": "Incline dumbbell flyes",
+"group": "chest",
+"primary": [
+"upperChest"
+],
+"secondary": [
+"frontDelt"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Set the bench to about 30° and start with the dumbbells over your chest.",
+"Keep a soft bend in your elbows.",
+"Lower out wide in an arc until your upper chest stretches.",
+"Bring them back together over your chest, squeezing at the top."
+]
+},
+{
+"name": "Dumbbell pullover",
+"group": "chest",
+"primary": [
+"chest",
+"lats"
+],
+"secondary": [
+"triceps",
+"serratus"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Lie across or along a bench holding one dumbbell over your chest with both hands.",
+"Keep a slight bend in your elbows.",
+"Lower the weight back behind your head until you feel a stretch in your lats and chest.",
+"Pull it back over your chest using your lats, not by bending your elbows."
+]
+},
+{
+"name": "Svend press",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"frontDelt"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "other",
+"steps": [
+"Stand tall and squeeze two light plates together at chest height.",
+"Keep pressing the plates hard into each other.",
+"Push them straight out in front until your arms are straight.",
+"Bring them back to your chest slowly, still squeezing."
+]
+},
+{
+"name": "Assisted dips",
+"group": "chest",
+"primary": [
+"chest",
+"triceps"
+],
+"secondary": [
+"frontDelt"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "machine",
+"steps": [
+"Set the assistance weight. More weight on the stack makes it easier.",
+"Kneel or stand on the pad and grip the handles with straight arms.",
+"Lean slightly forward and lower until your upper arms are about level with the floor.",
+"Press back up without locking your elbows hard."
+]
+},
+{
+"name": "Chest dips",
+"group": "chest",
+"primary": [
+"chest",
+"triceps"
+],
+"secondary": [
+"frontDelt"
+],
+"sets": 3,
+"repLo": 6,
+"repHi": 12,
+"rest": 90,
+"equipment": "bodyweight",
+"steps": [
+"Grip the bars and hold yourself up with straight arms.",
+"Lean your body forward a little to aim the work at your chest.",
+"Lower until your upper arms are level with the bars, or as far as feels OK on your shoulders.",
+"Press back up. Add a belt with weight once 12 easy reps feel easy."
+]
+},
+{
+"name": "Push-ups",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"triceps",
+"frontDelt",
+"abs"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 20,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Put your hands just wider than shoulders and make a straight line from head to heels.",
+"Brace your abs and squeeze your glutes so your hips don't sag.",
+"Lower until your chest is just off the floor, elbows about 45° from your body.",
+"Push the floor away back to the top."
+]
+},
+{
+"name": "Incline push-ups",
+"group": "chest",
+"primary": [
+"chest"
+],
+"secondary": [
+"triceps",
+"frontDelt"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 20,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Put your hands on a bench or bar, a bit wider than shoulders.",
+"Walk your feet back so your body is in a straight line.",
+"Lower your chest to the edge of the bench.",
+"Push back up. The higher the bench, the easier it is."
+]
+},
+{
+"name": "Decline push-ups",
+"group": "chest",
+"primary": [
+"upperChest"
+],
+"secondary": [
+"triceps",
+"frontDelt"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Put your feet on a bench and your hands on the floor, just wider than shoulders.",
+"Keep your body in a straight line with your abs braced.",
+"Lower your chest towards the floor under control.",
+"Push back up. This one hits your upper chest more."
+]
+},
+{
+"name": "Wide-grip lat pulldown",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"biceps",
+"rearDelt",
+"traps",
+"rhomboids"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "cable",
+"steps": []
+},
+{
+"name": "Close-grip lat pulldown",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"biceps",
+"rearDelt"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "cable",
+"steps": []
+},
+{
+"name": "Reverse-grip lat pulldown",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"biceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "cable",
+"steps": [
+"Grip the bar palms facing you, about shoulder width.",
+"Lock your thighs under the pad and lean back slightly.",
+"Pull the bar to your upper chest, driving your elbows down to your sides.",
+"Let it rise slowly until your arms are straight and your lats stretch."
+]
+},
+{
+"name": "Single-arm lat pulldown",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"biceps",
+"rearDelt"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "cable",
+"steps": [
+"Set a high pulley with a single handle and kneel or sit under it.",
+"Start with your arm straight and feel the stretch in your side.",
+"Pull your elbow down towards your hip.",
+"Return slowly, then finish all reps before switching arms."
+]
+},
+{
+"name": "Lat pulldown machine",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"biceps",
+"rearDelt"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "machine",
+"steps": [
+"Set the thigh pad so your legs are locked in.",
+"Grab the handles with your arms straight and chest up.",
+"Pull down by driving your elbows towards your back pockets.",
+"Let the handles rise slowly until your arms are straight."
+]
+},
+{
+"name": "Straight-arm pulldown",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"triceps"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 75,
+"equipment": "cable",
+"steps": [
+"Stand facing a high pulley with a bar or rope, and hinge forward slightly.",
+"Keep your arms almost straight the whole time.",
+"Sweep the bar down in an arc to your thighs, squeezing your lats.",
+"Let it rise slowly back to head height."
+]
+},
+{
+"name": "Seated row",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"rhomboids",
+"rearDelt",
+"traps",
+"biceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "cable",
+"steps": []
+},
+{
+"name": "Wide-grip cable row",
+"group": "back",
+"primary": [
+"rhomboids",
+"traps"
+],
+"secondary": [
+"rearDelt",
+"lats",
+"biceps"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 90,
+"equipment": "cable",
+"steps": [
+"Sit at the row station with a wide bar and a slight bend in your knees.",
+"Sit tall with your chest up.",
+"Pull the bar to your upper stomach, elbows flaring out a little.",
+"Squeeze your shoulder blades, then let your arms stretch forward slowly."
+]
+},
+{
+"name": "Single-arm cable row",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"rhomboids",
+"biceps"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "cable",
+"steps": [
+"Set a low or mid pulley with a single handle.",
+"Brace with your other hand or knee and keep your body square.",
+"Pull your elbow back past your side, squeezing your back.",
+"Let your arm reach forward slowly, then switch sides."
+]
+},
+{
+"name": "Chest-supported row machine",
+"group": "back",
+"primary": [
+"lats",
+"rhomboids"
+],
+"secondary": [
+"rearDelt",
+"biceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "machine",
+"steps": [
+"Set the chest pad so you can just reach the handles with straight arms.",
+"Keep your chest on the pad the whole time.",
+"Pull the handles back, squeezing your shoulder blades together.",
+"Return slowly until your arms are straight."
+]
+},
+{
+"name": "High row machine",
+"group": "back",
+"primary": [
+"lats",
+"rhomboids"
+],
+"secondary": [
+"rearDelt",
+"biceps"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 90,
+"equipment": "machine",
+"steps": [
+"Set the seat so the handles are above head height.",
+"Keep your chest up and against the pad if there is one.",
+"Pull the handles down and back towards your ribs.",
+"Let them rise slowly with control."
+]
+},
+{
+"name": "Low row machine",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"rhomboids",
+"biceps"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 90,
+"equipment": "machine",
+"steps": [
+"Set the seat so the handles are level with your stomach.",
+"Sit tall with your chest on the pad.",
+"Row the handles back to your stomach, squeezing your back.",
+"Return slowly until your arms are straight."
+]
+},
+{
+"name": "T-bar row",
+"group": "back",
+"primary": [
+"lats",
+"rhomboids"
+],
+"secondary": [
+"rearDelt",
+"biceps",
+"traps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "barbell",
+"steps": [
+"Stand over the bar with feet shoulder width and hinge forward with a flat back.",
+"Hold the handle with both hands and soft knees.",
+"Pull the weight towards your stomach, driving your elbows back.",
+"Lower slowly without rounding your back."
+]
+},
+{
+"name": "Barbell row",
+"group": "back",
+"primary": [
+"lats",
+"rhomboids"
+],
+"secondary": [
+"rearDelt",
+"biceps",
+"lowerBack"
+],
+"sets": 3,
+"repLo": 6,
+"repHi": 10,
+"rest": 150,
+"equipment": "barbell",
+"steps": [
+"Hold the bar just wider than shoulders and hinge forward to about 45°.",
+"Keep your back flat and knees slightly bent.",
+"Pull the bar to your lower ribs, squeezing your shoulder blades.",
+"Lower under control. If your back rounds, go lighter."
+]
+},
+{
+"name": "Pendlay row",
+"group": "back",
+"primary": [
+"lats",
+"rhomboids"
+],
+"secondary": [
+"rearDelt",
+"traps"
+],
+"sets": 3,
+"repLo": 5,
+"repHi": 8,
+"rest": 150,
+"equipment": "barbell",
+"steps": [
+"Set the bar on the floor and hinge forward until your back is nearly flat.",
+"Grip just wider than shoulders.",
+"Pull the bar explosively to your lower chest.",
+"Lower it back to the floor and reset each rep."
+]
+},
+{
+"name": "Single-arm dumbbell row",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"rhomboids",
+"biceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": [
+"Put one knee and hand on a bench, with a flat back.",
+"Hold the dumbbell with your arm hanging straight down.",
+"Pull your elbow back towards your hip, not up to your shoulder.",
+"Lower slowly until your arm is straight, then switch sides."
+]
+},
+{
+"name": "Chest-supported dumbbell row",
+"group": "back",
+"primary": [
+"rhomboids",
+"lats"
+],
+"secondary": [
+"rearDelt",
+"biceps"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": [
+"Set a bench to about 30° and lie chest-down with a dumbbell in each hand.",
+"Let your arms hang straight down.",
+"Row both dumbbells back towards your hips, squeezing your back.",
+"Lower slowly. Your chest stays on the bench the whole time."
+]
+},
+{
+"name": "Pull-ups",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"biceps",
+"rearDelt",
+"forearms"
+],
+"sets": 3,
+"repLo": 5,
+"repHi": 10,
+"rest": 120,
+"equipment": "bodyweight",
+"steps": [
+"Hang from the bar with hands just wider than shoulders, palms facing away.",
+"Pull your shoulders down first, then pull your chest towards the bar.",
+"Get your chin over the bar without kicking.",
+"Lower all the way to straight arms under control."
+]
+},
+{
+"name": "Chin-ups",
+"group": "back",
+"primary": [
+"lats",
+"biceps"
+],
+"secondary": [
+"rearDelt",
+"forearms"
+],
+"sets": 3,
+"repLo": 5,
+"repHi": 10,
+"rest": 120,
+"equipment": "bodyweight",
+"steps": [
+"Hang from the bar with hands shoulder width, palms facing you.",
+"Pull your shoulders down and drive your elbows to your sides.",
+"Get your chin over the bar.",
+"Lower slowly to straight arms. This one uses more biceps."
+]
+},
+{
+"name": "Assisted pull-ups",
+"group": "back",
+"primary": [
+"lats"
+],
+"secondary": [
+"biceps",
+"rearDelt"
+],
+"sets": 3,
+"repLo": 6,
+"repHi": 10,
+"rest": 120,
+"equipment": "machine",
+"steps": [
+"Set the assistance weight. More weight makes it easier.",
+"Kneel on the pad and grip the bar just wider than shoulders.",
+"Pull your chest up towards the bar.",
+"Lower slowly. Use less assistance as you get stronger."
+]
+},
+{
+"name": "Inverted row",
+"group": "back",
+"primary": [
+"rhomboids",
+"lats"
+],
+"secondary": [
+"biceps",
+"rearDelt"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 75,
+"equipment": "bodyweight",
+"steps": [
+"Set a bar at about waist height and hang under it with straight arms.",
+"Keep your body straight from head to heels.",
+"Pull your chest up to the bar, squeezing your shoulder blades.",
+"Lower slowly. Bend your knees to make it easier."
+]
+},
+{
+"name": "Rack pulls",
+"group": "back",
+"primary": [
+"glutes",
+"lowerBack"
+],
+"secondary": [
+"hams",
+"traps",
+"forearms"
+],
+"sets": 2,
+"repLo": 5,
+"repHi": 8,
+"rest": 180,
+"equipment": "barbell",
+"steps": []
+},
+{
+"name": "Deadlift",
+"group": "back",
+"primary": [
+"lowerBack",
+"glutes"
+],
+"secondary": [
+"hams",
+"traps",
+"forearms",
+"quads"
+],
+"sets": 3,
+"repLo": 3,
+"repHi": 6,
+"rest": 180,
+"equipment": "barbell",
+"steps": [
+"Stand with the bar over your mid foot, feet hip width.",
+"Hinge down and grip just outside your legs. Flat back, chest up.",
+"Push the floor away and stand up, keeping the bar close to your legs.",
+"Lower by pushing your hips back first. Stop if your back starts to round."
+]
+},
+{
+"name": "Back extension",
+"group": "back",
+"primary": [
+"lowerBack"
+],
+"secondary": [
+"glutes",
+"hams"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "bodyweight",
+"steps": [
+"Set the pad just below your hips and hook your ankles in.",
+"Cross your arms on your chest or hold a plate.",
+"Lower your body slowly, hinging at the hips.",
+"Rise until your body is in a straight line. Don't overarch at the top."
+]
+},
+{
+"name": "Back extension machine",
+"group": "back",
+"primary": [
+"lowerBack"
+],
+"secondary": [
+"glutes"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "machine",
+"steps": [
+"Sit with the pad across your upper back and feet secure.",
+"Brace your abs and keep your chin tucked.",
+"Push back until your body is upright.",
+"Return slowly without letting the weight pull you forward."
+]
+},
+{
+"name": "Good mornings",
+"group": "back",
+"primary": [
+"lowerBack",
+"hams"
+],
+"secondary": [
+"glutes"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "barbell",
+"steps": [
+"Rest a light bar on your upper back, feet shoulder width.",
+"Keep a slight bend in your knees and a flat back.",
+"Push your hips back and lean forward until you feel your hamstrings stretch.",
+"Squeeze your glutes to stand back up. Start light."
+]
+},
+{
+"name": "Shrugs",
+"group": "back",
+"primary": [
+"traps"
+],
+"secondary": [
+"forearms"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Stand tall holding a weight in each hand at your sides.",
+"Keep your arms straight.",
+"Lift your shoulders straight up towards your ears.",
+"Hold for a second, then lower slowly. Don't roll your shoulders."
+]
+},
+{
+"name": "Barbell shrugs",
+"group": "back",
+"primary": [
+"traps"
+],
+"secondary": [
+"forearms"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "barbell",
+"steps": [
+"Hold a barbell in front of your thighs, hands just wider than hips.",
+"Stand tall with straight arms.",
+"Shrug your shoulders straight up towards your ears.",
+"Pause at the top, then lower slowly."
+]
+},
+{
+"name": "Cable shrugs",
+"group": "back",
+"primary": [
+"traps"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Stand between two low pulleys or face one with a bar.",
+"Hold the handles with straight arms.",
+"Shrug straight up and squeeze for a second.",
+"Lower slowly. The cable keeps tension at the bottom."
+]
+},
+{
+"name": "Shoulder press machine",
+"group": "shoulders",
+"primary": [
+"frontDelt",
+"sideDelt"
+],
+"secondary": [
+"triceps",
+"traps"
+],
+"sets": 3,
+"repLo": 6,
+"repHi": 10,
+"rest": 120,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Dumbbell shoulder press",
+"group": "shoulders",
+"primary": [
+"frontDelt",
+"sideDelt"
+],
+"secondary": [
+"triceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "dumbbell",
+"steps": [
+"Sit on an upright bench with dumbbells at shoulder height, palms forward.",
+"Keep your back against the pad and abs braced.",
+"Press the dumbbells up until your arms are nearly straight.",
+"Lower slowly back to ear height."
+]
+},
+{
+"name": "Seated barbell press",
+"group": "shoulders",
+"primary": [
+"frontDelt",
+"sideDelt"
+],
+"secondary": [
+"triceps",
+"traps"
+],
+"sets": 3,
+"repLo": 6,
+"repHi": 10,
+"rest": 150,
+"equipment": "barbell",
+"steps": [
+"Sit on an upright bench with the bar racked just above shoulder height.",
+"Grip just wider than shoulders and unrack.",
+"Press the bar overhead, moving your head back slightly as it passes.",
+"Lower to your upper chest under control."
+]
+},
+{
+"name": "Overhead press",
+"group": "shoulders",
+"primary": [
+"frontDelt",
+"sideDelt"
+],
+"secondary": [
+"triceps",
+"abs",
+"traps"
+],
+"sets": 3,
+"repLo": 5,
+"repHi": 8,
+"rest": 150,
+"equipment": "barbell",
+"steps": [
+"Stand with the bar on your front shoulders, hands just wider than shoulders.",
+"Squeeze your glutes and brace your abs so you don't lean back.",
+"Press the bar straight up, moving your head back slightly as it passes.",
+"Lock out overhead, then lower back to your shoulders."
+]
+},
+{
+"name": "Smith shoulder press",
+"group": "shoulders",
+"primary": [
+"frontDelt",
+"sideDelt"
+],
+"secondary": [
+"triceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 10,
+"rest": 120,
+"equipment": "smith",
+"steps": [
+"Set a bench upright under the Smith bar.",
+"Unrack with the bar just in front of your face.",
+"Press up until your arms are nearly straight.",
+"Lower to chin height under control."
+]
+},
+{
+"name": "Arnold press",
+"group": "shoulders",
+"primary": [
+"frontDelt",
+"sideDelt"
+],
+"secondary": [
+"triceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": [
+"Sit with dumbbells at shoulder height, palms facing you.",
+"As you press up, twist your palms to face forward.",
+"Finish with your arms nearly straight overhead.",
+"Reverse the twist on the way down."
+]
+},
+{
+"name": "Landmine press",
+"group": "shoulders",
+"primary": [
+"frontDelt",
+"upperChest"
+],
+"secondary": [
+"triceps",
+"serratus"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "barbell",
+"steps": [
+"Hold the end of a barbell in a landmine at shoulder height.",
+"Stand in a split stance and brace your abs.",
+"Press the bar up and forward until your arm is straight.",
+"Lower slowly and switch arms after your set."
+]
+},
+{
+"name": "Lateral raises",
+"group": "shoulders",
+"primary": [
+"sideDelt"
+],
+"secondary": [
+"traps"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 20,
+"rest": 60,
+"equipment": "dumbbell",
+"steps": []
+},
+{
+"name": "Cable lateral raise",
+"group": "shoulders",
+"primary": [
+"sideDelt"
+],
+"secondary": [
+"traps"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Stand side-on to a low pulley and take the handle with your far hand.",
+"Keep a slight bend in your elbow.",
+"Raise your arm out to the side until it's level with your shoulder.",
+"Lower slowly. The cable keeps tension the whole way."
+]
+},
+{
+"name": "Lateral raise machine",
+"group": "shoulders",
+"primary": [
+"sideDelt"
+],
+"secondary": [
+"traps"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Set the seat so the pivot lines up with your shoulders.",
+"Rest your arms on the pads with a slight bend in your elbows.",
+"Raise your elbows out to the side up to shoulder height.",
+"Lower slowly without letting the stack touch down."
+]
+},
+{
+"name": "Leaning lateral raise",
+"group": "shoulders",
+"primary": [
+"sideDelt"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "dumbbell",
+"steps": [
+"Hold a post with one hand and lean away from it.",
+"Hold a dumbbell in your other hand by your side.",
+"Raise it out to the side up to shoulder height.",
+"Lower slowly. The lean gives a bigger stretch at the bottom."
+]
+},
+{
+"name": "Front raises",
+"group": "shoulders",
+"primary": [
+"frontDelt"
+],
+"secondary": [
+"chest",
+"sideDelt"
+],
+"sets": 2,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "dumbbell",
+"steps": []
+},
+{
+"name": "Cable front raise",
+"group": "shoulders",
+"primary": [
+"frontDelt"
+],
+"secondary": [
+"sideDelt"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Stand facing away from a low pulley with the handle between your legs.",
+"Keep your arm almost straight.",
+"Raise it in front of you to shoulder height.",
+"Lower slowly. Don't swing your body."
+]
+},
+{
+"name": "Plate front raise",
+"group": "shoulders",
+"primary": [
+"frontDelt"
+],
+"secondary": [
+"sideDelt"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "other",
+"steps": [
+"Hold a weight plate at the sides with both hands, arms nearly straight.",
+"Stand tall with your abs braced.",
+"Raise the plate in front of you to eye height.",
+"Lower slowly back to your thighs."
+]
+},
+{
+"name": "Face pulls",
+"group": "shoulders",
+"primary": [
+"rearDelt"
+],
+"secondary": [
+"rhomboids",
+"traps",
+"sideDelt",
+"rotator"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 20,
+"rest": 60,
+"equipment": "cable",
+"steps": []
+},
+{
+"name": "Reverse pec deck",
+"group": "shoulders",
+"primary": [
+"rearDelt"
+],
+"secondary": [
+"rhomboids",
+"traps"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Sit facing the pad with the handles at shoulder height.",
+"Keep a slight bend in your elbows.",
+"Sweep your arms back and out to the sides, squeezing your rear delts.",
+"Return slowly. Lead with your elbows, not your hands."
+]
+},
+{
+"name": "Rear delt dumbbell fly",
+"group": "shoulders",
+"primary": [
+"rearDelt"
+],
+"secondary": [
+"rhomboids"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "dumbbell",
+"steps": [
+"Hinge forward with a flat back, or lie chest-down on an incline bench.",
+"Hold light dumbbells under your chest with a slight elbow bend.",
+"Raise your arms out to the sides up to shoulder height.",
+"Lower slowly. Light weight works best here."
+]
+},
+{
+"name": "Cable rear delt fly",
+"group": "shoulders",
+"primary": [
+"rearDelt"
+],
+"secondary": [
+"rhomboids"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Set two pulleys at shoulder height and cross the cables, left hand on right cable.",
+"Stand in the middle with your arms straight in front.",
+"Pull your arms out and back to the sides.",
+"Return slowly to the cross."
+]
+},
+{
+"name": "Upright row",
+"group": "shoulders",
+"primary": [
+"sideDelt",
+"traps"
+],
+"secondary": [
+"biceps"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "barbell",
+"steps": [
+"Hold a bar or dumbbells in front of your thighs, hands about shoulder width.",
+"Lead with your elbows and lift to mid-chest height.",
+"Keep your elbows higher than your wrists.",
+"Lower slowly. Stop lower if your shoulders feel pinched."
+]
+},
+{
+"name": "Cable upright row",
+"group": "shoulders",
+"primary": [
+"sideDelt",
+"traps"
+],
+"secondary": [
+"biceps"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Hold a straight bar on a low pulley, hands about shoulder width.",
+"Stand tall and lift the bar towards your chest, elbows leading.",
+"Stop around mid-chest height.",
+"Lower slowly. Stop lower if your shoulders feel pinched."
+]
+},
+{
+"name": "External rotation",
+"group": "shoulders",
+"primary": [
+"rotator"
+],
+"secondary": [
+"rearDelt"
+],
+"sets": 2,
+"repLo": 12,
+"repHi": 15,
+"rest": 45,
+"equipment": "cable",
+"steps": [
+"Set a cable at elbow height and stand side-on, holding it with your far hand.",
+"Tuck your elbow into your side with a rolled towel if you have one.",
+"Rotate your forearm out away from your body.",
+"Return slowly. Use a light weight. This protects your shoulders."
+]
+},
+{
+"name": "Standing curl",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearms"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "barbell",
+"steps": []
+},
+{
+"name": "EZ-bar curl",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearms"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "barbell",
+"steps": [
+"Hold the EZ bar on the angled grips, arms straight.",
+"Keep your elbows pinned to your sides.",
+"Curl the bar up to your shoulders without swinging.",
+"Lower slowly until your arms are straight."
+]
+},
+{
+"name": "Preacher curl",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearms"
+],
+"sets": 2,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Dumbbell preacher curl",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearms"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 60,
+"equipment": "dumbbell",
+"steps": [
+"Sit at the preacher bench with your upper arm flat on the pad.",
+"Hold one dumbbell with your arm nearly straight.",
+"Curl it up towards your shoulder.",
+"Lower slowly. Don't let it drop at the bottom."
+]
+},
+{
+"name": "Bicep curl machine",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearms"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Set the seat so your elbows line up with the machine's pivot.",
+"Rest your upper arms flat on the pad.",
+"Curl the handles up towards your shoulders.",
+"Lower slowly until your arms are straight."
+]
+},
+{
+"name": "Dumbbell curl",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearms"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Stand with a dumbbell in each hand, palms facing forward.",
+"Keep your elbows by your sides.",
+"Curl the weights up without swinging your body.",
+"Lower slowly until your arms are straight."
+]
+},
+{
+"name": "Incline dumbbell curl",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearms"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Set the bench to about 45° and lie back with your arms hanging straight down.",
+"Keep your elbows pointing at the floor.",
+"Curl the dumbbells up to your shoulders.",
+"Lower slowly for a big stretch at the bottom."
+]
+},
+{
+"name": "Hammer curl",
+"group": "biceps",
+"primary": [
+"biceps",
+"forearms"
+],
+"secondary": [],
+"sets": 2,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": []
+},
+{
+"name": "Cross-body hammer curl",
+"group": "biceps",
+"primary": [
+"biceps",
+"forearms"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 60,
+"equipment": "dumbbell",
+"steps": [
+"Stand with a dumbbell in each hand, palms facing your body.",
+"Curl one dumbbell across your body towards the opposite shoulder.",
+"Keep your elbow close to your side.",
+"Lower slowly and switch arms."
+]
+},
+{
+"name": "Concentration curl",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [],
+"sets": 2,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "dumbbell",
+"steps": [
+"Sit on a bench and rest the back of your arm against your inner thigh.",
+"Let the dumbbell hang straight down.",
+"Curl it up towards your shoulder, squeezing at the top.",
+"Lower slowly. Finish all reps, then switch arms."
+]
+},
+{
+"name": "Spider curl",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 60,
+"equipment": "dumbbell",
+"steps": [
+"Lie chest-down on an incline bench with your arms hanging straight.",
+"Hold dumbbells or an EZ bar.",
+"Curl up, keeping your upper arms still.",
+"Squeeze at the top, then lower slowly."
+]
+},
+{
+"name": "Cable curl",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearms"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Attach a straight bar to a low pulley.",
+"Stand close with your elbows by your sides.",
+"Curl the bar up to your shoulders.",
+"Lower slowly. The cable keeps tension all the way down."
+]
+},
+{
+"name": "Rope hammer curl",
+"group": "biceps",
+"primary": [
+"biceps",
+"forearms"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Attach a rope to a low pulley, palms facing each other.",
+"Keep your elbows pinned to your sides.",
+"Curl the rope up to your shoulders.",
+"Lower slowly until your arms are straight."
+]
+},
+{
+"name": "Bayesian cable curl",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Set a low pulley behind you and take the handle in one hand.",
+"Step forward so your arm is pulled slightly behind your body.",
+"Curl up while keeping your elbow back.",
+"Lower slowly into the stretch, then switch arms."
+]
+},
+{
+"name": "21s curl",
+"group": "biceps",
+"primary": [
+"biceps"
+],
+"secondary": [
+"forearms"
+],
+"sets": 2,
+"repLo": 21,
+"repHi": 21,
+"rest": 90,
+"equipment": "barbell",
+"steps": [
+"Hold a bar or dumbbells with arms straight.",
+"Do 7 half reps from the bottom up to halfway.",
+"Then 7 half reps from halfway up to the top.",
+"Finish with 7 full reps. Go lighter than your normal curl."
+]
+},
+{
+"name": "Tricep pushdown (rope)",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"sets": 2,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": []
+},
+{
+"name": "Tricep pushdown (bar)",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"sets": 2,
+"repLo": 8,
+"repHi": 12,
+"rest": 60,
+"equipment": "cable",
+"steps": []
+},
+{
+"name": "Single-arm pushdown",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 45,
+"equipment": "cable",
+"steps": [
+"Attach a single handle to a high pulley.",
+"Pin your elbow to your side.",
+"Push down until your arm is straight, squeezing the back of your arm.",
+"Return slowly to about 90°, then switch arms."
+]
+},
+{
+"name": "Overhead tricep extension",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"sets": 2,
+"repLo": 10,
+"repHi": 15,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": []
+},
+{
+"name": "Overhead cable extension",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Attach a rope to a low or mid pulley and face away from it.",
+"Hold the rope behind your head with your elbows pointing forward.",
+"Straighten your arms overhead.",
+"Lower slowly behind your head for a big stretch."
+]
+},
+{
+"name": "Seated triceps press",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [
+"chest"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "machine",
+"steps": [
+"Set the seat so the handles sit at chest height.",
+"Keep your elbows close to your sides.",
+"Press the handles down until your arms are straight.",
+"Return slowly without letting your shoulders roll forward."
+]
+},
+{
+"name": "Tricep dip machine",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [
+"chest"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "machine",
+"steps": [
+"Sit with the handles at your sides and your back against the pad.",
+"Keep your elbows tucked in.",
+"Press down until your arms are straight.",
+"Return slowly to about 90° at the elbow."
+]
+},
+{
+"name": "Bench dips",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [
+"chest",
+"frontDelt"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Put your hands on the edge of a bench behind you, fingers forward.",
+"Keep your hips close to the bench.",
+"Lower until your elbows are at about 90°.",
+"Press back up. Bend your knees to make it easier."
+]
+},
+{
+"name": "Skull crushers",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "barbell",
+"steps": [
+"Lie on a bench holding an EZ bar over your chest.",
+"Tilt your arms slightly back towards your head.",
+"Bend only at the elbows and lower the bar towards your forehead.",
+"Straighten your arms to press back up. Go light to start."
+]
+},
+{
+"name": "Dumbbell skull crushers",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Lie on a bench with a dumbbell in each hand over your chest, palms facing in.",
+"Keep your upper arms still.",
+"Bend your elbows to lower the dumbbells beside your head.",
+"Straighten your arms to lift them back up."
+]
+},
+{
+"name": "Close-grip bench press",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [
+"chest",
+"frontDelt"
+],
+"sets": 3,
+"repLo": 6,
+"repHi": 10,
+"rest": 120,
+"equipment": "barbell",
+"steps": [
+"Lie on a flat bench and grip the bar about shoulder width.",
+"Keep your elbows tucked close to your sides.",
+"Lower the bar to your lower chest.",
+"Press up, focusing on straightening your arms."
+]
+},
+{
+"name": "Tricep kickback",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 45,
+"equipment": "dumbbell",
+"steps": [
+"Hinge forward with a flat back, one hand on a bench.",
+"Hold a dumbbell with your upper arm tight to your side.",
+"Straighten your arm back until it's in line with your body.",
+"Lower slowly to 90° and switch arms after your set."
+]
+},
+{
+"name": "Diamond push-ups",
+"group": "triceps",
+"primary": [
+"triceps"
+],
+"secondary": [
+"chest"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 15,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Put your hands close together under your chest, thumbs and fingers touching.",
+"Keep your body in a straight line.",
+"Lower your chest to your hands with your elbows close to your body.",
+"Push back up. Drop to your knees if needed."
+]
+},
+{
+"name": "Wrist curls",
+"group": "forearms",
+"primary": [
+"forearms"
+],
+"secondary": [],
+"sets": 2,
+"repLo": 15,
+"repHi": 20,
+"rest": 45,
+"equipment": "barbell",
+"steps": [
+"Sit and rest your forearms on your thighs, palms facing up.",
+"Let the weight roll down to your fingertips.",
+"Curl your wrists up as high as you can.",
+"Lower slowly."
+]
+},
+{
+"name": "Reverse wrist curls",
+"group": "forearms",
+"primary": [
+"forearms"
+],
+"secondary": [],
+"sets": 2,
+"repLo": 15,
+"repHi": 20,
+"rest": 45,
+"equipment": "barbell",
+"steps": [
+"Sit and rest your forearms on your thighs, palms facing down.",
+"Hold a light dumbbell or bar.",
+"Lift the back of your hands towards you.",
+"Lower slowly. Use light weights."
+]
+},
+{
+"name": "Reverse curl",
+"group": "forearms",
+"primary": [
+"forearms",
+"biceps"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 60,
+"equipment": "barbell",
+"steps": [
+"Hold a bar or EZ bar with palms facing down.",
+"Keep your elbows by your sides.",
+"Curl up to your shoulders.",
+"Lower slowly. This works your forearms and the outer arm."
+]
+},
+{
+"name": "Farmer's carry",
+"group": "forearms",
+"primary": [
+"forearms",
+"traps"
+],
+"secondary": [
+"abs",
+"glutes"
+],
+"sets": 3,
+"repLo": 30,
+"repHi": 40,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": [
+"Pick up a heavy dumbbell or kettlebell in each hand.",
+"Stand tall with your shoulders back.",
+"Walk slowly in a straight line, taking short steps.",
+"Put them down carefully when your grip starts to slip."
+]
+},
+{
+"name": "Dead hang",
+"group": "forearms",
+"primary": [
+"forearms"
+],
+"secondary": [
+"lats"
+],
+"sets": 3,
+"repLo": 20,
+"repHi": 40,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Grab a pull-up bar with both hands, shoulder width.",
+"Let your body hang with straight arms.",
+"Keep your shoulders slightly pulled down, not up by your ears.",
+"Hold for time. Build up to 60 seconds."
+]
+},
+{
+"name": "Leg press",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [
+"glutes",
+"hams",
+"adductors"
+],
+"sets": 4,
+"repLo": 8,
+"repHi": 12,
+"rest": 150,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Single-leg leg press",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [
+"glutes"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 90,
+"equipment": "machine",
+"steps": [
+"Sit in the leg press and put one foot in the middle of the plate.",
+"Lower the weight until your knee is at about 90°.",
+"Push through your whole foot to straighten your leg.",
+"Don't lock your knee. Finish all reps, then switch legs."
+]
+},
+{
+"name": "Machine squat",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [
+"glutes",
+"adductors"
+],
+"sets": 3,
+"repLo": 6,
+"repHi": 10,
+"rest": 180,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Pendulum squat",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [
+"glutes"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 150,
+"equipment": "machine",
+"steps": [
+"Set yourself in the machine with your back against the pad and feet in the middle of the plate.",
+"Release the safety.",
+"Sit down deep, keeping your knees in line with your toes.",
+"Drive back up through your whole foot."
+]
+},
+{
+"name": "Smith machine squat",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [
+"glutes",
+"adductors"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 10,
+"rest": 150,
+"equipment": "smith",
+"steps": [
+"Set the bar on your upper back with your feet slightly in front of you.",
+"Unrack and set the safeties just below your bottom position.",
+"Squat down until your thighs are at least parallel to the floor.",
+"Drive back up through your whole foot."
+]
+},
+{
+"name": "Barbell squat",
+"group": "quads",
+"primary": [
+"quads",
+"glutes"
+],
+"secondary": [
+"hams",
+"adductors",
+"lowerBack"
+],
+"sets": 3,
+"repLo": 5,
+"repHi": 8,
+"rest": 180,
+"equipment": "barbell",
+"steps": [
+"Set the bar on your upper back and stand with feet shoulder width.",
+"Brace your abs and keep your chest up.",
+"Sit down between your heels until your thighs are about parallel.",
+"Drive up through your whole foot. Use safety bars when going heavy."
+]
+},
+{
+"name": "Front squat",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [
+"glutes",
+"abs"
+],
+"sets": 3,
+"repLo": 5,
+"repHi": 8,
+"rest": 180,
+"equipment": "barbell",
+"steps": [
+"Rest the bar on the front of your shoulders with your elbows high.",
+"Stand with feet shoulder width.",
+"Squat down keeping your chest and elbows up.",
+"Drive back up through your whole foot."
+]
+},
+{
+"name": "Goblet squat",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [
+"glutes",
+"adductors"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": [
+"Hold a dumbbell or kettlebell at your chest.",
+"Stand with feet just wider than shoulders.",
+"Sit down between your knees, chest up.",
+"Drive back up through your whole foot."
+]
+},
+{
+"name": "Leg extension",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "machine",
+"steps": [
+"Set the seat so your knees line up with the machine's pivot.",
+"Put the pad just above your ankles.",
+"Straighten your legs and squeeze your thighs at the top.",
+"Lower slowly. Don't let the stack drop."
+]
+},
+{
+"name": "Single-leg extension",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Set up as a normal leg extension, with the pad above one ankle.",
+"Straighten that leg and squeeze at the top.",
+"Lower slowly.",
+"Finish all reps, then switch legs. Great for fixing a weaker side."
+]
+},
+{
+"name": "Bulgarian split squat",
+"group": "quads",
+"primary": [
+"quads",
+"glutes"
+],
+"secondary": [
+"adductors",
+"hams"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": [
+"Stand in front of a bench and rest the top of your back foot on it.",
+"Put your front foot far enough forward that your knee stays over your foot.",
+"Lower straight down until your back knee nearly touches the floor.",
+"Drive up through your front foot. Finish one leg, then switch."
+]
+},
+{
+"name": "Walking lunges",
+"group": "quads",
+"primary": [
+"quads",
+"glutes"
+],
+"secondary": [
+"hams",
+"adductors"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": [
+"Stand tall holding dumbbells at your sides, or none to start.",
+"Take a long step forward.",
+"Lower until your back knee is just off the floor.",
+"Push off your front foot and step through into the next lunge."
+]
+},
+{
+"name": "Reverse lunges",
+"group": "quads",
+"primary": [
+"quads",
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": [
+"Stand tall with feet hip width.",
+"Step one foot back.",
+"Lower until your back knee is just off the floor.",
+"Push through your front heel to step back up. Easier on knees than forward lunges."
+]
+},
+{
+"name": "Step-ups",
+"group": "quads",
+"primary": [
+"quads",
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Stand in front of a box or bench at about knee height.",
+"Put one whole foot on the box.",
+"Push through that foot to stand up on top, without pushing off the floor foot.",
+"Step down slowly and repeat."
+]
+},
+{
+"name": "Sissy squat",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Hold onto something for balance and rise onto your toes.",
+"Lean back and push your knees forward.",
+"Lower slowly until you feel a strong stretch in your thighs.",
+"Rise back up. Use a sissy squat bench if your gym has one."
+]
+},
+{
+"name": "Wall sit",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [
+"glutes"
+],
+"sets": 3,
+"repLo": 30,
+"repHi": 60,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Lean your back flat against a wall.",
+"Slide down until your knees are at 90°.",
+"Keep your feet flat and knees over your ankles.",
+"Hold for time."
+]
+},
+{
+"name": "Leg curl",
+"group": "hams",
+"primary": [
+"hams"
+],
+"secondary": [
+"calves"
+],
+"sets": 2,
+"repLo": 10,
+"repHi": 15,
+"rest": 90,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Hamstring curl",
+"group": "hams",
+"primary": [
+"hams"
+],
+"secondary": [
+"calves",
+"glutes"
+],
+"sets": 2,
+"repLo": 10,
+"repHi": 15,
+"rest": 90,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Standing leg curl",
+"group": "hams",
+"primary": [
+"hams"
+],
+"secondary": [
+"calves"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Stand at the machine with the pad just above your heel.",
+"Hold the handles and keep your hips still.",
+"Curl your heel towards your glutes.",
+"Lower slowly, then switch legs."
+]
+},
+{
+"name": "Romanian deadlift",
+"group": "hams",
+"primary": [
+"hams",
+"glutes"
+],
+"secondary": [
+"lowerBack",
+"forearms"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 10,
+"rest": 150,
+"equipment": "barbell",
+"steps": [
+"Stand holding a bar in front of your thighs with soft knees.",
+"Push your hips back and slide the bar down your legs, keeping your back flat.",
+"Stop when you feel a big hamstring stretch, usually just below your knees.",
+"Squeeze your glutes to stand back up."
+]
+},
+{
+"name": "Dumbbell Romanian deadlift",
+"group": "hams",
+"primary": [
+"hams",
+"glutes"
+],
+"secondary": [
+"lowerBack"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "dumbbell",
+"steps": [
+"Stand holding dumbbells in front of your thighs with soft knees.",
+"Push your hips back and lower the dumbbells down your legs.",
+"Keep your back flat and stop when your hamstrings stretch.",
+"Squeeze your glutes to stand back up."
+]
+},
+{
+"name": "Stiff-leg deadlift",
+"group": "hams",
+"primary": [
+"hams"
+],
+"secondary": [
+"glutes",
+"lowerBack"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 10,
+"rest": 150,
+"equipment": "barbell",
+"steps": [
+"Stand holding a bar with your legs almost straight.",
+"Hinge forward at the hips, keeping your back flat.",
+"Lower until you feel a strong hamstring stretch.",
+"Stand back up by squeezing your glutes and hamstrings."
+]
+},
+{
+"name": "Single-leg Romanian deadlift",
+"group": "hams",
+"primary": [
+"hams",
+"glutes"
+],
+"secondary": [
+"abs"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Stand on one leg holding a dumbbell in the opposite hand.",
+"Hinge forward and let your free leg go back behind you.",
+"Keep your hips square and lower until your hamstring stretches.",
+"Stand back up. Hold something for balance if you need to."
+]
+},
+{
+"name": "Nordic curl",
+"group": "hams",
+"primary": [
+"hams"
+],
+"secondary": [
+"glutes"
+],
+"sets": 3,
+"repLo": 4,
+"repHi": 8,
+"rest": 120,
+"equipment": "bodyweight",
+"steps": [
+"Kneel with your ankles locked under something solid.",
+"Keep your body straight from knees to head.",
+"Lower forward as slowly as you can.",
+"Catch yourself with your hands, push back up and repeat."
+]
+},
+{
+"name": "Cable pull-through",
+"group": "hams",
+"primary": [
+"glutes",
+"hams"
+],
+"secondary": [
+"lowerBack"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 75,
+"equipment": "cable",
+"steps": [
+"Stand facing away from a low pulley with a rope between your legs.",
+"Hinge forward, pushing your hips back.",
+"Drive your hips forward to stand up tall.",
+"Squeeze your glutes hard at the top."
+]
+},
+{
+"name": "Hip thrust",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "barbell",
+"steps": [
+"Sit with your upper back against a bench and a padded bar over your hips.",
+"Plant your feet so your shins are vertical at the top.",
+"Drive through your heels and lift your hips until your body is flat.",
+"Squeeze your glutes for a second, then lower."
+]
+},
+{
+"name": "Hip thrust machine",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 90,
+"equipment": "machine",
+"steps": [
+"Sit in the machine with the pad across your hips.",
+"Plant your feet so your shins are vertical at the top.",
+"Drive your hips up and squeeze your glutes.",
+"Lower slowly."
+]
+},
+{
+"name": "Smith hip thrust",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "smith",
+"steps": [
+"Set a bench beside the Smith machine and put the bar over your hips with a pad.",
+"Rest your upper back on the bench.",
+"Drive your hips up and squeeze your glutes.",
+"Lower slowly. Set the safeties first."
+]
+},
+{
+"name": "Glute bridge",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Lie on your back with knees bent and feet flat.",
+"Push through your heels.",
+"Lift your hips until your body is in a straight line.",
+"Squeeze your glutes, then lower slowly."
+]
+},
+{
+"name": "Glute kickback machine",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Set up with your chest on the pad and one foot on the plate.",
+"Keep your back flat.",
+"Push your leg back and up, squeezing your glute.",
+"Return slowly and switch legs."
+]
+},
+{
+"name": "Cable kickback",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Attach an ankle strap to a low pulley.",
+"Hold the frame and hinge forward slightly.",
+"Kick your leg back and squeeze your glute at the top.",
+"Return slowly. Don't arch your lower back."
+]
+},
+{
+"name": "Hip abductor",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Sit in the machine with the pads on the outside of your knees.",
+"Push your knees outwards.",
+"Hold for a second at the widest point.",
+"Return slowly."
+]
+},
+{
+"name": "Hip adductor",
+"group": "glutes",
+"primary": [
+"adductors"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Sit in the machine with the pads on the inside of your knees.",
+"Squeeze your knees together.",
+"Hold for a second when they meet.",
+"Open back up slowly."
+]
+},
+{
+"name": "Sumo deadlift",
+"group": "glutes",
+"primary": [
+"glutes",
+"adductors"
+],
+"secondary": [
+"hams",
+"quads",
+"lowerBack"
+],
+"sets": 3,
+"repLo": 5,
+"repHi": 8,
+"rest": 180,
+"equipment": "barbell",
+"steps": [
+"Stand with a wide stance and toes pointing out.",
+"Grip the bar inside your legs.",
+"Keep your chest up and push the floor apart to stand.",
+"Lower under control by bending at the hips and knees."
+]
+},
+{
+"name": "Kettlebell swing",
+"group": "glutes",
+"primary": [
+"glutes",
+"hams"
+],
+"secondary": [
+"lowerBack",
+"abs",
+"forearms"
+],
+"sets": 3,
+"repLo": 15,
+"repHi": 20,
+"rest": 60,
+"equipment": "other",
+"steps": [
+"Stand with feet shoulder width, the kettlebell on the floor in front.",
+"Hike it back between your legs.",
+"Snap your hips forward to swing it to chest height.",
+"Let it swing back and repeat. The power comes from your hips, not your arms."
+]
+},
+{
+"name": "B-stance hip thrust",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "barbell",
+"steps": [
+"Set up as a hip thrust, with one foot slightly forward on its heel.",
+"Push mainly through your back foot.",
+"Lift your hips and squeeze that glute.",
+"Lower slowly. Finish one side, then switch."
+]
+},
+{
+"name": "Single-leg hip thrust",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "bodyweight",
+"steps": [
+"Set your upper back on a bench and lift one foot off the floor.",
+"Drive through the planted heel.",
+"Lift your hips until your body is straight.",
+"Lower slowly and switch legs."
+]
+},
+{
+"name": "Dumbbell hip thrust",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Sit against a bench with a dumbbell across your hips.",
+"Plant your feet with your shins vertical at the top.",
+"Drive through your heels to lift your hips.",
+"Squeeze your glutes, then lower."
+]
+},
+{
+"name": "Kas glute bridge",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "barbell",
+"steps": [
+"Set up as a hip thrust, with your back on a bench.",
+"Lift your hips only a short range, from halfway to the top.",
+"Keep your chin tucked and ribs down.",
+"Squeeze hard at the top every rep."
+]
+},
+{
+"name": "Single-leg glute bridge",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Lie on your back with one foot flat and the other leg raised.",
+"Drive through the planted heel.",
+"Lift your hips until your body is straight.",
+"Lower slowly and switch legs."
+]
+},
+{
+"name": "Banded glute bridge",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 15,
+"repHi": 20,
+"rest": 45,
+"equipment": "other",
+"steps": [
+"Put a band just above your knees and lie on your back.",
+"Push your knees out against the band.",
+"Lift your hips up and squeeze your glutes.",
+"Lower slowly, keeping the band tight."
+]
+},
+{
+"name": "Frog pumps",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"adductors"
+],
+"sets": 3,
+"repLo": 20,
+"repHi": 30,
+"rest": 45,
+"equipment": "bodyweight",
+"steps": [
+"Lie on your back with the soles of your feet together and knees out.",
+"Pull your heels towards your glutes.",
+"Lift your hips by squeezing your glutes.",
+"Lower and repeat quickly."
+]
+},
+{
+"name": "Smith glute kickback",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "smith",
+"steps": [
+"Set the Smith bar low and put one foot under it with the bar on your heel.",
+"Hold the frame and hinge forward.",
+"Push your leg back and up, squeezing your glute.",
+"Lower slowly and switch legs."
+]
+},
+{
+"name": "Donkey kicks",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 15,
+"repHi": 20,
+"rest": 45,
+"equipment": "bodyweight",
+"steps": [
+"Get on all fours with your hands under your shoulders.",
+"Keep your knee bent at 90°.",
+"Lift one foot towards the ceiling.",
+"Squeeze your glute at the top, then lower and switch."
+]
+},
+{
+"name": "Fire hydrants",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 15,
+"repHi": 20,
+"rest": 45,
+"equipment": "bodyweight",
+"steps": [
+"Get on all fours.",
+"Keep your knee bent at 90°.",
+"Lift one leg out to the side.",
+"Lower slowly and switch sides."
+]
+},
+{
+"name": "Cable hip abduction",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 45,
+"equipment": "cable",
+"steps": [
+"Attach an ankle strap to a low pulley and stand side-on.",
+"Hold the frame for balance.",
+"Lift your outside leg out to the side.",
+"Return slowly and switch sides."
+]
+},
+{
+"name": "Lean-forward hip abductor",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 20,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Sit in the hip abductor and lean your chest forward.",
+"Push your knees out.",
+"Hold for a second at the widest point.",
+"Return slowly. Leaning forward hits the glutes more."
+]
+},
+{
+"name": "Banded lateral walk",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"quads"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 20,
+"rest": 45,
+"equipment": "other",
+"steps": [
+"Put a band around your ankles or knees.",
+"Get into a half squat.",
+"Step sideways, keeping the band tight.",
+"Take 10 steps each way."
+]
+},
+{
+"name": "Banded clamshells",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 15,
+"repHi": 20,
+"rest": 45,
+"equipment": "other",
+"steps": [
+"Lie on your side with a band above your knees.",
+"Bend your knees with your feet together.",
+"Lift your top knee, keeping your feet touching.",
+"Lower slowly. Finish one side, then switch."
+]
+},
+{
+"name": "Curtsy lunge",
+"group": "glutes",
+"primary": [
+"glutes",
+"quads"
+],
+"secondary": [
+"adductors"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Stand tall with feet hip width.",
+"Step one leg back and across behind the other.",
+"Lower until your back knee is near the floor.",
+"Push back up and switch sides."
+]
+},
+{
+"name": "Smith reverse lunge",
+"group": "glutes",
+"primary": [
+"glutes",
+"quads"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "smith",
+"steps": [
+"Set the bar on your upper back in the Smith machine.",
+"Step one foot back.",
+"Lower until your back knee is near the floor.",
+"Drive up through your front heel."
+]
+},
+{
+"name": "Deficit reverse lunge",
+"group": "glutes",
+"primary": [
+"glutes",
+"quads"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": [
+"Stand on a low step or plate.",
+"Step one foot back off it.",
+"Lower until your back knee is near the floor.",
+"Push through your front heel to stand back up."
+]
+},
+{
+"name": "Lateral lunge",
+"group": "glutes",
+"primary": [
+"glutes",
+"adductors"
+],
+"secondary": [
+"quads"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 60,
+"equipment": "dumbbell",
+"steps": [
+"Stand with feet together.",
+"Take a wide step out to the side.",
+"Sit back into that hip, keeping the other leg straight.",
+"Push back to the start and switch sides."
+]
+},
+{
+"name": "Sumo squat",
+"group": "glutes",
+"primary": [
+"glutes",
+"adductors"
+],
+"secondary": [
+"quads"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": [
+"Stand wide with toes pointing out, holding a dumbbell between your legs.",
+"Keep your chest up.",
+"Sit down until your thighs are about parallel.",
+"Drive up and squeeze your glutes."
+]
+},
+{
+"name": "Cable squat",
+"group": "glutes",
+"primary": [
+"glutes",
+"quads"
+],
+"secondary": [
+"adductors"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 75,
+"equipment": "cable",
+"steps": [
+"Hold a rope or bar on a low pulley and step back.",
+"Stand with feet shoulder width.",
+"Squat down, leaning back slightly against the cable.",
+"Drive up through your whole foot."
+]
+},
+{
+"name": "Glute-focus back extension",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [
+"hams",
+"lowerBack"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Set up on the back extension with your toes pointed out.",
+"Round your upper back slightly and tuck your chin.",
+"Lift by squeezing your glutes.",
+"Lower slowly."
+]
+},
+{
+"name": "Reverse hyperextension",
+"group": "glutes",
+"primary": [
+"glutes",
+"lowerBack"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 75,
+"equipment": "machine",
+"steps": [
+"Lie face down on the machine or a high bench, hips at the edge.",
+"Hold on tight.",
+"Lift your legs up behind you until they're level with your body.",
+"Lower slowly."
+]
+},
+{
+"name": "High step-ups",
+"group": "glutes",
+"primary": [
+"glutes",
+"quads"
+],
+"secondary": [
+"hams"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 75,
+"equipment": "dumbbell",
+"steps": [
+"Stand in front of a high box, about hip height.",
+"Put one foot on the box.",
+"Drive through that foot to stand up tall.",
+"Step down slowly. Don't push off the back foot."
+]
+},
+{
+"name": "Glute ham raise",
+"group": "glutes",
+"primary": [
+"hams",
+"glutes"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 6,
+"repHi": 10,
+"rest": 120,
+"equipment": "machine",
+"steps": [
+"Lock your feet in the machine with your knees on the pad.",
+"Start upright.",
+"Lower forward slowly.",
+"Curl yourself back up with your hamstrings."
+]
+},
+{
+"name": "Sumo Romanian deadlift",
+"group": "glutes",
+"primary": [
+"glutes",
+"hams"
+],
+"secondary": [
+"adductors",
+"lowerBack"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "barbell",
+"steps": [
+"Stand with a wide stance, holding a bar or dumbbell.",
+"Push your hips back with soft knees.",
+"Lower until you feel a stretch in your hamstrings and inner thighs.",
+"Squeeze your glutes to stand."
+]
+},
+{
+"name": "Single-leg cable kickback",
+"group": "glutes",
+"primary": [
+"glutes"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 45,
+"equipment": "cable",
+"steps": [
+"Attach an ankle strap to a low pulley.",
+"Hold the frame and lean forward slightly.",
+"Kick back and up, squeezing your glute.",
+"Return slowly and switch legs."
+]
+},
+{
+"name": "Kettlebell sumo deadlift",
+"group": "glutes",
+"primary": [
+"glutes",
+"adductors"
+],
+"secondary": [
+"hams",
+"quads"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "other",
+"steps": [
+"Stand wide with a kettlebell between your feet.",
+"Squat down and grip the handle.",
+"Push through your feet to stand tall.",
+"Lower under control."
+]
+},
+{
+"name": "Calf raises",
+"group": "calves",
+"primary": [
+"calves"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 20,
+"rest": 60,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Seated calf raise",
+"group": "calves",
+"primary": [
+"calves"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 20,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Sit with the pad on your lower thighs and the balls of your feet on the platform.",
+"Release the safety.",
+"Lower your heels slowly for a full stretch.",
+"Push up onto your toes and pause at the top."
+]
+},
+{
+"name": "Leg press calf raise",
+"group": "calves",
+"primary": [
+"calves"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 15,
+"repHi": 20,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Sit in the leg press with your legs nearly straight and the balls of your feet on the plate.",
+"Keep your knees still.",
+"Push the plate away with your toes.",
+"Lower slowly for a full stretch."
+]
+},
+{
+"name": "Smith calf raise",
+"group": "calves",
+"primary": [
+"calves"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "smith",
+"steps": [
+"Stand on a step with the Smith bar on your upper back.",
+"Lower your heels for a full stretch.",
+"Push up onto your toes.",
+"Pause at the top, then lower slowly."
+]
+},
+{
+"name": "Single-leg calf raise",
+"group": "calves",
+"primary": [
+"calves"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 45,
+"equipment": "bodyweight",
+"steps": [
+"Stand on one foot on a step, holding something for balance.",
+"Lower your heel slowly.",
+"Push up onto your toes.",
+"Pause at the top, then switch legs."
+]
+},
+{
+"name": "Tibialis raise",
+"group": "calves",
+"primary": [
+"shins"
+],
+"secondary": [],
+"sets": 2,
+"repLo": 15,
+"repHi": 25,
+"rest": 45,
+"equipment": "bodyweight",
+"steps": [
+"Lean your back against a wall with your heels about a foot away.",
+"Keep your legs straight.",
+"Lift your toes up towards your shins.",
+"Lower slowly. This builds your shins and protects your knees."
+]
+},
+{
+"name": "Ab crunch machine",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Cable crunch",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": []
+},
+{
+"name": "Hanging knee raise",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques",
+"forearms"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 75,
+"equipment": "bodyweight",
+"steps": []
+},
+{
+"name": "Hanging leg raise",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques",
+"forearms"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 75,
+"equipment": "bodyweight",
+"steps": [
+"Hang from a bar with straight arms.",
+"Keep your legs straight.",
+"Lift them up to hip height or higher.",
+"Lower slowly without swinging."
+]
+},
+{
+"name": "Captain's chair knee raise",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "machine",
+"steps": [
+"Rest your forearms on the pads and back against the cushion.",
+"Let your legs hang down.",
+"Lift your knees towards your chest.",
+"Lower slowly. Don't swing."
+]
+},
+{
+"name": "Rotary torso machine",
+"group": "abs",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"sets": 2,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "machine",
+"steps": []
+},
+{
+"name": "Plank",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques",
+"lowerBack"
+],
+"sets": 3,
+"repLo": 30,
+"repHi": 60,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Rest on your forearms with your elbows under your shoulders.",
+"Make a straight line from head to heels.",
+"Brace your abs and squeeze your glutes.",
+"Hold for time without letting your hips sag."
+]
+},
+{
+"name": "Side plank",
+"group": "abs",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"sets": 3,
+"repLo": 20,
+"repHi": 45,
+"rest": 45,
+"equipment": "bodyweight",
+"steps": [
+"Lie on your side and prop up on one forearm.",
+"Lift your hips so your body is straight.",
+"Keep your shoulders and hips stacked.",
+"Hold, then switch sides."
+]
+},
+{
+"name": "Russian twist",
+"group": "abs",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"sets": 3,
+"repLo": 15,
+"repHi": 20,
+"rest": 45,
+"equipment": "bodyweight",
+"steps": [
+"Sit with your knees bent and lean back slightly.",
+"Hold a weight with both hands.",
+"Twist your shoulders from side to side.",
+"Keep your feet down to make it easier."
+]
+},
+{
+"name": "Ab wheel rollout",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"lats",
+"lowerBack"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 75,
+"equipment": "other",
+"steps": [
+"Kneel and hold the ab wheel under your shoulders.",
+"Brace your abs hard.",
+"Roll forward slowly as far as you can without your back sagging.",
+"Pull back to the start using your abs."
+]
+},
+{
+"name": "Cable woodchop",
+"group": "abs",
+"primary": [
+"obliques"
+],
+"secondary": [
+"abs"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "cable",
+"steps": [
+"Set a cable high and stand side-on to it.",
+"Hold the handle with both hands.",
+"Pull it down and across your body, twisting from your core.",
+"Return slowly. Finish one side, then switch."
+]
+},
+{
+"name": "Pallof press",
+"group": "abs",
+"primary": [
+"obliques",
+"abs"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 45,
+"equipment": "cable",
+"steps": [
+"Stand side-on to a cable at chest height, holding the handle at your chest.",
+"Brace your abs.",
+"Press the handle straight out in front without letting it pull you round.",
+"Bring it back slowly. Finish one side, then switch."
+]
+},
+{
+"name": "Lying leg raise",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Lie on your back with your hands under your hips.",
+"Keep your legs straight.",
+"Lift them up to vertical.",
+"Lower slowly without arching your lower back."
+]
+},
+{
+"name": "Decline sit-up",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 15,
+"rest": 60,
+"equipment": "bodyweight",
+"steps": [
+"Hook your feet into a decline bench.",
+"Cross your arms on your chest.",
+"Curl up until you're upright.",
+"Lower slowly."
+]
+},
+{
+"name": "Bicycle crunch",
+"group": "abs",
+"primary": [
+"abs",
+"obliques"
+],
+"secondary": [],
+"sets": 3,
+"repLo": 20,
+"repHi": 30,
+"rest": 45,
+"equipment": "bodyweight",
+"steps": [
+"Lie on your back with your hands by your head.",
+"Bring one knee in and turn your opposite elbow towards it.",
+"Switch sides in a pedalling motion.",
+"Go slow. Don't pull on your neck."
+]
+},
+{
+"name": "Dead bug",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques"
+],
+"sets": 3,
+"repLo": 10,
+"repHi": 12,
+"rest": 45,
+"equipment": "bodyweight",
+"steps": [
+"Lie on your back with your arms up and knees bent at 90°.",
+"Press your lower back into the floor.",
+"Lower your opposite arm and leg slowly.",
+"Return and switch sides."
+]
+},
+{
+"name": "Mountain climbers",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"quads",
+"frontDelt"
+],
+"sets": 3,
+"repLo": 20,
+"repHi": 30,
+"rest": 45,
+"equipment": "bodyweight",
+"steps": [
+"Start in a push-up position.",
+"Bring one knee towards your chest.",
+"Switch legs quickly.",
+"Keep your hips level."
+]
+},
+{
+"name": "Hack squat",
+"group": "quads",
+"primary": [
+"quads"
+],
+"secondary": [
+"glutes",
+"adductors"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 150,
+"equipment": "machine",
+"steps": [
+"Set your back against the pad with your shoulders under the pads and feet in the middle of the plate.",
+"Release the safety handles.",
+"Sit down until your thighs are at least parallel, knees over your toes.",
+"Drive back up through your whole foot without locking your knees."
+]
+},
+{
+"name": "Belt squat",
+"group": "quads",
+"primary": [
+"quads",
+"glutes"
+],
+"secondary": [
+"adductors"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "machine",
+"steps": [
+"Clip the belt around your hips and stand on the platform.",
+"Hold the handles for balance.",
+"Squat down until your thighs are about parallel.",
+"Drive back up. It loads your legs without weight on your back."
+]
+},
+{
+"name": "Trap bar deadlift",
+"group": "glutes",
+"primary": [
+"glutes",
+"hams",
+"quads"
+],
+"secondary": [
+"lowerBack",
+"traps",
+"forearms"
+],
+"sets": 3,
+"repLo": 5,
+"repHi": 8,
+"rest": 180,
+"equipment": "barbell",
+"steps": [
+"Stand inside the trap bar with feet hip width.",
+"Hinge down and grab the handles, chest up and back flat.",
+"Push the floor away to stand up tall.",
+"Lower under control. Easier on your back than a barbell deadlift."
+]
+},
+{
+"name": "Smith machine row",
+"group": "back",
+"primary": [
+"lats",
+"rhomboids"
+],
+"secondary": [
+"rearDelt",
+"biceps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "smith",
+"steps": [
+"Set the Smith bar at about knee height.",
+"Hinge forward with a flat back and grip just wider than shoulders.",
+"Row the bar to your lower ribs.",
+"Lower slowly without rounding your back."
+]
+},
+{
+"name": "Chest-supported T-bar row",
+"group": "back",
+"primary": [
+"lats",
+"rhomboids"
+],
+"secondary": [
+"rearDelt",
+"biceps",
+"traps"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 120,
+"equipment": "machine",
+"steps": [
+"Lie chest-down on the pad and grab the handles.",
+"Let your arms hang straight.",
+"Pull the handles towards your stomach, squeezing your back.",
+"Lower slowly. Your chest stays on the pad."
+]
+},
+{
+"name": "Dumbbell lunges",
+"group": "quads",
+"primary": [
+"quads",
+"glutes"
+],
+"secondary": [
+"hams",
+"adductors"
+],
+"sets": 3,
+"repLo": 8,
+"repHi": 12,
+"rest": 90,
+"equipment": "dumbbell",
+"steps": [
+"Stand tall holding a dumbbell in each hand.",
+"Step forward into a long stride.",
+"Lower until your back knee is just off the floor.",
+"Push back to standing and switch legs."
+]
+},
+{
+"name": "Reverse crunch",
+"group": "abs",
+"primary": [
+"abs"
+],
+"secondary": [
+"obliques"
+],
+"sets": 3,
+"repLo": 12,
+"repHi": 15,
+"rest": 45,
+"equipment": "bodyweight",
+"steps": [
+"Lie on your back with knees bent and feet off the floor.",
+"Hold onto something behind your head.",
+"Curl your hips up off the floor towards your chest.",
+"Lower slowly without swinging."
+]
+}
+],
+"routines": [
+{
+"id": "chest-machines",
+"area": "chest",
+"title": "Chest: machines only",
+"level": "Beginner",
+"about": "Every move on a machine, so it's safe and easy to push hard.",
+"items": [
+{
+"name": "Chest press",
+"sets": 3
+},
+{
+"name": "Incline press",
+"sets": 3
+},
+{
+"name": "Pec deck",
+"sets": 3
+},
+{
+"name": "Decline chest press",
+"sets": 2
+},
+{
+"name": "Assisted dips",
+"sets": 2
+}
+]
+},
+{
+"id": "chest-free",
+"area": "chest",
+"title": "Chest: free weights",
+"level": "Intermediate",
+"about": "The classic heavy-bar chest day with dumbbell finishers.",
+"items": [
+{
+"name": "Barbell bench press",
+"sets": 4
+},
+{
+"name": "Incline dumbbell press",
+"sets": 3
+},
+{
+"name": "Dumbbell flyes",
+"sets": 3
+},
+{
+"name": "Chest dips",
+"sets": 3
+},
+{
+"name": "Push-ups",
+"sets": 2
+}
+]
+},
+{
+"id": "chest-upper",
+"area": "chest",
+"title": "Upper chest focus",
+"level": "Intermediate",
+"about": "Builds the top shelf of the chest that most people miss.",
+"items": [
+{
+"name": "Incline barbell press",
+"sets": 4
+},
+{
+"name": "Incline dumbbell press",
+"sets": 3
+},
+{
+"name": "Low-to-high cable fly",
+"sets": 3
+},
+{
+"name": "Smith incline press",
+"sets": 3
+},
+{
+"name": "Chest press",
+"sets": 2
+}
+]
+},
+{
+"id": "chest-pump",
+"area": "chest",
+"title": "Chest pump",
+"level": "All levels",
+"about": "Lighter weights, more reps and short rests for a big pump.",
+"items": [
+{
+"name": "Chest press",
+"sets": 3
+},
+{
+"name": "Cable crossover",
+"sets": 3
+},
+{
+"name": "Incline dumbbell flyes",
+"sets": 3
+},
+{
+"name": "High-to-low cable fly",
+"sets": 3
+},
+{
+"name": "Push-ups",
+"sets": 3
+}
+]
+},
+{
+"id": "chest-tri",
+"area": "chest",
+"title": "Chest & triceps",
+"level": "Intermediate",
+"about": "Push day for the front of the upper body and the back of the arms.",
+"items": [
+{
+"name": "Chest press",
+"sets": 3
+},
+{
+"name": "Incline dumbbell press",
+"sets": 3
+},
+{
+"name": "Cable crossover",
+"sets": 3
+},
+{
+"name": "Tricep pushdown (rope)",
+"sets": 3
+},
+{
+"name": "Overhead cable extension",
+"sets": 3
+},
+{
+"name": "Skull crushers",
+"sets": 2
+}
+]
+},
+{
+"id": "back-width",
+"area": "back",
+"title": "Back width (lats)",
+"level": "Intermediate",
+"about": "Pull-downs and pull-overs for that V-taper.",
+"items": [
+{
+"name": "Wide-grip lat pulldown",
+"sets": 4
+},
+{
+"name": "Single-arm lat pulldown",
+"sets": 3
+},
+{
+"name": "Straight-arm pulldown",
+"sets": 3
+},
+{
+"name": "Lat pulldown machine",
+"sets": 3
+},
+{
+"name": "Dumbbell pullover",
+"sets": 2
+}
+]
+},
+{
+"id": "back-thick",
+"area": "back",
+"title": "Back thickness",
+"level": "Intermediate",
+"about": "Rows from every angle for a dense, thick back.",
+"items": [
+{
+"name": "Barbell row",
+"sets": 4
+},
+{
+"name": "Chest-supported row machine",
+"sets": 3
+},
+{
+"name": "Seated row",
+"sets": 3
+},
+{
+"name": "Single-arm dumbbell row",
+"sets": 3
+},
+{
+"name": "Barbell shrugs",
+"sets": 3
+}
+]
+},
+{
+"id": "back-machines",
+"area": "back",
+"title": "Back: machines only",
+"level": "Beginner",
+"about": "Easy-to-learn machines that cover the whole back.",
+"items": [
+{
+"name": "Lat pulldown machine",
+"sets": 3
+},
+{
+"name": "Chest-supported row machine",
+"sets": 3
+},
+{
+"name": "Low row machine",
+"sets": 3
+},
+{
+"name": "Reverse pec deck",
+"sets": 3
+},
+{
+"name": "Back extension machine",
+"sets": 2
+}
+]
+},
+{
+"id": "back-bi",
+"area": "back",
+"title": "Back & biceps",
+"level": "Intermediate",
+"about": "A full pull day: back first, biceps to finish.",
+"items": [
+{
+"name": "Wide-grip lat pulldown",
+"sets": 3
+},
+{
+"name": "Seated row",
+"sets": 3
+},
+{
+"name": "T-bar row",
+"sets": 3
+},
+{
+"name": "Face pulls",
+"sets": 3
+},
+{
+"name": "EZ-bar curl",
+"sets": 3
+},
+{
+"name": "Hammer curl",
+"sets": 2
+}
+]
+},
+{
+"id": "deadlift",
+"area": "back",
+"title": "Deadlift day",
+"level": "Advanced",
+"about": "Heavy hinge strength for the whole back of the body.",
+"items": [
+{
+"name": "Deadlift",
+"sets": 4
+},
+{
+"name": "Barbell row",
+"sets": 3
+},
+{
+"name": "Pull-ups",
+"sets": 3
+},
+{
+"name": "Back extension",
+"sets": 3
+},
+{
+"name": "Farmer's carry",
+"sets": 3
+}
+]
+},
+{
+"id": "legs-quads",
+"area": "quads",
+"title": "Quad focus",
+"level": "Intermediate",
+"about": "Squats, presses and extensions for big front thighs.",
+"items": [
+{
+"name": "Barbell squat",
+"sets": 4
+},
+{
+"name": "Leg press",
+"sets": 4
+},
+{
+"name": "Bulgarian split squat",
+"sets": 3
+},
+{
+"name": "Leg extension",
+"sets": 3
+},
+{
+"name": "Calf raises",
+"sets": 3
+}
+]
+},
+{
+"id": "legs-machines",
+"area": "quads",
+"title": "Legs: machines only",
+"level": "Beginner",
+"about": "A full leg day using only machines.",
+"items": [
+{
+"name": "Leg press",
+"sets": 4
+},
+{
+"name": "Leg extension",
+"sets": 3
+},
+{
+"name": "Leg curl",
+"sets": 3
+},
+{
+"name": "Hip adductor",
+"sets": 2
+},
+{
+"name": "Hip abductor",
+"sets": 2
+},
+{
+"name": "Seated calf raise",
+"sets": 3
+}
+]
+},
+{
+"id": "legs-squat",
+"area": "quads",
+"title": "Squat day",
+"level": "Advanced",
+"about": "Strength-focused squat session with support work.",
+"items": [
+{
+"name": "Barbell squat",
+"sets": 5
+},
+{
+"name": "Front squat",
+"sets": 3
+},
+{
+"name": "Walking lunges",
+"sets": 3
+},
+{
+"name": "Hamstring curl",
+"sets": 3
+},
+{
+"name": "Standing leg curl",
+"sets": 2
+}
+]
+},
+{
+"id": "legs-hams",
+"area": "hams",
+"title": "Hamstrings & glutes",
+"level": "Intermediate",
+"about": "The back of the legs: hinges, curls and thrusts.",
+"items": [
+{
+"name": "Romanian deadlift",
+"sets": 4
+},
+{
+"name": "Hip thrust",
+"sets": 4
+},
+{
+"name": "Hamstring curl",
+"sets": 3
+},
+{
+"name": "Standing leg curl",
+"sets": 3
+},
+{
+"name": "Cable pull-through",
+"sets": 3
+}
+]
+},
+{
+"id": "booty",
+"area": "glutes",
+"title": "Booty builder",
+"level": "All levels",
+"about": "The classic glute day: heavy thrusts, then isolation and burnouts.",
+"items": [
+{
+"name": "Hip thrust",
+"sets": 4
+},
+{
+"name": "Bulgarian split squat",
+"sets": 3
+},
+{
+"name": "Cable kickback",
+"sets": 3
+},
+{
+"name": "Lean-forward hip abductor",
+"sets": 3
+},
+{
+"name": "Frog pumps",
+"sets": 2
+}
+]
+},
+{
+"id": "glute-ham",
+"area": "glutes",
+"title": "Glutes & hamstrings",
+"level": "Intermediate",
+"about": "Hinges and bridges for the whole back of the legs.",
+"items": [
+{
+"name": "Romanian deadlift",
+"sets": 4
+},
+{
+"name": "B-stance hip thrust",
+"sets": 3
+},
+{
+"name": "Hamstring curl",
+"sets": 3
+},
+{
+"name": "Glute-focus back extension",
+"sets": 3
+},
+{
+"name": "Single-leg glute bridge",
+"sets": 2
+}
+]
+},
+{
+"id": "glute-shelf",
+"area": "glutes",
+"title": "Glute shelf (upper glutes)",
+"level": "Intermediate",
+"about": "Abduction and kickback angles for a rounder, lifted look.",
+"items": [
+{
+"name": "Lean-forward hip abductor",
+"sets": 4
+},
+{
+"name": "Cable hip abduction",
+"sets": 3
+},
+{
+"name": "Smith glute kickback",
+"sets": 3
+},
+{
+"name": "Curtsy lunge",
+"sets": 3
+},
+{
+"name": "Banded lateral walk",
+"sets": 2
+}
+]
+},
+{
+"id": "glute-machines",
+"area": "glutes",
+"title": "Glutes: machines only",
+"level": "Beginner",
+"about": "Easy-to-learn machines that all target the glutes.",
+"items": [
+{
+"name": "Hip thrust machine",
+"sets": 4
+},
+{
+"name": "Glute kickback machine",
+"sets": 3
+},
+{
+"name": "Hip abductor",
+"sets": 3
+},
+{
+"name": "Reverse hyperextension",
+"sets": 3
+},
+{
+"name": "Single-leg leg press",
+"sets": 3
+}
+]
+},
+{
+"id": "glute-home",
+"area": "glutes",
+"title": "Home glutes (no gym)",
+"level": "Beginner",
+"about": "Bodyweight and bands only. Do it anywhere.",
+"items": [
+{
+"name": "Banded glute bridge",
+"sets": 4
+},
+{
+"name": "Donkey kicks",
+"sets": 3
+},
+{
+"name": "Fire hydrants",
+"sets": 3
+},
+{
+"name": "Banded clamshells",
+"sets": 3
+},
+{
+"name": "Frog pumps",
+"sets": 3
+},
+{
+"name": "Banded lateral walk",
+"sets": 2
+}
+]
+},
+{
+"id": "lower-sculpt",
+"area": "glutes",
+"title": "Lower body sculpt",
+"level": "Intermediate",
+"about": "Glutes, quads and hamstrings for a balanced lower body.",
+"items": [
+{
+"name": "Smith reverse lunge",
+"sets": 3
+},
+{
+"name": "Leg press",
+"sets": 3
+},
+{
+"name": "Kas glute bridge",
+"sets": 3
+},
+{
+"name": "Leg curl",
+"sets": 3
+},
+{
+"name": "Sumo squat",
+"sets": 3
+},
+{
+"name": "Hip adductor",
+"sets": 2
+}
+]
+},
+{
+"id": "glute-strength",
+"area": "glutes",
+"title": "Glute strength day",
+"level": "Advanced",
+"about": "Heavy compound lifts to build strong, powerful glutes.",
+"items": [
+{
+"name": "Sumo deadlift",
+"sets": 4
+},
+{
+"name": "Hip thrust",
+"sets": 4
+},
+{
+"name": "Deficit reverse lunge",
+"sets": 3
+},
+{
+"name": "Glute ham raise",
+"sets": 3
+}
+]
+},
+{
+"id": "glute-pump",
+"area": "glutes",
+"title": "Glute pump finisher",
+"level": "All levels",
+"about": "A short burner to finish any leg day.",
+"items": [
+{
+"name": "Frog pumps",
+"sets": 3
+},
+{
+"name": "Single-leg cable kickback",
+"sets": 3
+},
+{
+"name": "Cable hip abduction",
+"sets": 3
+},
+{
+"name": "Banded clamshells",
+"sets": 2
+}
+]
+},
+{
+"id": "glutes",
+"area": "glutes",
+"title": "Glute builder",
+"level": "All levels",
+"about": "Thrusts, kickbacks and abduction to grow the glutes.",
+"items": [
+{
+"name": "Hip thrust",
+"sets": 4
+},
+{
+"name": "Bulgarian split squat",
+"sets": 3
+},
+{
+"name": "Cable kickback",
+"sets": 3
+},
+{
+"name": "Hip abductor",
+"sets": 3
+},
+{
+"name": "Glute bridge",
+"sets": 2
+}
+]
+},
+{
+"id": "legs-full",
+"area": "quads",
+"title": "Complete leg day",
+"level": "Intermediate",
+"about": "Quads, hamstrings, glutes and calves in one session.",
+"items": [
+{
+"name": "Leg press",
+"sets": 4
+},
+{
+"name": "Romanian deadlift",
+"sets": 3
+},
+{
+"name": "Leg extension",
+"sets": 3
+},
+{
+"name": "Leg curl",
+"sets": 3
+},
+{
+"name": "Walking lunges",
+"sets": 2
+},
+{
+"name": "Calf raises",
+"sets": 4
+}
+]
+},
+{
+"id": "calves",
+"area": "calves",
+"title": "Calves & lower legs",
+"level": "All levels",
+"about": "Standing, seated and front-of-shin work.",
+"items": [
+{
+"name": "Calf raises",
+"sets": 4
+},
+{
+"name": "Seated calf raise",
+"sets": 4
+},
+{
+"name": "Leg press calf raise",
+"sets": 3
+},
+{
+"name": "Tibialis raise",
+"sets": 2
+}
+]
+},
+{
+"id": "sh-boulder",
+"area": "shoulders",
+"title": "Boulder shoulders",
+"level": "Intermediate",
+"about": "Heavy on the side delts for wider shoulders.",
+"items": [
+{
+"name": "Shoulder press machine",
+"sets": 3
+},
+{
+"name": "Lateral raises",
+"sets": 4
+},
+{
+"name": "Cable lateral raise",
+"sets": 3
+},
+{
+"name": "Lateral raise machine",
+"sets": 3
+},
+{
+"name": "Face pulls",
+"sets": 3
+}
+]
+},
+{
+"id": "sh-free",
+"area": "shoulders",
+"title": "Shoulders: free weights",
+"level": "Intermediate",
+"about": "Presses and raises with bars and dumbbells.",
+"items": [
+{
+"name": "Overhead press",
+"sets": 4
+},
+{
+"name": "Arnold press",
+"sets": 3
+},
+{
+"name": "Lateral raises",
+"sets": 4
+},
+{
+"name": "Rear delt dumbbell fly",
+"sets": 3
+},
+{
+"name": "Shrugs",
+"sets": 3
+}
+]
+},
+{
+"id": "sh-rear",
+"area": "shoulders",
+"title": "Rear delts & posture",
+"level": "All levels",
+"about": "Fixes rounded shoulders and builds the back of the delts.",
+"items": [
+{
+"name": "Face pulls",
+"sets": 4
+},
+{
+"name": "Reverse pec deck",
+"sets": 3
+},
+{
+"name": "Cable rear delt fly",
+"sets": 3
+},
+{
+"name": "External rotation",
+"sets": 2
+},
+{
+"name": "Wide-grip cable row",
+"sets": 3
+}
+]
+},
+{
+"id": "arms",
+"area": "biceps",
+"title": "Arm blaster",
+"level": "Intermediate",
+"about": "Biceps and triceps back and forth for a massive pump.",
+"items": [
+{
+"name": "EZ-bar curl",
+"sets": 3
+},
+{
+"name": "Skull crushers",
+"sets": 3
+},
+{
+"name": "Incline dumbbell curl",
+"sets": 3
+},
+{
+"name": "Overhead cable extension",
+"sets": 3
+},
+{
+"name": "Hammer curl",
+"sets": 3
+},
+{
+"name": "Tricep pushdown (rope)",
+"sets": 3
+}
+]
+},
+{
+"id": "biceps",
+"area": "biceps",
+"title": "Biceps & forearms",
+"level": "All levels",
+"about": "Every curl angle plus grip work.",
+"items": [
+{
+"name": "Standing curl",
+"sets": 3
+},
+{
+"name": "Preacher curl",
+"sets": 3
+},
+{
+"name": "Spider curl",
+"sets": 3
+},
+{
+"name": "Hammer curl",
+"sets": 3
+},
+{
+"name": "Reverse curl",
+"sets": 2
+},
+{
+"name": "Wrist curls",
+"sets": 2
+}
+]
+},
+{
+"id": "triceps",
+"area": "triceps",
+"title": "Triceps focus",
+"level": "All levels",
+"about": "All three heads of the triceps, which make up most of the arm.",
+"items": [
+{
+"name": "Close-grip bench press",
+"sets": 3
+},
+{
+"name": "Overhead tricep extension",
+"sets": 3
+},
+{
+"name": "Tricep pushdown (bar)",
+"sets": 3
+},
+{
+"name": "Single-arm pushdown",
+"sets": 3
+},
+{
+"name": "Bench dips",
+"sets": 2
+}
+]
+},
+{
+"id": "abs",
+"area": "abs",
+"title": "Abs circuit",
+"level": "All levels",
+"about": "Upper abs, lower abs and obliques with short rests.",
+"items": [
+{
+"name": "Cable crunch",
+"sets": 3
+},
+{
+"name": "Hanging leg raise",
+"sets": 3
+},
+{
+"name": "Russian twist",
+"sets": 3
+},
+{
+"name": "Plank",
+"sets": 3
+},
+{
+"name": "Bicycle crunch",
+"sets": 2
+}
+]
+},
+{
+"id": "core",
+"area": "abs",
+"title": "Core strength",
+"level": "All levels",
+"about": "Anti-rotation and bracing for a strong, stable midsection.",
+"items": [
+{
+"name": "Pallof press",
+"sets": 3
+},
+{
+"name": "Ab wheel rollout",
+"sets": 3
+},
+{
+"name": "Side plank",
+"sets": 3
+},
+{
+"name": "Dead bug",
+"sets": 3
+},
+{
+"name": "Back extension",
+"sets": 2
+}
+]
+},
+{
+"id": "push",
+"area": "chest",
+"title": "Push day",
+"level": "Intermediate",
+"about": "Chest, shoulders and triceps.",
+"items": [
+{
+"name": "Chest press",
+"sets": 4
+},
+{
+"name": "Shoulder press machine",
+"sets": 3
+},
+{
+"name": "Incline dumbbell press",
+"sets": 3
+},
+{
+"name": "Lateral raises",
+"sets": 3
+},
+{
+"name": "Tricep pushdown (rope)",
+"sets": 3
+},
+{
+"name": "Overhead cable extension",
+"sets": 2
+}
+]
+},
+{
+"id": "pull",
+"area": "back",
+"title": "Pull day",
+"level": "Intermediate",
+"about": "Back, rear delts and biceps.",
+"items": [
+{
+"name": "Wide-grip lat pulldown",
+"sets": 4
+},
+{
+"name": "Seated row",
+"sets": 3
+},
+{
+"name": "Chest-supported dumbbell row",
+"sets": 3
+},
+{
+"name": "Face pulls",
+"sets": 3
+},
+{
+"name": "EZ-bar curl",
+"sets": 3
+},
+{
+"name": "Hammer curl",
+"sets": 2
+}
+]
+},
+{
+"id": "upper",
+"area": "chest",
+"title": "Upper body",
+"level": "Intermediate",
+"about": "Chest, back, shoulders and arms in one go.",
+"items": [
+{
+"name": "Chest press",
+"sets": 3
+},
+{
+"name": "Wide-grip lat pulldown",
+"sets": 3
+},
+{
+"name": "Shoulder press machine",
+"sets": 3
+},
+{
+"name": "Seated row",
+"sets": 3
+},
+{
+"name": "Dumbbell curl",
+"sets": 2
+},
+{
+"name": "Tricep pushdown (rope)",
+"sets": 2
+}
+]
+},
+{
+"id": "lower",
+"area": "quads",
+"title": "Lower body",
+"level": "Intermediate",
+"about": "Quads, hamstrings, glutes, calves and core.",
+"items": [
+{
+"name": "Leg press",
+"sets": 4
+},
+{
+"name": "Romanian deadlift",
+"sets": 3
+},
+{
+"name": "Leg extension",
+"sets": 3
+},
+{
+"name": "Leg curl",
+"sets": 3
+},
+{
+"name": "Calf raises",
+"sets": 3
+},
+{
+"name": "Cable crunch",
+"sets": 3
+}
+]
+},
+{
+"id": "full",
+"area": "chest",
+"title": "Full body",
+"level": "Beginner",
+"about": "Every major muscle in about an hour. Great three times a week.",
+"items": [
+{
+"name": "Chest press",
+"sets": 3
+},
+{
+"name": "Leg press",
+"sets": 3
+},
+{
+"name": "Lat pulldown machine",
+"sets": 3
+},
+{
+"name": "Shoulder press machine",
+"sets": 2
+},
+{
+"name": "Leg curl",
+"sets": 2
+},
+{
+"name": "Seated row",
+"sets": 2
+},
+{
+"name": "Ab crunch machine",
+"sets": 2
+}
+]
+},
+{
+"id": "burn",
+"area": "abs",
+"title": "Fat-burn circuit",
+"level": "All levels",
+"about": "Light weights, high reps, little rest. Keeps your heart rate up.",
+"items": [
+{
+"name": "Kettlebell swing",
+"sets": 3
+},
+{
+"name": "Goblet squat",
+"sets": 3
+},
+{
+"name": "Push-ups",
+"sets": 3
+},
+{
+"name": "Single-arm cable row",
+"sets": 3
+},
+{
+"name": "Mountain climbers",
+"sets": 3
+},
+{
+"name": "Walking lunges",
+"sets": 3
+}
+]
+},
+{
+"id": "quick",
+"area": "chest",
+"title": "30-minute express",
+"level": "All levels",
+"about": "Short on time? Big compound machines, two sets each.",
+"items": [
+{
+"name": "Chest press",
+"sets": 2
+},
+{
+"name": "Leg press",
+"sets": 2
+},
+{
+"name": "Lat pulldown machine",
+"sets": 2
+},
+{
+"name": "Shoulder press machine",
+"sets": 2
+},
+{
+"name": "Seated row",
+"sets": 2
+},
+{
+"name": "Ab crunch machine",
+"sets": 2
+}
+]
+}
+]
+}

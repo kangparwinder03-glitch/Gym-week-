@@ -1,0 +1,197 @@
+import Foundation
+import SwiftUI
+
+/// Holds all your training data and saves it on the phone after every change.
+@MainActor
+final class Store: ObservableObject {
+    static let shared = Store()
+
+    @Published var data: AppData {
+        didSet { scheduleSave(); onChange?() }
+    }
+    /// The day shown on the Workout tab (0 = Monday … 6 = Sunday), defaults to today.
+    @Published var selectedDay: Int = Date().weekdayIndex
+    @Published var celebration: Celebration?
+
+    var onChange: (() -> Void)?
+    private var saveTask: Task<Void, Never>?
+
+    private static var fileURL: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("gymweek.json")
+    }
+    private static var backupURL: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("gymweek-previous.json")
+    }
+
+    init() {
+        let dec = JSONDecoder()
+        dec.dateDecodingStrategy = .iso8601
+        if let d = try? Data(contentsOf: Store.fileURL), let a = try? dec.decode(AppData.self, from: d) {
+            data = a
+        } else if let d = try? Data(contentsOf: Store.backupURL), let a = try? dec.decode(AppData.self, from: d) {
+            data = a
+        } else {
+            data = AppData()
+        }
+        ExerciseLibrary.shared.custom = data.customExercises
+    }
+
+    // MARK: Saving
+
+    private func scheduleSave() {
+        saveTask?.cancel()
+        saveTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 400_000_000)
+            guard !Task.isCancelled else { return }
+            self?.saveNow()
+        }
+    }
+
+    func saveNow() {
+        guard let d = try? Store.encoder.encode(data) else { return }
+        let fm = FileManager.default
+        if fm.fileExists(atPath: Store.fileURL.path) {
+            try? fm.removeItem(at: Store.backupURL)
+            try? fm.copyItem(at: Store.fileURL, to: Store.backupURL)
+        }
+        try? d.write(to: Store.fileURL, options: [.atomic, .completeFileProtection])
+    }
+
+    static var encoder: JSONEncoder {
+        let e = JSONEncoder()
+        e.dateEncodingStrategy = .iso8601
+        e.outputFormatting = [.prettyPrinted, .sortedKeys]
+        return e
+    }
+
+    // MARK: Units
+
+    var unit: String { data.profile.unit }
+    func show(_ kg: Double) -> String { Units.format(Units.display(kg, unit: unit)) }
+    func showWithUnit(_ kg: Double) -> String { "\(show(kg)) \(unit)" }
+
+    // MARK: Plan
+
+    func planDay(_ i: Int) -> PlanDay { data.plan.first { $0.id == i } ?? PlanDay(id: i, title: "Rest", isRest: true) }
+
+    func updatePlanDay(_ day: PlanDay) {
+        if let i = data.plan.firstIndex(where: { $0.id == day.id }) { data.plan[i] = day } else { data.plan.append(day) }
+    }
+
+    /// The calendar date of a weekday in the current week.
+    func date(ofWeekday i: Int) -> Date { Date().weekStart.adding(days: i) }
+
+    // MARK: Sessions
+
+    func sessionIndex(on day: Date) -> Int? { data.sessions.firstIndex { $0.day == day.dayStart } }
+    func session(on day: Date) -> Session? { sessionIndex(on: day).map { data.sessions[$0] } }
+
+    @discardableResult
+    func ensureSession(on day: Date) -> Int {
+        if let i = sessionIndex(on: day) { return i }
+        let pd = planDay(day.weekdayIndex)
+        data.sessions.append(Session(day: day.dayStart, title: pd.isRest ? "Extra session" : pd.title, start: Date()))
+        return data.sessions.count - 1
+    }
+
+    /// Logs a set and returns a celebration if it beats your best.
+    @discardableResult
+    func logSet(exercise: String, kg: Double, reps: Int, on day: Date = Date(), fromWatch: Bool = false) -> Celebration? {
+        let pb = Coach.checkPB(exercise: exercise, kg: kg, reps: reps, sessions: data.sessions, unit: unit)
+        let si = ensureSession(on: day)
+        var s = data.sessions[si]
+        let set = LoggedSet(kg: kg, reps: reps, fromWatch: fromWatch)
+        if let ei = s.exercises.firstIndex(where: { $0.name == exercise }) {
+            s.exercises[ei].sets.append(set)
+        } else {
+            s.exercises.append(ExerciseLog(name: exercise, sets: [set]))
+        }
+        if s.end != nil { s.end = Date() }
+        data.sessions[si] = s
+        if let pb { celebration = pb }
+        return pb
+    }
+
+    func deleteSet(exercise: String, setID: UUID, on day: Date) {
+        guard let si = sessionIndex(on: day), let ei = data.sessions[si].exercises.firstIndex(where: { $0.name == exercise }) else { return }
+        data.sessions[si].exercises[ei].sets.removeAll { $0.id == setID }
+        if data.sessions[si].exercises[ei].sets.isEmpty { data.sessions[si].exercises.remove(at: ei) }
+        if data.sessions[si].exercises.isEmpty { data.sessions.remove(at: si) }
+    }
+
+    func sets(for exercise: String, on day: Date) -> [LoggedSet] {
+        session(on: day)?.exercises.first { $0.name == exercise }?.sets ?? []
+    }
+
+    func finishWorkout(on day: Date) async {
+        guard let si = sessionIndex(on: day) else { return }
+        var s = data.sessions[si]
+        let lastSet = s.exercises.flatMap(\.sets).map(\.at).max() ?? Date()
+        let firstSet = s.exercises.flatMap(\.sets).map(\.at).min() ?? s.start
+        s.start = min(s.start, firstSet)
+        s.end = max(lastSet, s.start.addingTimeInterval(60))
+        data.sessions[si] = s
+        if data.profile.healthOn && !s.savedToHealth {
+            let ok = await HealthService.shared.saveWorkout(s)
+            if ok, let j = sessionIndex(on: day) { data.sessions[j].savedToHealth = true }
+        }
+        RestTimer.shared.stop()
+    }
+
+    func reopenWorkout(on day: Date) {
+        guard let si = sessionIndex(on: day) else { return }
+        data.sessions[si].end = nil
+    }
+
+    // MARK: Body weight
+
+    func addWeight(kg: Double, date: Date = Date()) {
+        data.weights.removeAll { $0.date.dayStart == date.dayStart }
+        data.weights.append(BodyWeight(date: date, kg: kg))
+        data.weights.sort { $0.date < $1.date }
+        if data.profile.healthOn { Task { await HealthService.shared.saveWeight(kg: kg, date: date) } }
+    }
+
+    var latestWeight: Double? { data.weights.last?.kg }
+
+    // MARK: Custom exercises
+
+    func addCustomExercise(_ e: LibraryExercise) {
+        data.customExercises.removeAll { $0.name.lowercased() == e.name.lowercased() }
+        data.customExercises.append(e)
+        ExerciseLibrary.shared.custom = data.customExercises
+    }
+
+    // MARK: Backup
+
+    func exportFile() -> URL? {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Gym-Week-backup-\(Date().formatted(.iso8601.year().month().day())).json")
+        guard let d = try? Store.encoder.encode(data) else { return nil }
+        try? d.write(to: url, options: .atomic)
+        return url
+    }
+
+    func importFile(_ url: URL) -> Bool {
+        let ok = url.startAccessingSecurityScopedResource()
+        defer { if ok { url.stopAccessingSecurityScopedResource() } }
+        let dec = JSONDecoder()
+        dec.dateDecodingStrategy = .iso8601
+        guard let d = try? Data(contentsOf: url), let a = try? dec.decode(AppData.self, from: d) else { return false }
+        data = a
+        ExerciseLibrary.shared.custom = a.customExercises
+        return true
+    }
+
+    func resetEverything() {
+        data = AppData()
+        ExerciseLibrary.shared.custom = []
+        selectedDay = Date().weekdayIndex
+    }
+}
+
+struct Celebration: Identifiable, Equatable {
+    let id = UUID()
+    let exercise: String
+    let headline: String      // e.g. "New best weight"
+    let detail: String        // e.g. "62.5 kg × 8, beating 60 kg"
+}

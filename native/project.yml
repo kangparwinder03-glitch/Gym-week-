@@ -1,0 +1,49 @@
+name: GymWeek
+options:
+  bundleIdPrefix: com.kangparwinder03
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  GymWeek:
+    type: application
+    platform: iOS
+    sources:
+      - path: GymWeek
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kangparwinder03.gymweek
+        PRODUCT_NAME: Gym Week
+        INFOPLIST_FILE: GymWeek/Info.plist
+        CODE_SIGN_ENTITLEMENTS: GymWeek/GymWeek.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+    dependencies:
+      - target: GymWeekWatch
+    scheme: {}
+  GymWeekWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: GymWeekWatch
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kangparwinder03.gymweek.watchkitapp
+        PRODUCT_NAME: Gym Week
+        INFOPLIST_FILE: GymWeekWatch/Info.plist
+        CODE_SIGN_ENTITLEMENTS: GymWeekWatch/GymWeekWatch.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+    scheme: {}
