@@ -8,6 +8,7 @@ struct TodayView: View {
     @State private var showAdd = false
     @State private var finishing = false
     @State private var showSummary: Session?
+    @State private var autoOpen: PlannedExercise?
 
     private var dayIndex: Int { store.selectedDay }
     private var date: Date { store.date(ofWeekday: dayIndex) }
@@ -78,6 +79,17 @@ struct TodayView: View {
             }
         }
         .sheet(item: $showSummary) { s in SessionSummary(session: s) }
+        .navigationDestination(item: $autoOpen) { p in ExerciseLogView(planned: p, date: date) }
+        .onAppear {
+            let u = UserDefaults.standard
+            if u.bool(forKey: "openExercise") { u.set(false, forKey: "openExercise"); autoOpen = rows.first }
+            if u.bool(forKey: "showOrder") { u.set(false, forKey: "showOrder"); showOrder = true }
+            if u.bool(forKey: "showPB") {
+                u.set(false, forKey: "showPB")
+                store.celebration = Celebration(exercise: "Chest press", headline: "New heaviest weight", detail: "62.5 kg × 8, beating 60 kg")
+            }
+            if u.bool(forKey: "showRest") { u.set(false, forKey: "showRest"); RestTimer.shared.start(seconds: 95, next: "Chest press, set 3") }
+        }
     }
 
     private var header: some View {

@@ -4,7 +4,7 @@ import SwiftUI
 struct RootView: View {
     @EnvironmentObject var store: Store
     @EnvironmentObject var timer: RestTimer
-    @State private var tab = 0
+    @State private var tab = UserDefaults.standard.integer(forKey: "tab")
 
     var body: some View {
         TabView(selection: $tab) {

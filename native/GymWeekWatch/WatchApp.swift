@@ -38,6 +38,13 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
         if let d = UserDefaults.standard.data(forKey: cacheKey), let t = try? JSONDecoder().decode(WatchToday.self, from: d) {
             today = t
         }
+        if UserDefaults.standard.bool(forKey: "demoData") {
+            today = WatchToday(dayTitle: "Upper A", isRest: false, unit: "kg", restSeconds: 120, exercises: [
+                WatchExercise(name: "Chest press", setsPlanned: 3, setsDone: 2, targetKg: 62.5, targetReps: 8, lastSummary: "60 kg × 10, 10, 9"),
+                WatchExercise(name: "Lat pulldown machine", setsPlanned: 3, setsDone: 0, targetKg: 55, targetReps: 10, lastSummary: "55 kg × 9, 8, 8"),
+                WatchExercise(name: "Shoulder press machine", setsPlanned: 3, setsDone: 0, targetKg: 40, targetReps: 10, lastSummary: "40 kg × 9, 9, 8")
+            ], updated: Date())
+        }
     }
 
     func activate() {

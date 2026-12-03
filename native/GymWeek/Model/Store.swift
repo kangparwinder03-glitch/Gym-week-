@@ -33,6 +33,8 @@ final class Store: ObservableObject {
         } else {
             data = AppData()
         }
+        if DemoData.requested { data = DemoData.make() }
+        if UserDefaults.standard.object(forKey: "day") != nil { selectedDay = UserDefaults.standard.integer(forKey: "day") }
         ExerciseLibrary.shared.custom = data.customExercises
     }
 

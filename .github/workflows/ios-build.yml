@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-15-intel, macos-26]
+        os: [macos-15-intel, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
@@ -34,7 +34,7 @@ jobs:
           set +e
           xcodebuild -project GymWeek.xcodeproj -scheme GymWeek -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build.log" 2>&1
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build.log" 2>&1
           echo $? > "$RUNNER_TEMP/status.txt"
           grep -E "error:|fatal error" "$RUNNER_TEMP/build.log" | sort -u > "$RUNNER_TEMP/errors.txt"
           grep -E "warning:" "$RUNNER_TEMP/build.log" | grep -v "appintents" | sort -u | head -150 > "$RUNNER_TEMP/warnings.txt"
@@ -42,7 +42,45 @@ jobs:
           cat "$RUNNER_TEMP/errors.txt" | head -80
           exit 0
 
+      - name: Screenshots in the iPhone and Watch simulators
+        if: always()
+        working-directory: native
+        run: |
+          OUT="$RUNNER_TEMP/out"; mkdir -p "$OUT"
+          test "$(cat $RUNNER_TEMP/status.txt)" = "0" || exit 0
+          xcrun simctl list devices available > "$RUNNER_TEMP/devices.txt"
+          PHONE=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone 16') and 'Plus' not in x['name'] and 'e' != x['name'][-1]];print(c[0]['udid'] if c else '')")
+          WATCH=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for k,v in d.items() if 'watchOS' in k for x in v if 'Series' in x['name'] or 'Ultra' in x['name']];print(c[0]['udid'] if c else '')")
+          echo "phone=$PHONE watch=$WATCH"
+          BID=com.kangparwinder03.gymweek
+          if [ -n "$PHONE" ]; then
+            xcrun simctl boot "$PHONE" || true
+            xcrun simctl bootstatus "$PHONE" -b
+            xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+            xcrun simctl install "$PHONE" "build/Build/Products/Debug-iphonesimulator/Gym Week.app"
+            shot() { n=$1; shift; xcrun simctl terminate "$PHONE" $BID 2>/dev/null || true; xcrun simctl launch "$PHONE" $BID "$@" >/dev/null; sleep 9; xcrun simctl io "$PHONE" screenshot "$OUT/phone_$n.png"; }
+            shot 01_onboarding
+            shot 02_today -demoData YES -day 0
+            shot 03_exercise -demoData YES -day 0 -openExercise YES
+            shot 04_order -demoData YES -day 1 -showOrder YES
+            shot 05_rest -demoData YES -day 0 -showRest YES
+            shot 06_pb -demoData YES -day 0 -showPB YES
+            shot 07_plan -demoData YES -tab 1
+            shot 08_progress -demoData YES -tab 2
+            shot 09_body -demoData YES -tab 3
+            shot 10_you -demoData YES -tab 4
+          fi
+          if [ -n "$WATCH" ]; then
+            xcrun simctl boot "$WATCH" || true
+            xcrun simctl bootstatus "$WATCH" -b
+            xcrun simctl install "$WATCH" "build/Build/Products/Debug-watchsimulator/Gym Week.app" && \
+            xcrun simctl launch "$WATCH" $BID.watchkitapp -demoData YES >/dev/null && sleep 10 && \
+            xcrun simctl io "$WATCH" screenshot "$OUT/watch_01_today.png" || true
+          fi
+          ls -la "$OUT"
+
       - name: Save the build report to the ci-logs branch
+        if: always()
         run: |
           git config user.name "Gym Week CI"
           git config user.email "ci@users.noreply.github.com"
@@ -50,8 +88,8 @@ jobs:
           echo "${GITHUB_SHA} ${{ matrix.os }}" > "$RUNNER_TEMP/out/commit.txt"
           git checkout --orphan ci-logs-tmp
           git rm -rf . -q
-          cp "$RUNNER_TEMP/out/"*.txt .
-          git add *.txt
+          cp "$RUNNER_TEMP/out/"* .
+          git add -A .
           git commit -qm "Build report for ${GITHUB_SHA}"
           git push -f origin HEAD:ci-logs-${{ matrix.os }}
 
