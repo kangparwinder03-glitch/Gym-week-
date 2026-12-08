@@ -58,7 +58,7 @@ jobs:
             xcrun simctl bootstatus "$PHONE" -b
             xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 || true
             xcrun simctl install "$PHONE" "build/Build/Products/Debug-iphonesimulator/Gym Week.app"
-            shot() { n=$1; shift; xcrun simctl terminate "$PHONE" $BID 2>/dev/null || true; xcrun simctl launch "$PHONE" $BID "$@" >/dev/null; sleep 9; xcrun simctl io "$PHONE" screenshot "$OUT/phone_$n.png"; }
+            shot() { n=$1; shift; xcrun simctl terminate "$PHONE" $BID 2>/dev/null || true; xcrun simctl launch "$PHONE" $BID "$@" >> "$OUT/launches.txt" 2>&1; sleep 9; xcrun simctl io "$PHONE" screenshot "$OUT/phone_$n.png"; }
             shot 01_onboarding
             sleep 3; shot 02_today -demoData YES; sleep 4; shot 02_today -demoData YES
             shot 03_exercise -demoData YES -openExercise YES
@@ -81,6 +81,11 @@ jobs:
             xcrun simctl launch "$WATCH" $BID.watchkitapp -demoData YES >/dev/null && sleep 10 && \
             xcrun simctl io "$WATCH" screenshot "$OUT/watch_01_today.png" || true
           fi
+          # crash reports from the simulator, if the app crashed
+          for f in ~/Library/Logs/DiagnosticReports/*.ips; do
+            [ -f "$f" ] || continue
+            if grep -q "gymweek\|Gym Week" "$f"; then head -c 60000 "$f" > "$OUT/crash_$(basename "$f" .ips).txt"; fi
+          done
           ls -la "$OUT"
 
       - name: Save the build report to the ci-logs branch
