@@ -144,6 +144,23 @@ enum Theme {
         }
     }
 
+    /// The day's colour as hex, for the Watch.
+    static func dayHex(_ d: PlanDay) -> String {
+        if let c = d.color { return c }
+        var count: [String: Int] = [:]
+        for e in d.exercises { count[ExerciseLibrary.shared.info(e.name).group, default: 0] += 1 }
+        switch count.max(by: { $0.value < $1.value })?.key ?? "" {
+        case "chest": return "#ff6b6b"
+        case "back": return "#4dabf7"
+        case "shoulders": return "#69db7c"
+        case "biceps", "triceps", "forearms": return "#f783ac"
+        case "quads", "hams", "calves": return "#ffd43b"
+        case "glutes": return "#ff922b"
+        case "abs": return "#38d9a9"
+        default: return "#ff3d3d"
+        }
+    }
+
     /// Colour for a planned day, from what it mostly trains.
     static func dayColor(_ d: PlanDay) -> Color {
         if d.isRest { return Color(red: 0.43, green: 0.42, blue: 0.40) }

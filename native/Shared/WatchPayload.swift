@@ -8,6 +8,7 @@ struct WatchToday: Codable, Equatable {
     var restSeconds: Int
     var exercises: [WatchExercise]
     var updated: Date
+    var color: String? = nil      // the workout's colour (hex), like the app
 }
 
 struct WatchExercise: Codable, Equatable, Identifiable, Hashable {
@@ -19,6 +20,7 @@ struct WatchExercise: Codable, Equatable, Identifiable, Hashable {
     var targetReps: Int?
     var lastSummary: String   // e.g. "60 kg × 10, 10, 9"
     var restSeconds: Int? = nil   // this exercise's own rest; falls back to the day's default
+    var bestKg: Double? = nil     // heaviest before today, so the Watch can spot a PB
 }
 
 /// What the Watch sends back when you log a set on your wrist.

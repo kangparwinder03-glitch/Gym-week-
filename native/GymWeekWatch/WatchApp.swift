@@ -11,6 +11,13 @@ struct GymWeekWatchApp: App {
     var body: some Scene {
         WindowGroup {
             NavigationStack { WatchTodayView() }
+                .overlay {
+                    if let pb = model.pb {
+                        PBScreen(pb: pb) { model.pb = nil }
+                    } else if let end = model.restEnds {
+                        RestScreen(end: end, total: model.restTotal)
+                    }
+                }
                 .environmentObject(model)
                 .environmentObject(workout)
                 .tint(Color(red: 1, green: 0.23, blue: 0.23))
@@ -27,6 +34,10 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
     @Published var today: WatchToday?
     @Published var restEnds: Date?
     @Published var restTotal: TimeInterval = 0
+    @Published var restNext = ""
+    @Published var pb: PB?
+
+    struct PB { let exercise: String; let text: String; let detail: String }
 
     private let cacheKey = "gw.today"
 
@@ -36,11 +47,16 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
             today = t
         }
         if UserDefaults.standard.bool(forKey: "demoData") {
-            today = WatchToday(dayTitle: "Upper A", isRest: false, unit: "kg", restSeconds: 120, exercises: [
-                WatchExercise(name: "Chest press", setsPlanned: 3, setsDone: 2, targetKg: 62.5, targetReps: 8, lastSummary: "60 kg × 10, 10, 9"),
-                WatchExercise(name: "Lat pulldown machine", setsPlanned: 3, setsDone: 0, targetKg: 55, targetReps: 10, lastSummary: "55 kg × 9, 8, 8"),
-                WatchExercise(name: "Shoulder press machine", setsPlanned: 3, setsDone: 0, targetKg: 40, targetReps: 10, lastSummary: "40 kg × 9, 9, 8")
-            ], updated: Date())
+            today = WatchToday(dayTitle: "Lower body", isRest: false, unit: "kg", restSeconds: 120, exercises: [
+                WatchExercise(name: "Leg press", setsPlanned: 4, setsDone: 2, targetKg: 62.5, targetReps: 10, lastSummary: "62.5 kg × 10, 9, 9", bestKg: 62.5),
+                WatchExercise(name: "Romanian deadlift", setsPlanned: 3, setsDone: 0, targetKg: 40, targetReps: 10, lastSummary: "37.5 kg × 10, 10, 9"),
+                WatchExercise(name: "Leg extension", setsPlanned: 3, setsDone: 0, targetKg: 32.5, targetReps: 12, lastSummary: "32.5 kg × 12, 11, 10")
+            ], updated: Date(), color: "#ffd43b")
+            switch UserDefaults.standard.string(forKey: "watchScreen") {
+            case "rest": restNext = "Leg press, set 3"; restTotal = 150; restEnds = Date().addingTimeInterval(102)
+            case "pb": pb = PB(exercise: "Leg press", text: "65 KG × 10", detail: "+2.5 KG ON YOUR BEST · +250 XP")
+            default: break
+            }
         }
     }
 
@@ -68,11 +84,32 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
             s.transferUserInfo(msg)
         }
         WKInterfaceDevice.current().play(.success)
+        if let best = today?.exercises.first(where: { $0.name == exercise })?.bestKg, kg > best + 0.01 {
+            let u = unit
+            pb = PB(exercise: exercise, text: "\(Units.format(Units.display(kg, unit: u))) \(u.uppercased()) × \(reps)",
+                    detail: "+\(Units.format(Units.display(kg - best, unit: u))) \(u.uppercased()) ON YOUR BEST · +250 XP")
+            if var t = today, let i = t.exercises.firstIndex(where: { $0.name == exercise }) { t.exercises[i].bestKg = kg; today = t }
+            WKInterfaceDevice.current().play(.notification)
+        }
         let rest = today?.exercises.first { $0.name == exercise }?.restSeconds ?? today?.restSeconds ?? 120
         startRest(seconds: rest, next: exercise)
     }
 
+    func addRest(_ s: Int) {
+        guard let e = restEnds else { return }
+        restEnds = e.addingTimeInterval(TimeInterval(s)); restTotal += TimeInterval(s)
+        let left = max(1, restEnds!.timeIntervalSinceNow)
+        let c = UNUserNotificationCenter.current()
+        c.removePendingNotificationRequests(withIdentifiers: ["watchRest"])
+        let content = UNMutableNotificationContent()
+        content.title = "Rest over"; content.body = "Next set: \(restNext)"; content.sound = .default
+        c.add(UNNotificationRequest(identifier: "watchRest", content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: left, repeats: false)))
+    }
+
     func startRest(seconds: Int, next: String) {
+        if let e = today?.exercises.first(where: { $0.name == next }) {
+            restNext = e.setsDone >= e.setsPlanned ? (today?.exercises.first { $0.setsDone < $0.setsPlanned }?.name ?? "Done") : "\(next), set \(e.setsDone + 1)"
+        } else { restNext = next }
         restTotal = TimeInterval(seconds)
         restEnds = Date().addingTimeInterval(restTotal)
         let c = UNUserNotificationCenter.current()

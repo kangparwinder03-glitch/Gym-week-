@@ -38,10 +38,12 @@ final class PhoneConnectivity: NSObject, WCSessionDelegate {
             }
             return WatchExercise(name: name, setsPlanned: planned, setsDone: store.sets(for: name, on: today).count,
                                  targetKg: t?.kg, targetReps: t?.reps ?? lo, lastSummary: summary,
-                                 restSeconds: info.rest > 0 ? info.rest : store.data.profile.restSeconds)
+                                 restSeconds: info.rest > 0 ? info.rest : store.data.profile.restSeconds,
+                                 bestKg: Coach.bests(name, sessions: sessions, excludingDay: today)?.kg)
         }
         return WatchToday(dayTitle: pd.isRest && ex.isEmpty ? "Rest day" : pd.title, isRest: pd.isRest && ex.isEmpty,
-                          unit: store.unit, restSeconds: store.data.profile.restSeconds, exercises: ex, updated: Date())
+                          unit: store.unit, restSeconds: store.data.profile.restSeconds, exercises: ex, updated: Date(),
+                          color: Theme.dayHex(pd))
     }
 
     private func handle(_ message: [String: Any]) {

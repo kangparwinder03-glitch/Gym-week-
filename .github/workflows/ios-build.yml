@@ -80,6 +80,10 @@ jobs:
             xcrun simctl install "$WATCH" "build/Build/Products/Debug-watchsimulator/Gym Week.app" && \
             xcrun simctl launch "$WATCH" $BID.watchkitapp -demoData YES >/dev/null && sleep 10 && \
             xcrun simctl io "$WATCH" screenshot "$OUT/watch_01_today.png" || true
+            wshot() { n=$1; shift; xcrun simctl terminate "$WATCH" $BID.watchkitapp 2>/dev/null || true; xcrun simctl launch "$WATCH" $BID.watchkitapp -demoData YES "$@" >/dev/null; sleep 8; xcrun simctl io "$WATCH" screenshot "$OUT/watch_$n.png" || true; }
+            wshot 02_log -watchScreen log
+            wshot 03_rest -watchScreen rest
+            wshot 04_pb -watchScreen pb
           fi
           # crash reports from the simulator, if the app crashed
           for f in ~/Library/Logs/DiagnosticReports/*.ips; do
