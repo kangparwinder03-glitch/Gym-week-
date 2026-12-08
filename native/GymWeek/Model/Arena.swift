@@ -231,7 +231,9 @@ enum Arena {
         }
     }
 
-    static let lines: [[Int]] = (0..<4).map { r in (0..<4).map { r * 4 + $0 } } + (0..<4).map { c in (0..<4).map { $0 * 4 + c } } + [[0, 5, 10, 15], [3, 6, 9, 12]]
+    static let lines: [[Int]] = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15],
+                                 [0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15],
+                                 [0, 5, 10, 15], [3, 6, 9, 12]]
 
     static func bingoLines(_ sq: [Square]) -> [[Int]] {
         guard sq.count == 16 else { return [] }
@@ -323,30 +325,36 @@ enum Arena {
         }
         // Consistency
         let n = Double(all.count)
-        for (g, e, name) in [(1.0, "🎬", "First workout"), (10, "🔟", "Ten sessions"), (25, "🧱", "Twenty-five"), (50, "🏅", "Half century"), (100, "💯", "Centurion"), (250, "🏛️", "Gym furniture")] {
+        let tiers1: [(Double, String, String)] = [(1.0, "🎬", "First workout"), (10, "🔟", "Ten sessions"), (25, "🧱", "Twenty-five"), (50, "🏅", "Half century"), (100, "💯", "Centurion"), (250, "🏛️", "Gym furniture")]
+        for (g, e, name) in tiers1 {
             add("Consistency", "sess\(Int(g))", e, name, "Log \(Int(g)) workout\(g == 1 ? "" : "s")", n, g)
         }
         let streak = Double(Coach.weekStreak(sessions: all))
-        for (g, e, name) in [(2.0, "🔥", "Two-week streak"), (4, "📆", "A month strong"), (8, "🚂", "Eight in a row"), (12, "🌋", "Twelve-week fire"), (26, "🗓️", "Half a year")] {
+        let tiers2: [(Double, String, String)] = [(2.0, "🔥", "Two-week streak"), (4, "📆", "A month strong"), (8, "🚂", "Eight in a row"), (12, "🌋", "Twelve-week fire"), (26, "🗓️", "Half a year")]
+        for (g, e, name) in tiers2 {
             add("Consistency", "streak\(Int(g))", e, name, "Train \(Int(g)) weeks in a row", streak, g)
         }
         // Volume
         let sets = Double(all.reduce(0) { $0 + $1.setCount })
-        for (g, e, name) in [(100.0, "📦", "100 sets"), (500, "🏗️", "500 sets"), (1000, "🏔️", "1,000 sets"), (5000, "🌌", "5,000 sets")] {
+        let tiers3: [(Double, String, String)] = [(100.0, "📦", "100 sets"), (500, "🏗️", "500 sets"), (1000, "🏔️", "1,000 sets"), (5000, "🌌", "5,000 sets")]
+        for (g, e, name) in tiers3 {
             add("Volume", "sets\(Int(g))", e, name, "Log \(Units.formatBig(g)) sets", sets, g)
         }
         let total = all.reduce(0) { $0 + $1.volumeKg } * kgU
-        for (g, e, name) in [(10_000.0, "🚚", "10 tonnes"), (100_000, "🚢", "100 tonnes"), (1_000_000, "🛰️", "Million club")] {
+        let tiers4: [(Double, String, String)] = [(10_000.0, "🚚", "10 tonnes"), (100_000, "🚢", "100 tonnes"), (1_000_000, "🛰️", "Million club")]
+        for (g, e, name) in tiers4 {
             add("Volume", "vol\(Int(g))", e, name, "Lift \(Units.formatBig(g)) \(u) in total", total, g)
         }
         let bestDay = (all.map(\.volumeKg).max() ?? 0) * kgU
-        for (g, e, name) in [(5_000.0, "💪", "Big day"), (10_000, "🦾", "Monster day"), (20_000, "🐘", "Elephant day")] {
+        let tiers5: [(Double, String, String)] = [(5_000.0, "💪", "Big day"), (10_000, "🦾", "Monster day"), (20_000, "🐘", "Elephant day")]
+        for (g, e, name) in tiers5 {
             add("Volume", "day\(Int(g))", e, name, "Move \(Units.formatBig(g)) \(u) in one session", bestDay, g)
         }
         // Personal bests
         let x = xp(data)
         let pbs = Double(x.pbs)
-        for (g, e, name) in [(1.0, "🏆", "First PB"), (10, "🎯", "Ten PBs"), (25, "🚀", "PB machine"), (50, "⭐️", "Record breaker")] {
+        let tiers6: [(Double, String, String)] = [(1.0, "🏆", "First PB"), (10, "🎯", "Ten PBs"), (25, "🚀", "PB machine"), (50, "⭐️", "Record breaker")]
+        for (g, e, name) in tiers6 {
             add("Strength", "pb\(Int(g))", e, name, "Set \(Int(g)) personal best\(g == 1 ? "" : "s")", pbs, g)
         }
         // Strength against bodyweight
@@ -361,12 +369,14 @@ enum Arena {
         add("Strength", "big20", "🥵", "Pain train", "A 20-rep set at \(u == "kg" ? "100 kg" : "220 lb") or more", heavy20, 100)
         // Arena
         let gr = ghostRecord(data)
-        for (g, e, name) in [(1.0, "👻", "Ghost buster"), (5, "🪦", "Ghost hunter"), (20, "⚰️", "Exorcist")] {
+        let tiers7: [(Double, String, String)] = [(1.0, "👻", "Ghost buster"), (5, "🪦", "Ghost hunter"), (20, "⚰️", "Exorcist")]
+        for (g, e, name) in tiers7 {
             add("Arena", "ghost\(Int(g))", e, name, "Beat your ghost \(Int(g)) time\(g == 1 ? "" : "s")", Double(gr.wins), g)
         }
         add("Arena", "bingo1", "🎱", "Bingo!", "Complete a line on a Gym Bingo card", Double(x.bingoLines), 1)
         add("Arena", "bingo10", "🎰", "Full house", "Complete every line on a bingo card", Double(x.fullCards), 1)
-        for (g, e, name) in [(1.0, "⚔️", "Boss slayer"), (3, "🗡️", "Monster hunter"), (10, "🐉", "Dragon slayer")] {
+        let tiers8: [(Double, String, String)] = [(1.0, "⚔️", "Boss slayer"), (3, "🗡️", "Monster hunter"), (10, "🐉", "Dragon slayer")]
+        for (g, e, name) in tiers8 {
             add("Arena", "boss\(Int(g))", e, name, "Beat \(Int(g)) boss fight\(g == 1 ? "" : "s")", Double(x.bosses), g)
         }
         // Coach
@@ -382,7 +392,9 @@ extension Store {
 
     func startBoss(exercise: String, e1: Double) {
         var a = arenaState
-        let i = Int(Seeded(s: UInt64(exercise.unicodeScalars.reduce(7) { $0 &* 31 &+ UInt64($1.value) })).s % 8)
+        var h: UInt64 = 7
+        for u in exercise.unicodeScalars { h = h &* 31 &+ UInt64(u.value) }
+        let i = Int(h % 8)
         let goal = (e1 * 1.05 / 2.5).rounded(.up) * 2.5
         a.bosses.append(Boss(exercise: exercise, monster: Arena.monsters[i], title: Arena.titles[(i + 3) % 8], startE1: e1, goalE1: max(goal, e1 + 2.5),
                              from: Date().dayStart, until: Date().dayStart.adding(days: 28)))

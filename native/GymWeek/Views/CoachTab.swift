@@ -138,13 +138,7 @@ struct CoachTrends: View {
                     pill("\(count(.flat))", "holding", Theme.muted)
                     pill("\(count(.stalled) + count(.dropping))", "stalled or dropping", count(.stalled) + count(.dropping) > 0 ? Theme.hot : Theme.muted)
                 }
-                Group {
-                    Text("This week ").foregroundStyle(Theme.muted)
-                    + Text("\(Units.formatBig(Units.display(tw, unit: store.unit))) \(store.unit)").font(.gw(15, .bold))
-                    + Text(lw > 0 ? " · last week \(Units.formatBig(Units.display(lw, unit: store.unit))) \(store.unit) (\(tw >= lw ? "+" : "")\(Int(((tw - lw) / lw * 100).rounded()))%)" : " · nothing from last week to compare").foregroundStyle(Theme.muted)
-                    + Text(newCount > 0 ? ". \(newCount) lift\(newCount == 1 ? " needs" : "s need") another session before I can judge the trend." : ".").foregroundStyle(Theme.muted)
-                }
-                .font(.gw(15))
+                Text(volumeLine(tw: tw, lw: lw, newCount: newCount)).font(.gw(15)).foregroundStyle(Theme.muted)
 
                 deloadBox(on: deloadOn, reasons: skipped ? [] : reasons, run: run)
 
@@ -164,6 +158,27 @@ struct CoachTrends: View {
         .card()
     }
 
+    private func volumeLine(tw: Double, lw: Double, newCount: Int) -> String {
+        let u = store.unit
+        let thisWeek: String = Units.formatBig(Units.display(tw, unit: u))
+        var s = "This week \(thisWeek) \(u)"
+        if lw > 0 {
+            let lastWeek: String = Units.formatBig(Units.display(lw, unit: u))
+            let pct: Int = Int(((tw - lw) / lw * 100).rounded())
+            let sign = tw >= lw ? "+" : ""
+            s += " · last week \(lastWeek) \(u) (\(sign)\(pct)%)"
+        } else {
+            s += " · nothing from last week to compare"
+        }
+        if newCount > 0 {
+            let verb = newCount == 1 ? " needs" : "s need"
+            s += ". \(newCount) lift\(verb) another session before I can judge the trend."
+        } else {
+            s += "."
+        }
+        return s
+    }
+
     private func pill(_ n: String, _ label: String, _ c: Color) -> some View {
         VStack(spacing: 0) {
             Text(n).font(.gwNumber(26)).foregroundStyle(c)
@@ -179,15 +194,22 @@ struct CoachTrends: View {
                 Button("Cancel deload") { store.setDeload(false) }.font(.gw(14, .bold)).foregroundStyle(Theme.accent)
             }
         } else if !reasons.isEmpty {
-            box("🔋", "Deload recommended", reasons.joined(separator: ", ").prefix(1).uppercased() + reasons.joined(separator: ", ").dropFirst() + ". A lighter week now means bigger lifts after.", Theme.hot) {
+            box("🔋", "Deload recommended", Self.sentence(reasons.joined(separator: ", ")) + ". A lighter week now means bigger lifts after.", Theme.hot) {
                 HStack {
                     Button("Make this a deload week") { store.setDeload(true); UINotificationFeedbackGenerator().notificationOccurred(.success) }.buttonStyle(PillButtonStyle())
                     Button("Not now") { store.skipDeload() }.font(.gw(14, .bold)).foregroundStyle(Theme.muted)
                 }
             }
         } else {
-            box("✅", "No deload needed", (run > 0 ? "\(run) hard week\(run == 1 ? "" : "s") in a row. " : "") + "Keep pushing.", Theme.good) { EmptyView() }
+            box("✅", "No deload needed", Self.runText(run) + "Keep pushing.", Theme.good) { EmptyView() }
         }
+    }
+
+    static func sentence(_ t: String) -> String { t.prefix(1).uppercased() + String(t.dropFirst()) }
+    static func runText(_ run: Int) -> String {
+        guard run > 0 else { return "" }
+        let plural = run == 1 ? "" : "s"
+        return "\(run) hard week\(plural) in a row. "
     }
 
     private func box<A: View>(_ icon: String, _ title: String, _ text: String, _ c: Color, @ViewBuilder actions: () -> A) -> some View {
@@ -207,13 +229,25 @@ struct CoachTrends: View {
         .overlay(RoundedRectangle(cornerRadius: min(14, Theme.skin.radius), style: .continuous).stroke(c.opacity(0.45)))
     }
 
+    private func detail(_ r: Coach.LiftReport) -> String {
+        var s: String = r.trend.label
+        if r.sessions > 1 {
+            let sign = r.pct >= 0 ? "+" : ""
+            let pct: Int = Int((r.pct * 100).rounded())
+            let n: Int = min(4, r.sessions)
+            s += " · \(sign)\(pct)% over \(n) sessions"
+        }
+        let top: String = store.show(r.topKg)
+        s += " · last \(top)×\(r.topReps)"
+        return s
+    }
+
     private func row(_ r: Coach.LiftReport) -> some View {
         HStack(spacing: 10) {
             Text(r.trend.icon).font(.system(size: 20)).frame(width: 30)
             VStack(alignment: .leading, spacing: 2) {
                 Text(r.exercise).font(.gw(15, .bold)).lineLimit(1)
-                Text(r.trend.label + (r.sessions > 1 ? " · \(r.pct >= 0 ? "+" : "")\(Int((r.pct * 100).rounded()))% over \(min(4, r.sessions)) sessions" : "")
-                     + " · last \(store.show(r.topKg))×\(r.topReps)")
+                Text(detail(r))
                     .font(.gw(12.5)).foregroundStyle(Theme.muted).lineLimit(2)
             }
             Spacer(minLength: 4)
@@ -261,12 +295,20 @@ struct TunerCard: View {
         ForEach(results) { r in
             HStack(alignment: .top, spacing: 10) {
                 Text(r.delta > 0 ? "⬆️" : r.delta < 0 ? "⬇️" : "➖")
-                Text(r.delta > 0 ? "+1 set on \(r.exercise) (\(r.from)→\(r.to)). " : r.delta < 0 ? "−1 set on \(r.exercise) (\(r.from)→\(r.to)). " : "\(ExerciseLibrary.groupName(r.group)): no change. ")
-                    .font(.gw(14, .bold)) + Text(r.why.prefix(1).uppercased() + r.why.dropFirst() + ".").font(.gw(14))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(Self.headline(r)).font(.gw(14, .bold))
+                    Text(CoachTrends.sentence(r.why) + ".").font(.gw(14)).foregroundStyle(Theme.muted)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .card(padding: 12)
         }
+    }
+
+    static func headline(_ r: TuneEntry) -> String {
+        if r.delta > 0 { return "+1 set on \(r.exercise) (\(r.from)→\(r.to))" }
+        if r.delta < 0 { return "−1 set on \(r.exercise) (\(r.from)→\(r.to))" }
+        return ExerciseLibrary.groupName(r.group) + ": no change"
     }
 
     private func choice(_ title: String, _ options: [String], value: Int?, set: @escaping (Int) -> Void) -> some View {

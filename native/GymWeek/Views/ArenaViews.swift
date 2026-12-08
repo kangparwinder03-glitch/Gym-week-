@@ -103,8 +103,14 @@ struct GhostCard: View {
                 side("Your ghost", rec.losses, Color(hex: 0x9fb4ff))
             }
             if let st = stronger {
-                (Text(st.pct >= 0 ? "You're " : "You're ") + Text(String(format: "%.1f%% %@", abs(st.pct), st.pct >= 0 ? "stronger" : "weaker")).font(.gw(17, .bold)).foregroundStyle(st.pct >= 0 ? Theme.good : Theme.hot) + Text(" than \(month) you"))
-                    .font(.gw(17))
+                let word: String = st.pct >= 0 ? "stronger" : "weaker"
+                let amount: String = String(format: "%.1f", abs(st.pct))
+                HStack(spacing: 0) {
+                    Text("You're ").font(.gw(17))
+                    Text("\(amount)% \(word)").font(.gw(17, .bold)).foregroundStyle(st.pct >= 0 ? Theme.good : Theme.hot)
+                    Text(" than \(month) you").font(.gw(17))
+                }
+                .lineLimit(1).minimumScaleFactor(0.7)
                 Text("Best sets on \(st.lifts) lift\(st.lifts == 1 ? "" : "s"), last 2 weeks against a month before.").font(.gw(12)).foregroundStyle(Theme.muted)
             }
             if let lv = live {
