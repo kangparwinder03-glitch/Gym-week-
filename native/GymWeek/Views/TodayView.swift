@@ -91,7 +91,7 @@ struct TodayView: View {
                 Text(dayNamesShort[dayIndex].uppercased()).font(.gw(15, .semibold)).tracking(1.2).foregroundStyle(Theme.muted)
             }
             Text(plan.isRest && rows.isEmpty ? "Rest day" : plan.title)
-                .font(.gwDisplay(40)).textCase(Theme.female ? nil : .uppercase).modifier(Lean())
+                .font(.gwDisplay(40)).gwTitleCase().modifier(Lean())
                 .lineLimit(1).minimumScaleFactor(0.6)
             if !(plan.isRest && rows.isEmpty) {
                 HStack(spacing: 10) {
@@ -100,7 +100,7 @@ struct TodayView: View {
                     Spacer()
                     Text("\(doneSets)/\(plannedSets) sets").font(.gw(14, .bold))
                         .padding(.horizontal, 12).padding(.vertical, 6)
-                        .background(Capsule().fill(Color.white.opacity(0.06)))
+                        .background(Capsule().fill(Theme.fg.opacity(0.06)))
                 }
             } else {
                 Text("Recover, eat well and sleep. Tap Add exercise if you want to train anyway.").font(.gw(15)).foregroundStyle(Theme.muted)
@@ -172,7 +172,7 @@ struct HeroCard: View {
                 }
                 Spacer(minLength: 10)
                 ZStack {
-                    Circle().stroke(Color.white.opacity(0.08), lineWidth: 6)
+                    Circle().stroke(Theme.fg.opacity(0.08), lineWidth: 6)
                     Circle().trim(from: 0, to: min(1, CGFloat(max(streak, 0)) / 8 + (streak > 0 ? 0.1 : 0)))
                         .stroke(Theme.gradient, style: StrokeStyle(lineWidth: 6, lineCap: .round)).rotationEffect(.degrees(-90))
                     VStack(spacing: -2) {
@@ -188,7 +188,7 @@ struct HeroCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(alignment: .bottomLeading) {
             Text(title)
-                .font(.gwDisplay(118)).textCase(Theme.female ? nil : .uppercase)
+                .font(.gwDisplay(118)).gwTitleCase()
                 .foregroundStyle(Theme.gold.opacity(0.10))
                 .lineLimit(1).fixedSize()
                 .modifier(Lean())
@@ -276,7 +276,7 @@ struct ExerciseCard: View {
         HStack(spacing: 14) {
             ExerciseIcon(group: info.group, equipment: info.equipment)
             VStack(alignment: .leading, spacing: 4) {
-                Text(planned.name).font(.gwTitle(21)).textCase(Theme.female ? nil : .uppercase).lineLimit(2).minimumScaleFactor(0.8)
+                Text(planned.name).font(.gwTitle(21)).gwTitleCase().lineLimit(2).minimumScaleFactor(0.8)
                 if finished {
                     Text("Done · \(done) sets").font(.gw(14, .semibold)).foregroundStyle(Theme.good)
                 } else if let t {
@@ -286,7 +286,7 @@ struct ExerciseCard: View {
                 }
                 HStack(spacing: 4) {
                     ForEach(0..<max(planned.sets, done), id: \.self) { k in
-                        Capsule().fill(k < done ? c : Color.white.opacity(0.12)).frame(width: 18, height: 5)
+                        Capsule().fill(k < done ? c : Theme.fg.opacity(0.12)).frame(width: 18, height: 5)
                     }
                 }
                 .padding(.top, 2)
@@ -339,7 +339,7 @@ struct SessionSummary: View {
         ScrollView {
             VStack(spacing: 18) {
                 Image(systemName: "flame.fill").font(.system(size: 56)).foregroundStyle(Theme.gradient).shadow(color: Theme.accent.opacity(0.7), radius: 16)
-                Text("Workout done").font(.gwTitle(40)).textCase(Theme.female ? nil : .uppercase)
+                Text("Workout done").font(.gwTitle(40)).gwTitleCase()
                 HStack(spacing: 12) {
                     big("\(session.setCount)", "sets")
                     big(Units.formatBig(Units.display(session.volumeKg, unit: store.unit)), "\(store.unit) lifted")

@@ -98,7 +98,7 @@ struct ProgressTab: View {
                 NavigationLink { SessionDetail(session: s) } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(s.title).font(.gwTitle(18)).textCase(Theme.female ? nil : .uppercase)
+                            Text(s.title).font(.gwTitle(18)).gwTitleCase()
                             Text(s.day.formatted(.dateTime.weekday(.abbreviated).day().month())).font(.gw(13)).foregroundStyle(Theme.muted)
                         }
                         Spacer()
@@ -142,7 +142,7 @@ struct SessionDetail: View {
                 }
                 ForEach(session.exercises) { e in
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(e.name).font(.gwTitle(20)).textCase(Theme.female ? nil : .uppercase)
+                        Text(e.name).font(.gwTitle(20)).gwTitleCase()
                         ForEach(Array(e.sets.enumerated()), id: \.element.id) { i, s in
                             HStack {
                                 Text("Set \(i + 1)").foregroundStyle(Theme.muted)

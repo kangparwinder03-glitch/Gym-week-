@@ -66,7 +66,7 @@ struct ExerciseLogView: View {
         HStack(spacing: 14) {
             ExerciseIcon(group: info.group, equipment: info.equipment, size: 60)
             VStack(alignment: .leading, spacing: 3) {
-                Text(planned.name).font(.gwTitle(26)).textCase(Theme.female ? nil : .uppercase).lineLimit(2).minimumScaleFactor(0.7)
+                Text(planned.name).font(.gwTitle(26)).gwTitleCase().lineLimit(2).minimumScaleFactor(0.7)
                 Text("\(ExerciseLibrary.groupName(info.group)) · \(info.equipment.capitalized)").font(.gw(13, .semibold)).foregroundStyle(color)
             }
             Spacer()
@@ -76,7 +76,7 @@ struct ExerciseLogView: View {
                     Text("How to").font(.gw(15, .semibold))
                 }
                 .padding(.horizontal, 12).padding(.vertical, 8)
-                .overlay(Capsule().stroke(Color.white.opacity(0.12)))
+                .overlay(Capsule().stroke(Theme.fg.opacity(0.12)))
             }
             .buttonStyle(.plain)
         }
@@ -113,8 +113,8 @@ struct ExerciseLogView: View {
                             .strikethrough(doneSet != nil && hit)
                             .foregroundStyle(doneSet == nil ? Theme.ink : (hit ? Theme.good : Theme.muted))
                             .frame(maxWidth: .infinity, minHeight: 44)
-                            .background(RoundedRectangle(cornerRadius: 12).fill(Color.black.opacity(0.25)))
-                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(k == sets.count ? Theme.accent : Color.white.opacity(0.1), lineWidth: k == sets.count ? 2 : 1))
+                            .background(RoundedRectangle(cornerRadius: 12).fill(Theme.sunk))
+                            .overlay(RoundedRectangle(cornerRadius: 12).stroke(k == sets.count ? Theme.accent : Theme.fg.opacity(0.1), lineWidth: k == sets.count ? 2 : 1))
                     }
                 }
                 Text(t.why).font(.gw(15)).foregroundStyle(Theme.muted)
@@ -136,13 +136,13 @@ struct ExerciseLogView: View {
             FlowLayout(spacing: 8) {
                 ForEach(Array(sets.enumerated()), id: \.element.id) { i, s in
                     HStack(spacing: 8) {
-                        Text("\(i + 1)").font(.gw(13, .bold)).frame(width: 24, height: 24).background(Circle().fill(Color.white.opacity(0.1)))
+                        Text("\(i + 1)").font(.gw(13, .bold)).frame(width: 24, height: 24).background(Circle().fill(Theme.fg.opacity(0.1)))
                         Text("\(store.show(s.kg)) \(store.unit) × \(s.reps)").font(.gw(16, .semibold))
                         if s.fromWatch { Image(systemName: "applewatch").font(.gw(12)).foregroundStyle(Theme.muted) }
                     }
                     .padding(.leading, 6).padding(.trailing, 14).padding(.vertical, 7)
-                    .background(Capsule().fill(i == 0 ? Theme.accent.opacity(0.14) : Color.white.opacity(0.04)))
-                    .overlay(Capsule().stroke(i == 0 ? Theme.accent.opacity(0.6) : Color.white.opacity(0.1)))
+                    .background(Capsule().fill(i == 0 ? Theme.accent.opacity(0.14) : Theme.fg.opacity(0.04)))
+                    .overlay(Capsule().stroke(i == 0 ? Theme.accent.opacity(0.6) : Theme.fg.opacity(0.1)))
                     .contextMenu {
                         Button(role: .destructive) { store.deleteSet(exercise: planned.name, setID: s.id, on: date) } label: { Label("Delete set", systemImage: "trash") }
                     }
@@ -167,7 +167,7 @@ struct ExerciseLogView: View {
                         Label("\(store.show(last.kg))×\(last.reps)", systemImage: "arrow.counterclockwise").font(.gwButton(18))
                             .frame(maxWidth: .infinity, minHeight: 54)
                             .background(RoundedRectangle(cornerRadius: 16).fill(Theme.card2))
-                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.white.opacity(0.08)))
+                            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.fg.opacity(0.08)))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Repeat last set")
@@ -197,13 +197,13 @@ struct ExerciseLogView: View {
                 Text(label.uppercased()).font(.gwLabel(10)).tracking(1).foregroundStyle(Theme.muted)
             }
             .frame(maxWidth: .infinity, minHeight: 60)
-            .background(Color.black.opacity(0.25))
+            .background(Theme.sunk)
             Button(action: plus) { Image(systemName: "plus").font(.system(size: 18, weight: .bold)).frame(width: 46, height: 60) }
                 .buttonStyle(.plain).accessibilityLabel("More \(label)")
         }
         .background(RoundedRectangle(cornerRadius: 18).fill(Theme.inset))
         .clipShape(RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.white.opacity(0.05)))
+        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Theme.fg.opacity(0.05)))
     }
 
     private var howTo: some View {
@@ -213,7 +213,7 @@ struct ExerciseLogView: View {
             } else {
                 ForEach(Array(info.steps.enumerated()), id: \.offset) { i, s in
                     HStack(alignment: .top, spacing: 12) {
-                        Text("\(i + 1)").font(.gwButton(18)).foregroundStyle(.white)
+                        Text("\(i + 1)").font(.gwButton(18)).foregroundStyle(Theme.onAccent)
                             .frame(width: 28, height: 28).background(Circle().fill(Theme.gradient))
                         Text(s).font(.gw(16))
                     }
@@ -243,7 +243,7 @@ struct SegmentPills: View {
                 Button { selection = i } label: {
                     Text(o.uppercased()).font(.gwButton(15)).tracking(0.8)
                         .frame(maxWidth: .infinity, minHeight: 40)
-                        .foregroundStyle(selection == i ? Color.white : Theme.muted)
+                        .foregroundStyle(selection == i ? Theme.onAccent : Theme.muted)
                         .background { if selection == i { Capsule().fill(Theme.gradient).shadow(color: Theme.accent.opacity(0.5), radius: 8, y: 3) } }
                 }
                 .buttonStyle(.plain)
@@ -251,7 +251,7 @@ struct SegmentPills: View {
         }
         .padding(4)
         .background(Capsule().fill(Theme.inset))
-        .overlay(Capsule().stroke(Color.white.opacity(0.06)))
+        .overlay(Capsule().stroke(Theme.fg.opacity(0.06)))
     }
 }
 

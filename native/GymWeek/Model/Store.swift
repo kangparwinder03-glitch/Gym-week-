@@ -38,6 +38,7 @@ final class Store: ObservableObject {
             data.customExercises[i].compound = true
         }
         if DemoData.requested { data = DemoData.make() }
+        if let l = UserDefaults.standard.string(forKey: "look") { data.profile.look = l }   // for screenshots: -look arcade
         if UserDefaults.standard.object(forKey: "day") != nil { selectedDay = UserDefaults.standard.integer(forKey: "day") }
         ExerciseLibrary.shared.custom = data.customExercises
     }

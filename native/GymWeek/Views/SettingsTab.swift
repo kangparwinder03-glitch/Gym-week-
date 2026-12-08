@@ -41,6 +41,18 @@ struct SettingsTab: View {
                 }
             }
 
+            Section("Look") {
+                NavigationLink {
+                    LookPicker()
+                } label: {
+                    HStack {
+                        Text("Look")
+                        Spacer()
+                        Text("\(Theme.skin.emoji) \(Theme.skin.name)").foregroundStyle(Theme.muted)
+                    }
+                }
+            }
+
             Section("Training") {
                 Picker("Weights in", selection: $store.data.profile.unit) {
                     Text("kg").tag("kg")

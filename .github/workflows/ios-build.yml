@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, macos-15]
+        os: [macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
@@ -62,16 +62,14 @@ jobs:
             shot 01_onboarding
             sleep 3; shot 02_today -demoData YES; sleep 2; shot 02_today -demoData YES
             shot 03_exercise -demoData YES -openExercise YES
-            shot 04_order -demoData YES -day 1 -showOrder YES
-            shot 05_rest -demoData YES -showRest YES
-            shot 06_pb -demoData YES -showPB YES
-            shot 07_coach -demoData YES -tab 0
-            shot 08_body -demoData YES -tab 1
-            shot 09_progress -demoData YES -tab 3
-            shot 10_plan -demoData YES -tab 4
-            shot 11_settings -demoData YES -showSettings YES
-            shot 12_women -demoData YES -sex f
-            shot 13_women_exercise -demoData YES -sex f -openExercise YES
+            shot 04_looks -demoData YES -showLooks YES
+            for L in extra dark club golden fight zen bp arcade comic chalk news; do shot "L_$L" -demoData YES -look $L; done
+            shot X_arcade_exercise -demoData YES -look arcade -openExercise YES
+            shot X_comic_exercise -demoData YES -look comic -openExercise YES
+            shot X_news_coach -demoData YES -look news -tab 0
+            shot X_zen_progress -demoData YES -look zen -tab 3
+            shot X_chalk_plan -demoData YES -look chalk -tab 4
+            shot X_women -demoData YES -sex f
           fi
           if [ -n "$WATCH" ]; then
             xcrun simctl boot "$WATCH" || true

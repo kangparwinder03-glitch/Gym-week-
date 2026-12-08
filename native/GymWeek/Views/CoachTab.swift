@@ -50,7 +50,7 @@ struct CoachTab: View {
                     }
                     GeometryReader { g in
                         ZStack(alignment: .leading) {
-                            Capsule().fill(Color.white.opacity(0.07))
+                            Capsule().fill(Theme.fg.opacity(0.07))
                             Rectangle().fill(Theme.good.opacity(0.18)).frame(width: g.size.width * 0.5).offset(x: g.size.width * 0.5)
                             Capsule().fill(r.sets >= 10 ? AnyShapeStyle(Theme.good) : AnyShapeStyle(Theme.gradient))
                                 .frame(width: max(0, g.size.width * min(1, r.sets / 20)))
@@ -94,7 +94,7 @@ struct CoachTab: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon).font(.system(size: 22)).foregroundStyle(c)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.gwTitle(18)).textCase(Theme.female ? nil : .uppercase)
+                Text(title).font(.gwTitle(18)).gwTitleCase()
                 Text(body).font(.gw(15)).foregroundStyle(Theme.muted)
             }
         }

@@ -16,7 +16,7 @@ struct OnboardingView: View {
         VStack(spacing: 0) {
             HStack(spacing: 6) {
                 ForEach(0..<4, id: \.self) { i in
-                    Capsule().fill(i <= page ? Theme.accent : Color.white.opacity(0.15)).frame(height: 4)
+                    Capsule().fill(i <= page ? Theme.accent : Theme.fg.opacity(0.15)).frame(height: 4)
                 }
             }
             .padding(.horizontal, 24).padding(.top, 12)
@@ -45,7 +45,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 18) {
             Spacer()
             Image(systemName: "dumbbell.fill").font(.system(size: 54)).foregroundStyle(Theme.gradient).shadow(color: Theme.accent.opacity(0.7), radius: 16)
-            Text(Theme.female ? "Gym Week" : "GYM WEEK").font(.gwTitle(64)).shadow(color: Theme.hot.opacity(0.55), radius: 16)
+            Text(Theme.upperTitles ? "GYM WEEK" : "Gym Week").font(.gwTitle(64)).shadow(color: Theme.hot.opacity(Theme.skin.glow * 0.6), radius: 16)
             Text("Plan your week, log every set in seconds, and get a target for every lift so you keep getting stronger.")
                 .font(.gw(20)).foregroundStyle(Theme.muted)
             VStack(alignment: .leading, spacing: 10) {
@@ -61,12 +61,12 @@ struct OnboardingView: View {
 
     private var about: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("What should we call you?").font(.gwTitle(40)).textCase(Theme.female ? nil : .uppercase)
+            Text("What should we call you?").font(.gwTitle(40)).gwTitleCase()
             TextField("Your name", text: $name).focused($nameFocus)
                 .font(.gw(22, .semibold)).padding(16).well()
                 .textContentType(.givenName).submitLabel(.next)
             Text("Plans for").font(.gw(17, .semibold)).padding(.top, 8)
-            Picker("Plans for", selection: Binding(get: { sex }, set: { sex = $0; Theme.female = $0 == "f"; store.data.profile.sex = $0 })) {
+            Picker("Plans for", selection: Binding(get: { sex }, set: { sex = $0; store.data.profile.sex = $0; Theme.apply(store.data.profile) })) {
                 Text("Men").tag("m")
                 Text("Women").tag("f")
             }
@@ -80,7 +80,7 @@ struct OnboardingView: View {
 
     private var body2: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("About you").font(.gwTitle(40)).textCase(Theme.female ? nil : .uppercase)
+            Text("About you").font(.gwTitle(40)).gwTitleCase()
             Picker("Units", selection: $unit) {
                 Text("kg").tag("kg")
                 Text("lb").tag("lb")
@@ -103,7 +103,7 @@ struct OnboardingView: View {
 
     private var plan: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("Your plan").font(.gwTitle(40)).textCase(Theme.female ? nil : .uppercase)
+            Text("Your plan").font(.gwTitle(40)).gwTitleCase()
             Text("Main goal").font(.gw(17, .semibold))
             ForEach(Goal.allCases) { g in
                 Button { goal = g } label: {
@@ -114,7 +114,7 @@ struct OnboardingView: View {
                     }
                     .padding(14)
                     .background(goal == g ? Theme.accent.opacity(0.15) : Theme.card2, in: RoundedRectangle(cornerRadius: 14))
-                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(goal == g ? Theme.accent : Color.white.opacity(0.06)))
+                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(goal == g ? Theme.accent : Theme.fg.opacity(0.06)))
                 }
                 .buttonStyle(.plain)
             }

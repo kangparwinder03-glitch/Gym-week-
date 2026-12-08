@@ -131,6 +131,7 @@ struct Profile: Codable, Hashable {
     var onboarded = false
     var orderStyle: OrderStyle = .jointFriendly
     var targetWeightKg: Double? = nil
+    var look: String? = nil       // the chosen look; nil means Normal
 }
 
 struct AppData: Codable {

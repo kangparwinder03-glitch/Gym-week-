@@ -13,6 +13,7 @@ struct RootView: View {
     @State private var tab: Tab = Tab(rawValue: UserDefaults.standard.object(forKey: "tab") == nil ? 2 : UserDefaults.standard.integer(forKey: "tab")) ?? .workout
     @State private var showSettings = UserDefaults.standard.bool(forKey: "showSettings")
     @State private var showSearch = false
+    @State private var showLooks = UserDefaults.standard.bool(forKey: "showLooks") || LookPicker.consumeReopen()
 
     var body: some View {
         TabView(selection: $tab) {
@@ -36,7 +37,9 @@ struct RootView: View {
         .sheet(isPresented: $showSettings) { NavigationStack { SettingsTab() } }
         .sheet(isPresented: $showSearch) { NavigationStack { LibraryBrowser() } }
         .environment(\.openSettings, { showSettings = true })
+        .sheet(isPresented: $showLooks) { NavigationStack { LookPicker() }.presentationDetents([.large]) }
         .environment(\.openSearch, { showSearch = true })
+        .environment(\.openLooks, { showLooks = true })
     }
 
     private func screen<V: View>(_ t: Tab, @ViewBuilder _ v: () -> V) -> some View {
@@ -50,9 +53,11 @@ struct RootView: View {
 
 private struct OpenSettingsKey: EnvironmentKey { static let defaultValue: () -> Void = {} }
 private struct OpenSearchKey: EnvironmentKey { static let defaultValue: () -> Void = {} }
+private struct OpenLooksKey: EnvironmentKey { static let defaultValue: () -> Void = {} }
 extension EnvironmentValues {
     var openSettings: () -> Void { get { self[OpenSettingsKey.self] } set { self[OpenSettingsKey.self] = newValue } }
     var openSearch: () -> Void { get { self[OpenSearchKey.self] } set { self[OpenSearchKey.self] = newValue } }
+    var openLooks: () -> Void { get { self[OpenLooksKey.self] } set { self[OpenLooksKey.self] = newValue } }
 }
 
 // MARK: - The website's header: GYM WEEK, NAME'S TRAINING, ♂/♀, search and settings
@@ -61,20 +66,22 @@ struct GWHeader: View {
     @EnvironmentObject var store: Store
     @Environment(\.openSettings) var openSettings
     @Environment(\.openSearch) var openSearch
+    @Environment(\.openLooks) var openLooks
 
     var body: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {
-                    if !Theme.female {
+                    if Theme.skin.lean {
                         Rectangle().fill(Theme.hotGradient).frame(width: 7, height: 30)
                             .transformEffect(CGAffineTransform(a: 1, b: 0, c: -0.3, d: 1, tx: 6, ty: 0))
                     }
-                    Text(Theme.female ? "Gym Week" : "GYM WEEK")
-                        .font(.gwTitle(38))
-                        .foregroundStyle(Color(red: 1, green: 0.91, blue: 0.9))
-                        .shadow(color: Theme.hot.opacity(0.55), radius: 14)
-                        .lineLimit(1).minimumScaleFactor(0.7)
+                    Text(Theme.upperTitles ? "GYM WEEK" : "Gym Week")
+                        .font(Theme.skin.masthead.map { .custom($0.name, size: 38 * $0.scale, relativeTo: .title) } ?? .gwTitle(38))
+                        .foregroundStyle(Theme.skin.headerInk ?? Theme.ink)
+                        .shadow(color: Theme.hot.opacity(Theme.skin.glow * 0.6), radius: 14)
+                        .shadow(color: Theme.skin.hardShadow ?? .clear, radius: 0, x: 3, y: 3)
+                        .lineLimit(1).minimumScaleFactor(0.6)
                 }
                 Button { openSettings() } label: {
                     HStack(spacing: 6) {
@@ -88,6 +95,7 @@ struct GWHeader: View {
             Spacer(minLength: 8)
             HStack(spacing: 8) {
                 SexSwitch()
+                Button(action: openLooks) { Image(systemName: "paintpalette") }.buttonStyle(IconButtonStyle()).accessibilityLabel("Change the look")
                 Button(action: openSearch) { Image(systemName: "magnifyingglass") }.buttonStyle(IconButtonStyle()).accessibilityLabel("Search exercises")
                 Button(action: openSettings) { Image(systemName: "gearshape") }.buttonStyle(IconButtonStyle()).accessibilityLabel("Settings")
             }
@@ -108,7 +116,7 @@ struct SexSwitch: View {
                 } label: {
                     Text(s == "m" ? "♂" : "♀").font(.system(size: 19, weight: .bold))
                         .frame(width: 34, height: 36)
-                        .foregroundStyle(on ? Color.white : Theme.muted)
+                        .foregroundStyle(on ? Theme.onAccent : Theme.muted)
                         .background { if on { RoundedRectangle(cornerRadius: 10).fill(Theme.gradient).shadow(color: Theme.accent.opacity(0.7), radius: 6, y: 3) } }
                 }
                 .buttonStyle(.plain)
@@ -116,8 +124,8 @@ struct SexSwitch: View {
             }
         }
         .padding(3)
-        .background(RoundedRectangle(cornerRadius: 13).fill(Color.white.opacity(0.04)))
-        .overlay(RoundedRectangle(cornerRadius: 13).stroke(Color.white.opacity(0.1)))
+        .background(RoundedRectangle(cornerRadius: 13).fill(Theme.fg.opacity(0.04)))
+        .overlay(RoundedRectangle(cornerRadius: 13).stroke(Theme.fg.opacity(0.1)))
     }
 }
 
@@ -135,14 +143,14 @@ struct GWTabBar: View {
                             Image(systemName: t.icon).font(.system(size: 22, weight: .bold))
                             Text(t.title).font(.gw(11, .bold))
                         }
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Theme.onHot)
                         .frame(width: 70, height: 66)
-                        .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Theme.hotGradient))
-                        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.white.opacity(0.18)).padding(1))
+                        .background(RoundedRectangle(cornerRadius: min(22, Theme.skin.radius), style: .continuous).fill(Theme.hotGradient))
+                        .overlay(RoundedRectangle(cornerRadius: min(22, Theme.skin.radius), style: .continuous).stroke(Theme.skin.hardShadow != nil ? Theme.line : Theme.fg.opacity(0.18), lineWidth: Theme.skin.hardShadow != nil ? 2 : 1).padding(1))
                         .padding(4)
-                        .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Color(red: 20/255, green: 20/255, blue: 23/255)))
-                        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(Theme.hot.opacity(tab == t ? 0.55 : 0.25), lineWidth: 2))
-                        .shadow(color: Theme.hotDeep.opacity(0.85), radius: 12, y: 8)
+                        .background(RoundedRectangle(cornerRadius: min(26, Theme.skin.radius + 4), style: .continuous).fill(Theme.card))
+                        .overlay(RoundedRectangle(cornerRadius: min(26, Theme.skin.radius + 4), style: .continuous).stroke(Theme.hot.opacity(tab == t ? 0.55 : 0.25), lineWidth: 2))
+                        .shadow(color: Theme.hotDeep.opacity(Theme.skin.isLight ? 0.3 : 0.85), radius: 12, y: 8)
                     }
                     .buttonStyle(.plain)
                     .offset(y: -14)
@@ -168,9 +176,9 @@ struct GWTabBar: View {
         .padding(.horizontal, 6).padding(.top, 8)
         .background {
             UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22, style: .continuous)
-                .fill(LinearGradient(colors: [Color(red: 20/255, green: 20/255, blue: 23/255).opacity(0.92), Color(red: 14/255, green: 14/255, blue: 16/255)], startPoint: .top, endPoint: .bottom))
-                .overlay(UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22, style: .continuous).stroke(Color.white.opacity(0.06)))
-                .shadow(color: .black.opacity(0.9), radius: 15, y: -6)
+                .fill(LinearGradient(colors: [Theme.card.opacity(0.96), Theme.skin.isLight ? Theme.card : Theme.bg], startPoint: .top, endPoint: .bottom))
+                .overlay(UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22, style: .continuous).stroke(Theme.skin.hardShadow != nil || Theme.skin.id == "news" ? Theme.line : Theme.fg.opacity(0.06), lineWidth: Theme.skin.hardShadow != nil ? 2 : 1))
+                .shadow(color: .black.opacity(Theme.skin.isLight ? 0.12 : 0.9), radius: 15, y: -6)
                 .ignoresSafeArea(edges: .bottom)
         }
     }
@@ -188,7 +196,7 @@ struct RestBar: View {
     var body: some View {
         HStack(spacing: 12) {
             ZStack {
-                Circle().stroke(Color.white.opacity(0.12), lineWidth: 5)
+                Circle().stroke(Theme.fg.opacity(0.12), lineWidth: 5)
                 Circle().trim(from: 0, to: timer.progress).stroke(Theme.accent, style: StrokeStyle(lineWidth: 5, lineCap: .round)).rotationEffect(.degrees(-90))
             }
             .frame(width: 40, height: 40)
@@ -204,7 +212,7 @@ struct RestBar: View {
         .padding(.horizontal, 14).padding(.vertical, 10)
         .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Theme.card.opacity(0.97)))
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Theme.accent.opacity(0.45)))
-        .shadow(color: .black.opacity(0.8), radius: 16, y: 6)
+        .shadow(color: .black.opacity(Theme.skin.isLight ? 0.15 : 0.8), radius: 16, y: 6)
         .padding(.horizontal, 12)
     }
 }
@@ -227,7 +235,7 @@ struct CelebrationView: View {
                     .shadow(color: Theme.gold.opacity(0.6), radius: 18)
                     .scaleEffect(pop ? 1 : 0.3).rotationEffect(.degrees(pop ? 0 : -30))
                 GWLabel(c.headline, color: Theme.accent)
-                Text(c.exercise).font(.gwTitle(34)).textCase(Theme.female ? nil : .uppercase).multilineTextAlignment(.center)
+                Text(c.exercise).font(.gwTitle(34)).gwTitleCase().multilineTextAlignment(.center)
                 Text(c.detail).font(.gw(17, .semibold)).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
                 Button("Nice!", action: close).buttonStyle(BigButtonStyle()).padding(.top, 8)
             }
@@ -247,6 +255,6 @@ struct CelebrationView: View {
 struct GWTitle: View {
     let text: String
     var body: some View {
-        Text(text).font(.gwDisplay(34)).textCase(Theme.female ? nil : .uppercase).modifier(Lean())
+        Text(text).font(.gwDisplay(34)).gwTitleCase().modifier(Lean())
     }
 }

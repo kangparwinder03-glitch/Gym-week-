@@ -18,7 +18,7 @@ struct PlanView: View {
                             PlateView(color: Theme.dayColor(d), fill: d.isRest ? 0 : 1, rest: d.isRest, selected: false).frame(width: 44, height: 44)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(dayNamesLong[i].uppercased()).font(.gwLabel(12)).tracking(1.3).foregroundStyle(Theme.muted)
-                                Text(d.isRest ? "Rest" : d.title).font(.gwTitle(22)).textCase(Theme.female ? nil : .uppercase)
+                                Text(d.isRest ? "Rest" : d.title).font(.gwTitle(22)).gwTitleCase()
                                     .foregroundStyle(d.isRest ? Theme.muted : Theme.ink)
                                 if !d.isRest {
                                     Text(d.exercises.map(\.name).prefix(3).joined(separator: " · ") + (d.exercises.count > 3 ? " +\(d.exercises.count - 3)" : ""))
@@ -150,10 +150,10 @@ struct SmartOrderSheet: View {
                 Section("Suggested order") {
                     ForEach(Array(ordered.enumerated()), id: \.element.id) { i, item in
                         HStack(alignment: .top, spacing: 12) {
-                            Text("\(i + 1)").font(.gwButton(18)).foregroundStyle(.white)
+                            Text("\(i + 1)").font(.gwButton(18)).foregroundStyle(Theme.onAccent)
                                 .frame(width: 30, height: 30).background(Circle().fill(Theme.gradient))
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(item.exercise.name).font(.gwTitle(19)).textCase(Theme.female ? nil : .uppercase)
+                                Text(item.exercise.name).font(.gwTitle(19)).gwTitleCase()
                                 Text(item.reason).font(.gw(14)).foregroundStyle(Theme.muted)
                             }
                         }
@@ -239,7 +239,8 @@ struct LibraryPicker: View {
             .font(.gw(15, .semibold))
             .padding(.horizontal, 12).padding(.vertical, 6)
             .background(group == id ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.card2), in: Capsule())
-            .foregroundStyle(.white)
+            .overlay(Capsule().stroke(Theme.line, lineWidth: Theme.skin.hardShadow != nil ? 1.5 : 0))
+            .foregroundStyle(group == id ? Theme.onAccent : Theme.ink)
             .buttonStyle(.plain)
     }
 }
@@ -367,7 +368,7 @@ struct ExerciseInfoView: View {
                 HStack(spacing: 14) {
                     ExerciseIcon(group: info.group, equipment: info.equipment, size: 60)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(info.name).font(.gwTitle(26)).textCase(Theme.female ? nil : .uppercase)
+                        Text(info.name).font(.gwTitle(26)).gwTitleCase()
                         Text("\(ExerciseLibrary.groupName(info.group)) · \(info.equipment.capitalized) · \(info.sets) × \(info.repLo)–\(info.repHi)")
                             .font(.gw(13, .semibold)).foregroundStyle(Theme.groupColor(info.group))
                     }
@@ -377,7 +378,7 @@ struct ExerciseInfoView: View {
                     if info.steps.isEmpty { Text("No how-to steps for this one yet.").foregroundStyle(Theme.muted) }
                     ForEach(Array(info.steps.enumerated()), id: \.offset) { i, s in
                         HStack(alignment: .top, spacing: 12) {
-                            Text("\(i + 1)").font(.gwButton(18)).foregroundStyle(.white).frame(width: 28, height: 28).background(Circle().fill(Theme.gradient))
+                            Text("\(i + 1)").font(.gwButton(18)).foregroundStyle(Theme.onAccent).frame(width: 28, height: 28).background(Circle().fill(Theme.gradient))
                             Text(s).font(.gw(16))
                         }
                     }
