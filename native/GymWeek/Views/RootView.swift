@@ -150,14 +150,13 @@ struct GWTabBar: View {
                             Text(t.title).font(.gwTab(10.5))
                         }
                         .foregroundStyle(s.onHot)
-                        .frame(width: 68, height: 64)
-                        .background(RoundedRectangle(cornerRadius: min(22, max(s.pillRadius == 0 ? 2 : 22, 2)), style: .continuous)
-                            .fill(LinearGradient(colors: [s.hot, s.hotDeep], startPoint: .topLeading, endPoint: .bottomTrailing)))
-                        .overlay(RoundedRectangle(cornerRadius: s.pillRadius == 0 ? 2 : 22, style: .continuous).stroke(LinearGradient(colors: [.white.opacity(s.buttonShine ? 0.35 : 0), .clear], startPoint: .top, endPoint: .center), lineWidth: 1))
-                        .padding(4)
-                        .background(RoundedRectangle(cornerRadius: s.pillRadius == 0 ? 4 : 26, style: .continuous).fill(s.navTop))
-                        .overlay(RoundedRectangle(cornerRadius: s.pillRadius == 0 ? 4 : 26, style: .continuous).stroke(s.hot.opacity(0.55), lineWidth: 2))
-                        .shadow(color: s.hotDeep.opacity(s.isLight ? 0.35 : 0.85), radius: 11, y: 8)
+                        .frame(width: 64, height: 64)
+                        .background(RoundedRectangle(cornerRadius: s.pillRadius == 0 ? 2 : 22, style: .continuous)
+                            .fill(LinearGradient(colors: [s.hot, s.hotDeep], startPoint: UnitPoint(x: 0.33, y: 0), endPoint: UnitPoint(x: 0.67, y: 1)))
+                            .shadow(color: s.hotDeep.opacity(s.isLight ? 0.35 : 0.85), radius: 8, y: 10))
+                        // the website's two rings: a 4 pt gap in the bar colour, then a 2 pt glow ring
+                        .background(RoundedRectangle(cornerRadius: s.pillRadius == 0 ? 4 : 26, style: .continuous).fill(s.navTop).padding(-4))
+                        .background(RoundedRectangle(cornerRadius: s.pillRadius == 0 ? 6 : 28, style: .continuous).fill(s.hot.opacity(0.55)).padding(-6))
                     }
                     .buttonStyle(.plain)
                     .offset(y: -16)

@@ -8,17 +8,16 @@ struct BodyTab: View {
     @State private var date = Date()
     @State private var healthNote = ""
     @FocusState private var focused: Bool
-    @State private var seg = UserDefaults.standard.integer(forKey: "bseg")   // Weight · Measure · Food
+    @State private var seg = min(1, UserDefaults.standard.integer(forKey: "bseg"))   // Weight · Measure · Food
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 GWHeader()
                 GWTitle(text: "Body")
-                SegmentPills(options: ["Weight", "Measure", "Food"], selection: $seg)
+                SegmentPills(options: ["Weight", "Measure"], selection: $seg)
                 switch seg {
                 case 1: MeasureView()
-                case 2: FoodView()
                 default:
                     addCard
                     chartCard

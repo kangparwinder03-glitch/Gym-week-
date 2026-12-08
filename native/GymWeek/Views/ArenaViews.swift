@@ -5,14 +5,21 @@ import UIKit
 
 struct ArenaTab: View {
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                GWHeader()
-                GWTitle(text: "Arena")
-                ArenaView()
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    GWHeader()
+                    GWTitle(text: "Arena")
+                    ArenaView()
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 30)
             }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 30)
+            .onAppear {
+                if let to = UserDefaults.standard.string(forKey: "arenaScroll") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { proxy.scrollTo(to, anchor: .top) }
+                }
+            }
         }
         .gwScreen()
         .toolbar(.hidden, for: .navigationBar)
@@ -27,6 +34,8 @@ struct ArenaView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             RankCard()
+            SpinWheelCard().id("spin")
+            FinisherDiceCard().id("dice")
             GhostCard()
             BingoCard()
             BossCard()

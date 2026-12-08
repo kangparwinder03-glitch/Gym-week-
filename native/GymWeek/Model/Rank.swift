@@ -147,7 +147,7 @@ enum Rank {
     static func level(_ data: AppData) -> (level: Int, xp: Int, into: Double) {
         let kg = data.sessions.reduce(0) { $0 + $1.volumeKg }
         let x = Arena.xp(data)
-        let bonus = x.ghostWins * 750 + x.bingoLines * 500 + x.fullCards * 2000 + x.bosses * 1500 + x.spinXP + x.tunes * 100
+        let bonus = x.ghostWins * 750 + x.bingoLines * 500 + x.fullCards * 2000 + x.bosses * 1500 + x.spinXP + x.diceXP + x.tunes * 100
         let xp = Int(kg) + bonus
         return (xp / 10000 + 1, xp, Double(xp % 10000) / 10000)
     }

@@ -21,6 +21,7 @@ struct ArenaState: Codable, Hashable {
     var bosses: [Boss] = []
     var seenBadges: [String] = []
     var spins: [String: SpinEntry]? = nil
+    var dice: [String: DiceRoll]? = nil
 }
 
 // MARK: - Arena: XP and ranks, ghost races, Gym Bingo, boss fights and badges (all worked out from your logs)
@@ -268,8 +269,8 @@ enum Arena {
     // MARK: XP and ranks
 
     struct XP {
-        var sets = 0, pbs = 0, ghostWins = 0, tunes = 0, bingoLines = 0, fullCards = 0, bosses = 0, spins = 0, spinXP = 0
-        var total: Int { sets * 10 + pbs * 250 + ghostWins * 750 + tunes * 100 + bingoLines * 500 + fullCards * 2000 + bosses * 1500 + spinXP }
+        var sets = 0, pbs = 0, ghostWins = 0, tunes = 0, bingoLines = 0, fullCards = 0, bosses = 0, spins = 0, spinXP = 0, diceXP = 0
+        var total: Int { sets * 10 + pbs * 250 + ghostWins * 750 + tunes * 100 + bingoLines * 500 + fullCards * 2000 + bosses * 1500 + spinXP + diceXP }
     }
 
     static func xp(_ data: AppData) -> XP {
@@ -297,6 +298,7 @@ enum Arena {
         for e in (data.arena?.spins ?? [:]).values where e.done == true {
             x.spins += 1; x.spinXP += Spin.byId(e.id)?.xp ?? 0
         }
+        x.diceXP = Dice.xp(data)
         return x
     }
 

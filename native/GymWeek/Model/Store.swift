@@ -85,9 +85,18 @@ final class Store: ObservableObject {
 
     // MARK: Plan
 
-    func planDay(_ i: Int) -> PlanDay { data.plan.first { $0.id == i } ?? PlanDay(id: i, title: "Rest", isRest: true) }
+    func planDay(_ i: Int) -> PlanDay {
+        var d = data.plan.first { $0.id == i } ?? PlanDay(id: i, title: "Rest", isRest: true)
+        if i == Date().weekdayIndex && !d.isRest { d.exercises += diceExtras(d) }   // today's finisher from the dice
+        return d
+    }
 
-    func updatePlanDay(_ day: PlanDay) {
+    func updatePlanDay(_ day0: PlanDay) {
+        var day = day0
+        if let saved = data.plan.first(where: { $0.id == day.id }), let r = todayDice, day.id == Date().weekdayIndex {
+            let extra = Set(r.ids.compactMap { Dice.byId($0)?.exercise }).subtracting(saved.exercises.map(\.name))
+            day.exercises.removeAll { extra.contains($0.name) }   // the finisher is for today only
+        }
         if let i = data.plan.firstIndex(where: { $0.id == day.id }) { data.plan[i] = day } else { data.plan.append(day) }
     }
 
