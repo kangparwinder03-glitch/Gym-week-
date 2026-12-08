@@ -7,7 +7,7 @@ final class Store: ObservableObject {
     static let shared = Store()
 
     @Published var data: AppData {
-        didSet { scheduleSave(); onChange?() }
+        didSet { Coach.deloadWeeks = Set(data.coach?.deloadWeeks ?? []); scheduleSave(); onChange?() }
     }
     /// The day shown on the Workout tab (0 = Monday … 6 = Sunday), defaults to today.
     @Published var selectedDay: Int = Date().weekdayIndex
@@ -41,6 +41,7 @@ final class Store: ObservableObject {
         if let l = UserDefaults.standard.string(forKey: "look") { data.profile.look = l }   // for screenshots: -look arcade
         if UserDefaults.standard.object(forKey: "day") != nil { selectedDay = UserDefaults.standard.integer(forKey: "day") }
         ExerciseLibrary.shared.custom = data.customExercises
+        Coach.deloadWeeks = Set(data.coach?.deloadWeeks ?? [])
     }
 
     // MARK: Saving
@@ -116,6 +117,7 @@ final class Store: ObservableObject {
         if s.end != nil { s.end = Date() }
         data.sessions[si] = s
         if let pb { celebration = pb }
+        checkBadges()
         return pb
     }
 
@@ -143,6 +145,7 @@ final class Store: ObservableObject {
             if ok, let j = sessionIndex(on: day) { data.sessions[j].savedToHealth = true }
         }
         RestTimer.shared.stop()
+        checkBadges()
     }
 
     func reopenWorkout(on day: Date) {

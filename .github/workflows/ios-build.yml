@@ -62,13 +62,12 @@ jobs:
             shot 01_onboarding
             sleep 3; shot 02_today -demoData YES; sleep 2; shot 02_today -demoData YES
             shot 03_exercise -demoData YES -openExercise YES
-            shot 04_looks -demoData YES -showLooks YES
-            for L in extra dark club golden fight zen bp arcade comic chalk news; do shot "L_$L" -demoData YES -look $L; done
-            shot X_arcade_exercise -demoData YES -look arcade -openExercise YES
-            shot X_comic_exercise -demoData YES -look comic -openExercise YES
-            shot X_news_coach -demoData YES -look news -tab 0
-            shot X_zen_progress -demoData YES -look zen -tab 3
-            shot X_chalk_plan -demoData YES -look chalk -tab 4
+            shot 04_coach -demoData YES -tab 0
+            shot 05_arena -demoData YES -tab 3 -seg 0
+            shot 06_badges -demoData YES -tab 3 -seg 2
+            shot 07_looks -demoData YES -showLooks YES
+            for L in arcade comic news; do shot "L_${L}_arena" -demoData YES -look $L -tab 3 -seg 0; done
+            shot L_zen_coach -demoData YES -look zen -tab 0
             shot X_women -demoData YES -sex f
           fi
           if [ -n "$WATCH" ]; then

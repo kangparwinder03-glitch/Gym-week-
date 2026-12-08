@@ -32,6 +32,7 @@ struct GymWeekApp: App {
             .id(store.data.profile.sex + (store.data.profile.look ?? "normal"))   // redraw everything when the look changes
             .onAppear {
                 Theme.apply(store.data.profile)
+                store.checkBadges()
                 var pending: DispatchWorkItem?
                 store.onChange = {
                     Theme.apply(Store.shared.data.profile)

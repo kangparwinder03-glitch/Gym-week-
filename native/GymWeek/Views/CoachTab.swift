@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Coach: how much each muscle got this week, what's stalling, and what to do about it.
 struct CoachTab: View {
@@ -23,7 +24,12 @@ struct CoachTab: View {
                 }
                 .frame(maxWidth: .infinity)
                 .card(tint: Theme.accent)
+                if week == 0 {
+                    CoachTrends()
+                    TunerCard()
+                }
                 muscleSets(rows)
+                if week == 0 { TuneLog() }
                 tips
             }
             .padding(.horizontal, 16)
@@ -97,6 +103,215 @@ struct CoachTab: View {
                 Text(title).font(.gwTitle(18)).gwTitleCase()
                 Text(body).font(.gw(15)).foregroundStyle(Theme.muted)
             }
+        }
+    }
+}
+
+// MARK: - Lift trends and deloads (the website's Coach card)
+
+struct CoachTrends: View {
+    @EnvironmentObject var store: Store
+    @State private var showAll = false
+
+    var body: some View {
+        let reports = Coach.liftReports(data: store.data)
+        let count = { (t: Coach.Trend) in reports.filter { $0.trend == t }.count }
+        let tw = Coach.weekVolume(store.data.sessions, weekStart: Date().weekStart)
+        let lw = Coach.weekVolume(store.data.sessions, weekStart: Date().weekStart.adding(days: -7))
+        let reasons = Coach.deloadReasons(data: store.data, reports: reports)
+        let deloadOn = Coach.isDeload(Date())
+        let skipped = store.coachState.skipWeeks.contains(Date().weekStart)
+        let run = Coach.hardWeeks(data: store.data)
+        let newCount = count(.new)
+
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                GWLabel("Your lifts", color: Theme.accent)
+                Spacer()
+                Text("Last 6 weeks").font(.gw(12)).foregroundStyle(Theme.muted)
+            }
+            if reports.isEmpty {
+                Text("Log a few sessions and your coach will start tracking each lift.").font(.gw(15)).foregroundStyle(Theme.muted)
+            } else {
+                HStack(spacing: 8) {
+                    pill("\(count(.up))", "going up", Theme.good)
+                    pill("\(count(.flat))", "holding", Theme.muted)
+                    pill("\(count(.stalled) + count(.dropping))", "stalled or dropping", count(.stalled) + count(.dropping) > 0 ? Theme.hot : Theme.muted)
+                }
+                Group {
+                    Text("This week ").foregroundStyle(Theme.muted)
+                    + Text("\(Units.formatBig(Units.display(tw, unit: store.unit))) \(store.unit)").font(.gw(15, .bold))
+                    + Text(lw > 0 ? " · last week \(Units.formatBig(Units.display(lw, unit: store.unit))) \(store.unit) (\(tw >= lw ? "+" : "")\(Int(((tw - lw) / lw * 100).rounded()))%)" : " · nothing from last week to compare").foregroundStyle(Theme.muted)
+                    + Text(newCount > 0 ? ". \(newCount) lift\(newCount == 1 ? " needs" : "s need") another session before I can judge the trend." : ".").foregroundStyle(Theme.muted)
+                }
+                .font(.gw(15))
+
+                deloadBox(on: deloadOn, reasons: skipped ? [] : reasons, run: run)
+
+                VStack(spacing: 0) {
+                    ForEach(Array((showAll ? reports : Array(reports.prefix(6))).enumerated()), id: \.element.id) { i, r in
+                        if i > 0 { Divider().overlay(Theme.line) }
+                        row(r)
+                    }
+                }
+                if reports.count > 6 {
+                    Button(showAll ? "Show less" : "Show all \(reports.count) lifts") { withAnimation { showAll.toggle() } }
+                        .font(.gw(14, .bold)).foregroundStyle(Theme.accent)
+                }
+                Text("\"Next\" matches the target on your exercise cards.").font(.gw(12)).foregroundStyle(Theme.muted)
+            }
+        }
+        .card()
+    }
+
+    private func pill(_ n: String, _ label: String, _ c: Color) -> some View {
+        VStack(spacing: 0) {
+            Text(n).font(.gwNumber(26)).foregroundStyle(c)
+            Text(label).font(.gw(11, .semibold)).foregroundStyle(Theme.muted).multilineTextAlignment(.center).lineLimit(2)
+        }
+        .frame(maxWidth: .infinity, minHeight: 64)
+        .well(radius: 14)
+    }
+
+    @ViewBuilder private func deloadBox(on: Bool, reasons: [String], run: Int) -> some View {
+        if on {
+            box("🧘", "Deload week on", "Half the sets, about 10% lighter, stop 3–4 reps short of failure. Your targets already show the lighter weights.", Theme.good) {
+                Button("Cancel deload") { store.setDeload(false) }.font(.gw(14, .bold)).foregroundStyle(Theme.accent)
+            }
+        } else if !reasons.isEmpty {
+            box("🔋", "Deload recommended", reasons.joined(separator: ", ").prefix(1).uppercased() + reasons.joined(separator: ", ").dropFirst() + ". A lighter week now means bigger lifts after.", Theme.hot) {
+                HStack {
+                    Button("Make this a deload week") { store.setDeload(true); UINotificationFeedbackGenerator().notificationOccurred(.success) }.buttonStyle(PillButtonStyle())
+                    Button("Not now") { store.skipDeload() }.font(.gw(14, .bold)).foregroundStyle(Theme.muted)
+                }
+            }
+        } else {
+            box("✅", "No deload needed", (run > 0 ? "\(run) hard week\(run == 1 ? "" : "s") in a row. " : "") + "Keep pushing.", Theme.good) { EmptyView() }
+        }
+    }
+
+    private func box<A: View>(_ icon: String, _ title: String, _ text: String, _ c: Color, @ViewBuilder actions: () -> A) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 10) {
+                Text(icon).font(.system(size: 24))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.gw(16, .bold))
+                    Text(text).font(.gw(14)).foregroundStyle(Theme.muted)
+                }
+            }
+            actions()
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: min(14, Theme.skin.radius), style: .continuous).fill(c.opacity(0.1)))
+        .overlay(RoundedRectangle(cornerRadius: min(14, Theme.skin.radius), style: .continuous).stroke(c.opacity(0.45)))
+    }
+
+    private func row(_ r: Coach.LiftReport) -> some View {
+        HStack(spacing: 10) {
+            Text(r.trend.icon).font(.system(size: 20)).frame(width: 30)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(r.exercise).font(.gw(15, .bold)).lineLimit(1)
+                Text(r.trend.label + (r.sessions > 1 ? " · \(r.pct >= 0 ? "+" : "")\(Int((r.pct * 100).rounded()))% over \(min(4, r.sessions)) sessions" : "")
+                     + " · last \(store.show(r.topKg))×\(r.topReps)")
+                    .font(.gw(12.5)).foregroundStyle(Theme.muted).lineLimit(2)
+            }
+            Spacer(minLength: 4)
+            if let n = r.next {
+                VStack(alignment: .trailing, spacing: 0) {
+                    Text("NEXT").font(.gwLabel(10)).foregroundStyle(Theme.muted)
+                    Text("\(store.show(n.kg)) × \(n.reps)").font(.gwNumber(17)).foregroundStyle(Theme.accent)
+                }
+            }
+        }
+        .padding(.vertical, 8)
+    }
+}
+
+// MARK: - Volume tuner: rate the pump and soreness, and the plan adjusts by one set
+
+struct TunerCard: View {
+    @EnvironmentObject var store: Store
+    @State private var pump: [String: Int] = [:]
+    @State private var sore: [String: Int] = [:]
+    @State private var results: [TuneEntry] = []
+
+    var body: some View {
+        if let rate = Coach.toRate(data: store.data) {
+            let session = rate.session, groups = rate.groups
+            VStack(alignment: .leading, spacing: 12) {
+                GWLabel("Tune your volume", color: Theme.accent)
+                Text("How did each muscle feel in \(session.day.formatted(.dateTime.weekday(.wide))) \(session.title.lowercased())? Your plan gains or loses a set to match. +100 XP each.")
+                    .font(.gw(14)).foregroundStyle(Theme.muted)
+                ForEach(groups, id: \.self) { g in
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            Circle().fill(Theme.groupColor(g)).frame(width: 10, height: 10)
+                            Text(ExerciseLibrary.groupName(g)).font(.gwTitle(18)).gwTitleCase()
+                        }
+                        choice("Pump", ["Low", "Good", "Great"], value: pump[g]) { pump[g] = $0; submit(g, session.day) }
+                        choice("Sore before today?", ["Recovered early", "Just in time", "Still sore"], value: sore[g]) { sore[g] = $0; submit(g, session.day) }
+                    }
+                    .padding(12)
+                    .well(radius: 14)
+                }
+            }
+            .card(tint: Theme.accent)
+        }
+        ForEach(results) { r in
+            HStack(alignment: .top, spacing: 10) {
+                Text(r.delta > 0 ? "⬆️" : r.delta < 0 ? "⬇️" : "➖")
+                Text(r.delta > 0 ? "+1 set on \(r.exercise) (\(r.from)→\(r.to)). " : r.delta < 0 ? "−1 set on \(r.exercise) (\(r.from)→\(r.to)). " : "\(ExerciseLibrary.groupName(r.group)): no change. ")
+                    .font(.gw(14, .bold)) + Text(r.why.prefix(1).uppercased() + r.why.dropFirst() + ".").font(.gw(14))
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .card(padding: 12)
+        }
+    }
+
+    private func choice(_ title: String, _ options: [String], value: Int?, set: @escaping (Int) -> Void) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.gw(12.5, .semibold)).foregroundStyle(Theme.muted)
+            HStack(spacing: 6) {
+                ForEach(Array(options.enumerated()), id: \.offset) { i, o in
+                    Button { set(i + 1) } label: {
+                        Text(o).font(.gw(13, .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                            .frame(maxWidth: .infinity, minHeight: 34)
+                            .foregroundStyle(value == i + 1 ? Theme.onAccent : Theme.ink)
+                            .background(Capsule().fill(value == i + 1 ? AnyShapeStyle(Theme.gradient) : AnyShapeStyle(Theme.fg.opacity(0.06))))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private func submit(_ g: String, _ day: Date) {
+        guard let p = pump[g], let r = sore[g] else { return }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        let e = store.rate(group: g, pump: p, sore: r, sessionDay: day)
+        withAnimation { results.insert(e, at: 0) }
+        pump[g] = nil; sore[g] = nil
+    }
+}
+
+struct TuneLog: View {
+    @EnvironmentObject var store: Store
+    var body: some View {
+        let log = store.coachState.tune.suffix(5).reversed()
+        if !log.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                GWLabel("Recent tuning")
+                ForEach(Array(log)) { x in
+                    HStack(spacing: 6) {
+                        Text(x.day.formatted(.dateTime.weekday(.abbreviated).day())).font(.gw(13)).foregroundStyle(Theme.muted).frame(width: 52, alignment: .leading)
+                        Text(ExerciseLibrary.groupName(x.group)).font(.gw(14, .bold))
+                        Text(x.delta > 0 ? "+1 set on \(x.exercise)" : x.delta < 0 ? "−1 set on \(x.exercise)" : "held").font(.gw(14)).foregroundStyle(Theme.muted).lineLimit(1)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .card()
         }
     }
 }

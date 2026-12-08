@@ -3,6 +3,7 @@ import Charts
 
 struct ProgressTab: View {
     @EnvironmentObject var store: Store
+    @State private var seg = UserDefaults.standard.object(forKey: "seg") == nil ? 0 : UserDefaults.standard.integer(forKey: "seg")
 
     var body: some View {
         let sessions = store.data.sessions.filter { $0.setCount > 0 }
@@ -10,10 +11,18 @@ struct ProgressTab: View {
             VStack(alignment: .leading, spacing: 16) {
                 GWHeader()
                 GWTitle(text: "Progress")
-                summary(sessions)
-                weeklyVolume(sessions)
-                personalBests(sessions)
-                recent(sessions)
+                SegmentPills(options: ["Arena", "Stats", "Badges"], selection: $seg)
+                switch seg {
+                case 0:
+                    ArenaView()
+                case 2:
+                    BadgesView()
+                default:
+                    summary(sessions)
+                    weeklyVolume(sessions)
+                    personalBests(sessions)
+                    recent(sessions)
+                }
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 30)

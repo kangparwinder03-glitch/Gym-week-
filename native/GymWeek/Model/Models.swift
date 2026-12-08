@@ -141,6 +141,8 @@ struct AppData: Codable {
     var sessions: [Session] = []
     var weights: [BodyWeight] = []
     var customExercises: [LibraryExercise] = []
+    var coach: CoachState? = nil
+    var arena: ArenaState? = nil
 }
 
 // MARK: - Dates

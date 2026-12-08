@@ -33,6 +33,11 @@ enum Coach {
         let allHitTop = atTop.count >= min(plannedSets, max(1, work.count)) && atTop.allSatisfy { $0.reps >= repHi }
         let fmt = { (kg: Double) in "\(Units.format(Units.display(kg, unit: unit))) \(unit)" }
 
+        if isDeload(day) {
+            let inc = max(info.increment, 1)
+            let kg = topKg > 0 ? max(inc, ((topKg * 0.9) / inc).rounded() * inc) : 0
+            return Target(kg: kg, reps: max(1, repLo - 2), why: "Deload week: half the sets, about 10% lighter, and stop 3–4 reps short of failure.")
+        }
         if info.increment == 0 {
             let r = bestReps + 1
             return Target(kg: topKg, reps: r, why: "Last time your best set was \(bestReps) reps. Go for \(r).")
