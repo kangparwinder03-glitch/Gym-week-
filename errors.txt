@@ -1,0 +1,1 @@
+/Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/DemoData.swift:24:9: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
