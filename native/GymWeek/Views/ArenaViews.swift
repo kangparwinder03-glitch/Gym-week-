@@ -1,6 +1,26 @@
 import SwiftUI
 import UIKit
 
+// MARK: - The Arena tab: rank, ghost race, Gym Bingo, boss fights and badges
+
+struct ArenaTab: View {
+    @State private var seg = UserDefaults.standard.integer(forKey: "seg")
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                GWHeader()
+                GWTitle(text: "Arena")
+                SegmentPills(options: ["Arena", "Badges"], selection: $seg)
+                if seg == 1 { BadgesView() } else { ArenaView() }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 30)
+        }
+        .gwScreen()
+        .toolbar(.hidden, for: .navigationBar)
+    }
+}
+
 // MARK: - Arena: rank, ghost race, Gym Bingo and boss fights
 
 struct ArenaView: View {
@@ -57,6 +77,7 @@ struct RankCard: View {
                     xpRow("🎰", "Full bingo cards", x.fullCards, 2000)
                     xpRow("⚔️", "Bosses beaten", x.bosses, 1500)
                     xpRow("🎛️", "Muscles tuned", x.tunes, 100)
+                    if x.spins > 0 { xpRow("🎰", "Spin challenges", x.spins, x.spinXP / max(1, x.spins)) }
                 }
                 .padding(12).well(radius: 14)
             }

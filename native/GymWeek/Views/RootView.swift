@@ -2,9 +2,9 @@ import SwiftUI
 import UIKit
 
 enum Tab: Int, CaseIterable {
-    case coach, body, workout, progress, plan
-    var title: String { ["Coach", "Body", "Workout", "Progress", "Plan"][rawValue] }
-    var icon: String { ["figure.strengthtraining.functional", "scalemass", "dumbbell.fill", "trophy", "calendar"][rawValue] }
+    case coach, body, workout, progress, arena
+    var title: String { ["Coach", "Body", "Workout", "Progress", "Arena"][rawValue] }
+    var icon: String { ["figure.arms.open", "scalemass", "dumbbell.fill", "trophy", "figure.fencing"][rawValue] }
 }
 
 struct RootView: View {
@@ -21,7 +21,7 @@ struct RootView: View {
             screen(.body) { BodyTab() }
             screen(.workout) { TodayView() }
             screen(.progress) { ProgressTab() }
-            screen(.plan) { PlanView() }
+            screen(.arena) { ArenaTab() }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 8) {
@@ -66,36 +66,40 @@ struct GWHeader: View {
     @EnvironmentObject var store: Store
     @Environment(\.openSettings) var openSettings
     @Environment(\.openSearch) var openSearch
-    @Environment(\.openLooks) var openLooks
 
     var body: some View {
+        let s = Theme.skin
         HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(spacing: 8) {
-                    if Theme.skin.lean {
-                        Rectangle().fill(Theme.hotGradient).frame(width: 7, height: 30)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    if s.titleSlash {
+                        Rectangle().fill(LinearGradient(colors: [s.hot, s.hotDeep], startPoint: .top, endPoint: .bottom)).frame(width: 6, height: 26)
                             .transformEffect(CGAffineTransform(a: 1, b: 0, c: -0.3, d: 1, tx: 6, ty: 0))
+                            .shadow(color: s.hot.opacity(0.8), radius: 6)
                     }
-                    Text(Theme.upperTitles ? "GYM WEEK" : "Gym Week")
-                        .font(Theme.skin.masthead.map { .custom($0.name, size: 38 * $0.scale, relativeTo: .title) } ?? .gwTitle(38))
-                        .foregroundStyle(Theme.skin.headerInk ?? Theme.ink)
-                        .shadow(color: Theme.hot.opacity(Theme.skin.glow * 0.6), radius: 14)
-                        .shadow(color: Theme.skin.hardShadow ?? .clear, radius: 0, x: 3, y: 3)
+                    Text(s.titleUpper ? "GYM WEEK" : "Gym week")
+                        .font(.gwHeader(36))
+                        .foregroundStyle(s.titleColor)
+                        .shadow(color: s.titleGlow.map { _ in Color.white } ?? .clear, radius: 1)
+                        .shadow(color: s.titleGlow ?? .clear, radius: 8)
+                        .shadow(color: (s.titleGlow ?? .clear).opacity(s.glow >= 1 ? 1 : 0.8), radius: 18)
+                        .shadow(color: (s.titleGlow ?? .clear).opacity(0.5), radius: 34)
+                        .shadow(color: s.titleHard ?? .clear, radius: 0, x: 3, y: 3)
                         .lineLimit(1).minimumScaleFactor(0.6)
                 }
                 Button { openSettings() } label: {
                     HStack(spacing: 6) {
                         Text(store.data.profile.name.isEmpty ? "YOUR TRAINING" : "\(store.data.profile.name.uppercased())'S TRAINING")
-                        Image(systemName: "pencil").font(.system(size: 11, weight: .bold))
+                        Text("✎").font(.system(size: 12))
                     }
-                    .font(.gw(12.5, .bold)).tracking(1.5).foregroundStyle(Theme.accent)
+                    .font(.gw(12.5, .bold)).tracking(1.5).foregroundStyle(s.who)
+                    .lineLimit(1).minimumScaleFactor(0.7)
                 }
                 .buttonStyle(.plain)
             }
             Spacer(minLength: 8)
             HStack(spacing: 8) {
                 SexSwitch()
-                Button(action: openLooks) { Image(systemName: "paintpalette") }.buttonStyle(IconButtonStyle()).accessibilityLabel("Change the look")
                 Button(action: openSearch) { Image(systemName: "magnifyingglass") }.buttonStyle(IconButtonStyle()).accessibilityLabel("Search exercises")
                 Button(action: openSettings) { Image(systemName: "gearshape") }.buttonStyle(IconButtonStyle()).accessibilityLabel("Settings")
             }
@@ -117,15 +121,15 @@ struct SexSwitch: View {
                     Text(s == "m" ? "♂" : "♀").font(.system(size: 19, weight: .bold))
                         .frame(width: 34, height: 36)
                         .foregroundStyle(on ? Theme.onAccent : Theme.muted)
-                        .background { if on { RoundedRectangle(cornerRadius: 10).fill(Theme.gradient).shadow(color: Theme.accent.opacity(0.7), radius: 6, y: 3) } }
+                        .background { if on { RoundedRectangle(cornerRadius: min(10, Theme.skin.iconRadius)).fill(Theme.gradient).shadow(color: Theme.accent.opacity(0.7), radius: 6, y: 3) } }
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(s == "m" ? "Men's version" : "Women's version")
             }
         }
         .padding(3)
-        .background(RoundedRectangle(cornerRadius: 13).fill(Theme.fg.opacity(0.04)))
-        .overlay(RoundedRectangle(cornerRadius: 13).stroke(Theme.fg.opacity(0.1)))
+        .background(RoundedRectangle(cornerRadius: min(13, Theme.skin.iconRadius)).fill(Theme.skin.iconBg))
+        .overlay(RoundedRectangle(cornerRadius: min(13, Theme.skin.iconRadius)).stroke(Theme.skin.iconBorder))
     }
 }
 
@@ -135,50 +139,53 @@ struct GWTabBar: View {
     @Binding var tab: Tab
 
     var body: some View {
+        let s = Theme.skin
+        let top = UnevenRoundedRectangle(topLeadingRadius: s.navRadius, topTrailingRadius: s.navRadius, style: .continuous)
         HStack(alignment: .bottom, spacing: 0) {
             ForEach(Tab.allCases, id: \.self) { t in
                 if t == .workout {
                     Button { select(t) } label: {
-                        VStack(spacing: 2) {
-                            Image(systemName: t.icon).font(.system(size: 22, weight: .bold))
-                            Text(t.title).font(.gw(11, .bold))
+                        VStack(spacing: 3) {
+                            Image(systemName: t.icon).font(.system(size: 21, weight: .bold))
+                            Text(t.title).font(.gwTab(10.5))
                         }
-                        .foregroundStyle(Theme.onHot)
-                        .frame(width: 70, height: 66)
-                        .background(RoundedRectangle(cornerRadius: min(22, Theme.skin.radius), style: .continuous).fill(Theme.hotGradient))
-                        .overlay(RoundedRectangle(cornerRadius: min(22, Theme.skin.radius), style: .continuous).stroke(Theme.skin.hardShadow != nil ? Theme.line : Theme.fg.opacity(0.18), lineWidth: Theme.skin.hardShadow != nil ? 2 : 1).padding(1))
+                        .foregroundStyle(s.onHot)
+                        .frame(width: 68, height: 64)
+                        .background(RoundedRectangle(cornerRadius: min(22, max(s.pillRadius == 0 ? 2 : 22, 2)), style: .continuous)
+                            .fill(LinearGradient(colors: [s.hot, s.hotDeep], startPoint: .topLeading, endPoint: .bottomTrailing)))
+                        .overlay(RoundedRectangle(cornerRadius: s.pillRadius == 0 ? 2 : 22, style: .continuous).stroke(LinearGradient(colors: [.white.opacity(s.buttonShine ? 0.35 : 0), .clear], startPoint: .top, endPoint: .center), lineWidth: 1))
                         .padding(4)
-                        .background(RoundedRectangle(cornerRadius: min(26, Theme.skin.radius + 4), style: .continuous).fill(Theme.card))
-                        .overlay(RoundedRectangle(cornerRadius: min(26, Theme.skin.radius + 4), style: .continuous).stroke(Theme.hot.opacity(tab == t ? 0.55 : 0.25), lineWidth: 2))
-                        .shadow(color: Theme.hotDeep.opacity(Theme.skin.isLight ? 0.3 : 0.85), radius: 12, y: 8)
+                        .background(RoundedRectangle(cornerRadius: s.pillRadius == 0 ? 4 : 26, style: .continuous).fill(s.navTop))
+                        .overlay(RoundedRectangle(cornerRadius: s.pillRadius == 0 ? 4 : 26, style: .continuous).stroke(s.hot.opacity(0.55), lineWidth: 2))
+                        .shadow(color: s.hotDeep.opacity(s.isLight ? 0.35 : 0.85), radius: 11, y: 8)
                     }
                     .buttonStyle(.plain)
-                    .offset(y: -14)
+                    .offset(y: -16)
                     .frame(maxWidth: .infinity)
                     .accessibilityLabel("Workout")
                 } else {
                     Button { select(t) } label: {
                         VStack(spacing: 4) {
                             Image(systemName: t.icon).font(.system(size: 20, weight: .regular))
-                            Text(t.title).font(.gw(11, .semibold))
+                            Text(t.title).font(.gwTab(11))
                         }
-                        .foregroundStyle(tab == t ? Theme.ink : Theme.muted)
+                        .foregroundStyle(tab == t ? s.ink : s.tabInk)
                         .frame(maxWidth: .infinity, minHeight: 50)
                         .overlay(alignment: .top) {
-                            if tab == t { Capsule().fill(Theme.accent).frame(width: 22, height: 3).offset(y: -6) }
+                            if tab == t { Capsule().fill(s.accent).frame(width: 22, height: 3).offset(y: -6) }
                         }
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(t.title)
                 }
             }
         }
         .padding(.horizontal, 6).padding(.top, 8)
         .background {
-            UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22, style: .continuous)
-                .fill(LinearGradient(colors: [Theme.card.opacity(0.96), Theme.skin.isLight ? Theme.card : Theme.bg], startPoint: .top, endPoint: .bottom))
-                .overlay(UnevenRoundedRectangle(topLeadingRadius: 22, topTrailingRadius: 22, style: .continuous).stroke(Theme.skin.hardShadow != nil || Theme.skin.id == "news" ? Theme.line : Theme.fg.opacity(0.06), lineWidth: Theme.skin.hardShadow != nil ? 2 : 1))
-                .shadow(color: .black.opacity(Theme.skin.isLight ? 0.12 : 0.9), radius: 15, y: -6)
+            top.fill(LinearGradient(colors: [s.navTop, s.navBottom], startPoint: .top, endPoint: .bottom))
+                .overlay(alignment: .top) { top.stroke(s.navBorder, lineWidth: s.navBorderWidth).mask(Rectangle().frame(height: 30).frame(maxHeight: .infinity, alignment: .top)) }
+                .shadow(color: .black.opacity(s.isLight ? 0.12 : 0.9), radius: 15, y: -6)
                 .ignoresSafeArea(edges: .bottom)
         }
     }
@@ -255,6 +262,6 @@ struct CelebrationView: View {
 struct GWTitle: View {
     let text: String
     var body: some View {
-        Text(text).font(.gwDisplay(34)).gwTitleCase().modifier(Lean())
+        Text(text).font(.gwDisplay(32)).gwDayCase().modifier(Lean())
     }
 }

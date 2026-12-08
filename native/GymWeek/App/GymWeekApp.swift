@@ -53,7 +53,7 @@ struct GymWeekApp: App {
 // MARK: - Fonts: each look has its own (the default look uses Barlow, Barlow Condensed and Anton like the website)
 
 extension Font {
-    private static func spec(_ f: FontSpec, _ size: CGFloat, _ style: Font.TextStyle) -> Font {
+    static func spec(_ f: FontSpec, _ size: CGFloat, _ style: Font.TextStyle = .body) -> Font {
         .custom(f.name, size: size * f.scale, relativeTo: style)
     }
     /// Body text.
@@ -66,15 +66,18 @@ extension Font {
         default: return spec(s.bodyRegular, size, .body)
         }
     }
-    /// Headings.
-    static func gwTitle(_ size: CGFloat) -> Font { spec(Theme.skin.title, size, .title) }
+    /// Card headings and names (the website's h3 style).
+    static func gwTitle(_ size: CGFloat) -> Font { spec(Theme.skin.exTitle, size, .title) }
+    /// The GYM WEEK title in the header.
+    static func gwHeader(_ size: CGFloat) -> Font { spec(Theme.skin.title, size, .title) }
     static func gwButton(_ size: CGFloat = 16) -> Font { spec(Theme.skin.button, size, .headline) }
     /// Small capitals labels like "TODAY'S TARGET".
     static func gwLabel(_ size: CGFloat = 12.5) -> Font { spec(Theme.skin.label, size, .caption) }
     /// Big numbers.
     static func gwNumber(_ size: CGFloat) -> Font { spec(Theme.skin.number, size, .title) }
-    /// The day name on the workout screen and page titles.
-    static func gwDisplay(_ size: CGFloat) -> Font { spec(Theme.skin.display, size, .largeTitle) }
+    /// Day names and page titles.
+    static func gwDisplay(_ size: CGFloat) -> Font { spec(Theme.skin.dayTitle, size, .largeTitle) }
+    static func gwTab(_ size: CGFloat) -> Font { spec(Theme.skin.tabFont, size, .caption2) }
 }
 
 // MARK: - Colours (from the current look)
@@ -116,23 +119,17 @@ enum Theme {
     static var hotGradient: LinearGradient { LinearGradient(colors: [hot, hotDeep], startPoint: .topLeading, endPoint: .bottomTrailing) }
     static var cardGradient: LinearGradient { LinearGradient(colors: [skin.card, skin.card, skin.card2.opacity(skin.isLight ? 1 : 0.85)], startPoint: .top, endPoint: .bottom) }
 
+    /// The website's colours for muscle groups and workouts.
     static func groupColor(_ g: String) -> Color {
-        if skin.id == "dark" {
-            switch g {
-            case "chest": return Color(hex: 0xb8b8b8)
-            case "back": return Color(hex: 0xa4a4a4)
-            case "quads", "hams", "glutes", "calves": return Color(hex: 0xcfcfcf)
-            default: return Color(hex: 0x8f8f8f)
-            }
-        }
         switch g {
-        case "chest": return Color(red: 0.898, green: 0.282, blue: 0.302)
-        case "back": return Color(red: 0.357, green: 0.529, blue: 0.902)
-        case "shoulders": return Color(red: 0.608, green: 0.773, blue: 0.239)
-        case "biceps", "triceps", "forearms": return Color(red: 0.851, green: 0.396, blue: 0.722)
-        case "quads", "hams", "glutes", "calves": return Color(red: 0.91, green: 0.639, blue: 0.239)
-        case "abs": return Color(red: 0.247, green: 0.722, blue: 0.659)
-        default: return Color(red: 0.43, green: 0.42, blue: 0.40)
+        case "chest": return Color(hex: 0xff6b6b)
+        case "back": return Color(hex: 0x4dabf7)
+        case "shoulders": return Color(hex: 0x69db7c)
+        case "biceps", "triceps", "forearms": return Color(hex: 0xf783ac)
+        case "quads", "hams", "calves": return Color(hex: 0xffd43b)
+        case "glutes": return Color(hex: 0xff922b)
+        case "abs": return Color(hex: 0x38d9a9)
+        default: return Color(hex: 0xb197fc)
         }
     }
 
@@ -179,44 +176,42 @@ struct GWCard: ViewModifier {
     var padding: CGFloat = 16
     func body(content: Content) -> some View {
         let s = Theme.skin
-        let shape = RoundedRectangle(cornerRadius: s.radius, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: min(s.cardRadius, 26), style: .continuous)
+        let ring: Color = (s.cardDayRing ? tint?.opacity(0.4) : nil) ?? s.cardBorder
         return content
             .padding(padding)
             .background {
                 ZStack {
-                    if let h = s.hardShadow { shape.fill(tint ?? h).offset(x: 4, y: 4) }
-                    shape.fill(Theme.cardGradient)
-                        .overlay(alignment: .topLeading) {
-                            RadialGradient(colors: [(tint ?? s.fg).opacity(tint == nil ? (s.isLight ? 0 : 0.05) : (s.isLight ? 0.1 : 0.18)), .clear], center: .topLeading, startRadius: 0, endRadius: 260)
-                                .clipShape(shape)
-                        }
+                    if let h = s.hardShadow { shape.fill(h).offset(x: 5, y: 5) }
+                    shape.fill(LinearGradient(colors: [s.card, s.card2], startPoint: .top, endPoint: .bottom))
+                    if !s.isLight {
+                        RadialGradient(colors: [Color.white.opacity(0.05), .clear], center: .topLeading, startRadius: 0, endRadius: 260).clipShape(shape)
+                    }
                 }
             }
-            .overlay(
-                shape.stroke(s.hardShadow != nil ? s.line : (tint.map { $0.opacity(s.isLight ? 0.7 : 0.4) } ?? s.line),
-                             style: StrokeStyle(lineWidth: s.borderWidth, dash: s.dashed ? [7, 4] : []))
-            )
-            .overlay {
-                if s.id == "news" { shape.inset(by: 3).stroke(s.line.opacity(0.5), lineWidth: 0.5) }
+            .overlay(shape.stroke(ring, style: StrokeStyle(lineWidth: s.cardBorderWidth, dash: s.dashed ? [7, 4] : [])))
+            .overlay(alignment: .top) {
+                if s.cardTopBar, let t = tint { Rectangle().fill(t).frame(height: 3) }
             }
-            .shadow(color: .black.opacity(s.shadowOpacity), radius: s.isLight ? 8 : 18, y: s.isLight ? 4 : 14)
-            .shadow(color: (tint ?? s.accent).opacity(s.glow > 0.5 && tint != nil ? 0.25 : 0), radius: 18)
+            .shadow(color: .black.opacity(s.shadowOpacity), radius: s.isLight ? 8 : 20, y: s.isLight ? 4 : 16)
     }
 }
 
 extension View {
     func card(tint: Color? = nil, padding: CGFloat = 16) -> some View { modifier(GWCard(tint: tint, padding: padding)) }
-    /// An inset well, like the website's input boxes and day strip.
-    func well(radius: CGFloat = 16) -> some View {
-        let r = min(radius, Theme.skin.radius == 0 ? 0 : radius)
-        return background(RoundedRectangle(cornerRadius: r, style: .continuous).fill(Theme.inset)
-            .overlay(RoundedRectangle(cornerRadius: r, style: .continuous).stroke(Theme.skin.hardShadow != nil ? Theme.line.opacity(0.6) : Theme.fg.opacity(0.06), lineWidth: Theme.skin.hardShadow != nil ? 1.5 : 1)))
+    /// An inset well, like the website's Last time box and steppers.
+    func well(radius: CGFloat = 14) -> some View {
+        let s = Theme.skin
+        let r = min(radius, s.wellRadius)
+        return background(RoundedRectangle(cornerRadius: r, style: .continuous).fill(s.inset)
+            .overlay(RoundedRectangle(cornerRadius: r, style: .continuous).stroke(s.hardShadow != nil ? s.line.opacity(0.6) : Theme.fg.opacity(0.05), lineWidth: s.hardShadow != nil ? 1.5 : 1)))
     }
     func gwScreen() -> some View {
         background(GWBackground()).scrollContentBackground(.hidden)
     }
     /// Titles in upper case on looks that use capitals.
-    func gwTitleCase() -> some View { textCase(Theme.upperTitles ? .uppercase : nil) }
+    func gwTitleCase() -> some View { textCase(Theme.skin.exTitleUpper ? .uppercase : nil) }
+    func gwDayCase() -> some View { textCase(Theme.skin.dayTitleUpper ? .uppercase : nil) }
 }
 
 struct GWLabel: View {
@@ -224,69 +219,106 @@ struct GWLabel: View {
     var color: Color = Theme.muted
     init(_ text: String, color: Color = Theme.muted) { self.text = text; self.color = color }
     var body: some View {
-        Text(text.uppercased()).font(.gwLabel(12.5)).tracking(Theme.skin.id == "arcade" ? 0.3 : 1.4).foregroundStyle(color)
+        Text(text.uppercased()).font(.gwLabel(12.5)).tracking(Theme.skin.id == "arcade" ? 0.3 : 1.3).foregroundStyle(color)
     }
 }
 
-/// The main button, in the look's accent colour.
+/// The shiny gradient fill the website puts on its buttons.
+struct ButtonFill: View {
+    let top: Color, bottom: Color, radius: CGFloat
+    var border: Color? = nil
+    var borderWidth: CGFloat = 0
+    var shine = true
+    var hard: Color? = nil
+    var dashed = false
+    var outline = false
+    var glow: Color? = nil
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        ZStack {
+            if let h = hard { shape.fill(h).offset(x: 3, y: 3) }
+            if outline {
+                shape.fill(Color.white.opacity(0.03))
+            } else {
+                shape.fill(LinearGradient(colors: [top, bottom], startPoint: .topLeading, endPoint: .bottomTrailing))
+                if shine {
+                    shape.fill(LinearGradient(colors: [.white.opacity(0.22), .clear], startPoint: .top, endPoint: .center)).padding(1)
+                    shape.stroke(LinearGradient(colors: [.white.opacity(0.35), .clear], startPoint: .top, endPoint: .center), lineWidth: 1)
+                }
+            }
+            if let b = border, borderWidth > 0 || outline {
+                shape.stroke(b, style: StrokeStyle(lineWidth: max(borderWidth, 1), dash: dashed ? [5, 3] : []))
+            }
+        }
+        .shadow(color: (glow ?? .clear).opacity(0.75), radius: 9, y: 6)
+    }
+}
+
+/// Big buttons like ADD SET and SEE YOUR RECAP.
 struct BigButtonStyle: ButtonStyle {
     var filled = true
     var hot = false
     var height: CGFloat = 52
     func makeBody(configuration: Configuration) -> some View {
         let s = Theme.skin
-        let shape = RoundedRectangle(cornerRadius: s.buttonRadius, style: .continuous)
-        let base = hot ? Theme.hot : Theme.accent
+        let r = min(14, s.accentRadius)
+        let top = hot ? s.hot : s.accent, bottom = hot ? s.hotDeep : s.accentDeep
         return configuration.label
-            .font(.gwButton(18))
-            .textCase(s.upperTitles || s.id == "news" ? .uppercase : nil)
+            .font(.gwButton(17))
+            .textCase(.uppercase)
             .tracking(s.id == "arcade" ? 0 : 0.9)
             .frame(maxWidth: .infinity, minHeight: height)
-            .foregroundStyle(filled ? (hot ? Theme.onHot : Theme.onAccent) : base)
+            .foregroundStyle(filled ? (hot ? s.onHot : s.onAccent) : top)
             .background {
                 if filled {
-                    ZStack {
-                        if let h = s.hardShadow { shape.fill(h).offset(x: 3, y: 3) }
-                        shape.fill(hot ? Theme.hotGradient : Theme.gradient)
-                            .overlay(shape.fill(LinearGradient(colors: [.white.opacity(s.isLight || s.hardShadow != nil ? 0 : 0.22), .clear], startPoint: .top, endPoint: .center)).padding(1))
-                            .overlay(shape.stroke(s.hardShadow != nil ? s.line : .clear, lineWidth: s.borderWidth))
-                    }
-                    .shadow(color: base.opacity(s.isLight ? 0 : 0.35 + s.glow * 0.3), radius: 12, y: 6)
+                    ButtonFill(top: top, bottom: bottom, radius: r, border: s.buttonBorder, borderWidth: s.buttonBorderWidth, shine: s.buttonShine,
+                               hard: s.hardShadow, glow: s.isLight || s.id == "dark" ? nil : top)
                 } else {
-                    shape.stroke(base.opacity(0.9), style: StrokeStyle(lineWidth: max(1.5, s.borderWidth), dash: s.dashed ? [6, 4] : []))
+                    RoundedRectangle(cornerRadius: r, style: .continuous).stroke(top.opacity(0.9), style: StrokeStyle(lineWidth: 1.5, dash: s.dashed ? [6, 4] : []))
                 }
             }
-            .offset(x: configuration.isPressed && s.hardShadow != nil ? 2 : 0, y: configuration.isPressed && s.hardShadow != nil ? 2 : 0)
-            .scaleEffect(configuration.isPressed && s.hardShadow == nil ? 0.97 : 1)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.spring(duration: 0.2), value: configuration.isPressed)
     }
 }
 
-/// Small pill button, like SESSION SUMMARY / REORDER on the website.
+/// Small pill buttons like REORDER and FOCUS MODE.
 struct PillButtonStyle: ButtonStyle {
     var filled = true
     func makeBody(configuration: Configuration) -> some View {
         let s = Theme.skin
-        let shape = RoundedRectangle(cornerRadius: s.buttonRadius == 0 ? 0 : 40, style: .continuous)
+        let r = min(s.pillRadius, 40)
         return configuration.label
-            .font(.gwButton(15))
-            .textCase(s.upperTitles || s.id == "news" ? .uppercase : nil)
-            .tracking(s.id == "arcade" ? 0 : 0.8)
-            .padding(.horizontal, 16).frame(minHeight: 40)
-            .foregroundStyle(filled ? Theme.onAccent : Theme.accent)
+            .font(.gwButton(13.5))
+            .textCase(.uppercase)
+            .tracking(s.id == "arcade" ? 0 : 1)
+            .padding(.horizontal, 13).frame(minHeight: 32)
+            .foregroundStyle(filled ? s.onPill : s.pill)
             .background {
                 if filled {
-                    ZStack {
-                        if let h = s.hardShadow { shape.fill(h).offset(x: 2.5, y: 2.5) }
-                        shape.fill(Theme.gradient)
-                            .overlay(shape.fill(LinearGradient(colors: [.white.opacity(s.isLight || s.hardShadow != nil ? 0 : 0.22), .clear], startPoint: .top, endPoint: .center)).padding(1))
-                            .overlay(shape.stroke(s.hardShadow != nil ? s.line : .clear, lineWidth: min(s.borderWidth, 2.5)))
-                    }
-                    .shadow(color: Theme.accent.opacity(s.isLight ? 0 : 0.4 + s.glow * 0.2), radius: 10, y: 5)
+                    ButtonFill(top: s.pill, bottom: s.pillDeep, radius: r, border: s.pillBorder ?? s.buttonBorder, borderWidth: s.pillBorder != nil ? 1 : s.buttonBorderWidth,
+                               shine: s.buttonShine, hard: s.hardShadow, dashed: s.pillDashed, outline: s.pillOutline, glow: s.isLight || s.id == "dark" || s.pillOutline ? nil : s.pill)
                 } else {
-                    shape.stroke(Theme.accent.opacity(0.9), style: StrokeStyle(lineWidth: max(1.5, min(s.borderWidth, 2.5)), dash: s.dashed ? [6, 4] : []))
+                    RoundedRectangle(cornerRadius: r, style: .continuous).stroke(s.pill.opacity(0.9), style: StrokeStyle(lineWidth: 1.5, dash: s.pillDashed ? [5, 3] : []))
                 }
             }
+            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+    }
+}
+
+/// The hero's LET'S GO button.
+struct GoButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        let s = Theme.skin
+        let r = min(s.accentRadius, 40)
+        return configuration.label
+            .font(.gwButton(14.5))
+            .textCase(.uppercase)
+            .tracking(s.id == "arcade" ? 0 : 0.9)
+            .padding(.horizontal, 18).padding(.vertical, 9)
+            .foregroundStyle(s.onAccent)
+            .background(ButtonFill(top: s.accent, bottom: s.accentDeep, radius: r, border: s.buttonBorder, borderWidth: s.buttonBorderWidth,
+                                   shine: s.buttonShine, hard: s.hardShadow, glow: s.isLight || s.id == "dark" ? nil : s.accent))
             .scaleEffect(configuration.isPressed ? 0.96 : 1)
     }
 }
@@ -295,13 +327,13 @@ struct PillButtonStyle: ButtonStyle {
 struct IconButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         let s = Theme.skin
-        let r: CGFloat = s.radius == 0 ? 0 : 14
+        let r = min(s.iconRadius, 14)
         return configuration.label
             .font(.system(size: 18, weight: .medium))
-            .foregroundStyle(s.isLight ? Theme.ink : Theme.muted)
-            .frame(width: 44, height: 44)
-            .background(RoundedRectangle(cornerRadius: r, style: .continuous).fill(s.isLight ? Theme.card : Color.white.opacity(0.04)))
-            .overlay(RoundedRectangle(cornerRadius: r, style: .continuous).stroke(s.hardShadow != nil ? s.line : Theme.fg.opacity(0.1), lineWidth: s.hardShadow != nil ? 2 : 1))
+            .foregroundStyle(s.isLight ? s.ink : s.muted)
+            .frame(width: 42, height: 42)
+            .background(RoundedRectangle(cornerRadius: r, style: .continuous).fill(s.iconBg))
+            .overlay(RoundedRectangle(cornerRadius: r, style: .continuous).stroke(s.iconBorder, lineWidth: 1))
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
@@ -310,7 +342,7 @@ struct IconButtonStyle: ButtonStyle {
 struct Lean: GeometryEffect {
     var animatableData: CGFloat { get { 0 } set {} }
     func effectValue(size: CGSize) -> ProjectionTransform {
-        let k: CGFloat = Theme.skin.lean ? -0.18 : 0
+        let k: CGFloat = Theme.skin.lean ? -0.2 : 0
         return ProjectionTransform(CGAffineTransform(a: 1, b: 0, c: k, d: 1, tx: -k * size.height, ty: 0))
     }
 }

@@ -2,13 +2,13 @@ import SwiftUI
 
 struct PlanView: View {
     @EnvironmentObject var store: Store
+    @Environment(\.dismiss) private var dismiss
     @State private var showTemplates = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                GWHeader()
-                GWTitle(text: "Your week")
+                GWTitle(text: "Your week").padding(.top, 8)
                 Text("Tap a day to change its exercises, use a ready-made routine, or sort it into the best order.")
                     .font(.gw(15)).foregroundStyle(Theme.muted)
                 ForEach(0..<7, id: \.self) { i in
@@ -39,7 +39,7 @@ struct PlanView: View {
             .padding(.bottom, 30)
         }
         .gwScreen()
-        .toolbar(.hidden, for: .navigationBar)
+        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         .confirmationDialog("New weekly plan", isPresented: $showTemplates, titleVisibility: .visible) {
             ForEach([2, 3, 4, 5, 6], id: \.self) { n in
                 Button("\(n) days a week") { store.data.plan = Templates.plan(daysPerWeek: n, sex: store.data.profile.sex) }
@@ -188,6 +188,7 @@ struct LibraryPicker: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var store: Store
     let title: String
+    var startGroup: String = "all"
     var onPick: (LibraryExercise) -> Void
     @State private var query = ""
     @State private var group = "all"
