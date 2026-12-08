@@ -30,66 +30,165 @@ struct ArenaView: View {
             GhostCard()
             BingoCard()
             BossCard()
+            MonstersCard()
         }
     }
 }
 
 struct RankCard: View {
     @EnvironmentObject var store: Store
-    @State private var showXP = false
+    @State private var showWeek = true
 
     var body: some View {
-        let x = Arena.xp(store.data)
-        let lv = Arena.level(x.total)
+        let s = Theme.skin
+        let st = Rank.state(store.data)
+        let rp = st.now
+        let tier = Rank.tier(rp)
+        let ti = Rank.tiers.firstIndex { $0.id == tier.id } ?? 0
+        let next: Rank.Tier? = ti + 1 < Rank.tiers.count ? Rank.tiers[ti + 1] : nil
+        let into: Double = next.map { Double(rp - tier.rp) / Double($0.rp - tier.rp) } ?? 1
+        let lv = Rank.level(store.data)
         VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .center, spacing: 14) {
+            HStack(spacing: 14) {
                 ZStack {
-                    Circle().stroke(Theme.fg.opacity(0.1), lineWidth: 7)
-                    Circle().trim(from: 0, to: CGFloat(lv.into) / CGFloat(max(1, lv.span)))
-                        .stroke(Theme.gradient, style: StrokeStyle(lineWidth: 7, lineCap: .round)).rotationEffect(.degrees(-90))
-                    VStack(spacing: -2) {
-                        Text("LV").font(.gwLabel(10)).foregroundStyle(Theme.muted)
-                        Text("\(lv.level)").font(.gwNumber(30))
-                    }
+                    Hexagon().fill(LinearGradient(colors: [tier.color, tier.color2], startPoint: .top, endPoint: .bottom))
+                    Hexagon().stroke(Color.white.opacity(0.35), lineWidth: 1.5).padding(5)
+                    Text("\(ti + 1)").font(.custom("Anton-Regular", size: 30)).foregroundStyle(.white)
                 }
-                .frame(width: 78, height: 78)
-                VStack(alignment: .leading, spacing: 4) {
-                    GWLabel("Your rank", color: Theme.accent)
-                    Text("\(Arena.rankEmoji[lv.rank] ?? "") \(lv.rank)").font(.gwTitle(30)).gwTitleCase()
-                    Text("\(Units.formatBig(Double(x.total))) XP · \(Units.formatBig(Double(lv.span - lv.into))) to level \(lv.level + 1)")
-                        .font(.gw(13)).foregroundStyle(Theme.muted)
+                .frame(width: 64, height: 70)
+                .shadow(color: tier.color.opacity(0.6), radius: 10)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("YOUR RANK").font(.gwLabel(11)).tracking(1.4).foregroundStyle(s.muted)
+                    Text(tier.name.uppercased()).font(.custom("Anton-Regular", size: 34)).foregroundStyle(tier.color)
+                    Text("\(Units.formatBig(Double(rp))) RP · Level \(lv.level)").font(.gw(14, .semibold)).foregroundStyle(s.ink)
                 }
                 Spacer(minLength: 0)
             }
-            Button { withAnimation { showXP.toggle() } } label: {
-                HStack { Text(showXP ? "Hide how XP is earned" : "How XP is earned"); Image(systemName: showXP ? "chevron.up" : "chevron.down") }
-                    .font(.gw(13, .bold)).foregroundStyle(Theme.accent)
-            }
-            .buttonStyle(.plain)
-            if showXP {
-                VStack(spacing: 6) {
-                    xpRow("🧱", "Sets logged", x.sets, 10)
-                    xpRow("🏆", "Personal bests", x.pbs, 250)
-                    xpRow("👻", "Ghost races won", x.ghostWins, 750)
-                    xpRow("🎱", "Bingo lines", x.bingoLines, 500)
-                    xpRow("🎰", "Full bingo cards", x.fullCards, 2000)
-                    xpRow("⚔️", "Bosses beaten", x.bosses, 1500)
-                    xpRow("🎛️", "Muscles tuned", x.tunes, 100)
-                    if x.spins > 0 { xpRow("🎰", "Spin challenges", x.spins, x.spinXP / max(1, x.spins)) }
+            GeometryReader { g in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Theme.fg.opacity(0.08))
+                    Capsule().fill(LinearGradient(colors: [tier.color, tier.color2], startPoint: .leading, endPoint: .trailing)).frame(width: g.size.width * min(1, max(0, into)))
                 }
-                .padding(12).well(radius: 14)
             }
+            .frame(height: 7)
+            HStack {
+                if let n = next { (Text("\(Units.formatBig(Double(n.rp - rp))) RP").bold() + Text(" to \(n.name)")).font(.gw(13)) } else { Text("Top rank. Defend it.").font(.gw(13, .bold)) }
+                Spacer()
+                Text(ti > 0 ? "Below \(Units.formatBig(Double(tier.rp))) RP: back to \(Rank.tiers[ti - 1].name)" : "Every session earns RP").font(.gw(12)).foregroundStyle(s.muted)
+            }
+            .foregroundStyle(s.ink)
+
+            if let w = st.current { weekPanel(w, rp: rp, tierIndex: ti) }
+
+            if !st.history.isEmpty {
+                HStack(spacing: 8) {
+                    ForEach(Array(st.history.suffix(4).reversed().enumerated()), id: \.offset) { _, h in
+                        VStack(spacing: 2) {
+                            Text(h.start.formatted(.dateTime.day().month(.abbreviated))).font(.gw(11)).foregroundStyle(s.muted)
+                            Text("\(h.delta >= 0 ? "+" : "")\(h.delta)").font(.gwNumber(18)).foregroundStyle(h.delta >= 0 ? Theme.good : s.labelColor)
+                        }
+                        .frame(maxWidth: .infinity).padding(.vertical, 8)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.fg.opacity(0.04)))
+                    }
+                }
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(Array(Rank.tiers.enumerated()), id: \.offset) { i, t in
+                        VStack(spacing: 3) {
+                            Circle().fill(i <= ti ? t.color : Theme.fg.opacity(0.12)).frame(width: 12, height: 12)
+                                .shadow(color: i <= ti ? t.color : .clear, radius: 4)
+                            Text(t.name.uppercased()).font(.gwLabel(10)).foregroundStyle(i <= ti ? s.ink : s.muted)
+                            Text(Units.formatBig(Double(t.rp))).font(.gw(9.5)).foregroundStyle(s.muted)
+                        }
+                        .frame(width: 66).padding(.vertical, 8)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(i == ti ? t.color.opacity(0.14) : Theme.fg.opacity(0.03)))
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(i == ti ? t.color : Theme.fg.opacity(0.06)))
+                    }
+                }
+            }
+            Text("Level goes up with every kg (1 kg = 1 XP) and never drops. Rank moves with RP each week.").font(.gw(12)).foregroundStyle(s.muted)
         }
-        .card(tint: Theme.accent)
+        .card(tint: tier.color)
     }
 
-    private func xpRow(_ e: String, _ t: String, _ n: Int, _ each: Int) -> some View {
-        HStack {
-            Text(e); Text(t).font(.gw(14))
-            Spacer()
-            Text("\(n) × \(each)").font(.gw(13)).foregroundStyle(Theme.muted)
-            Text(Units.formatBig(Double(n * each))).font(.gwNumber(16)).frame(width: 64, alignment: .trailing)
+    @ViewBuilder private func weekPanel(_ w: Rank.Week, rp: Int, tierIndex: Int) -> some View {
+        let s = Theme.skin
+        let proj = max(0, rp - w.live + w.delta)
+        let pt = Rank.tier(proj)
+        let move = (Rank.tiers.firstIndex { $0.id == pt.id } ?? 0) - tierIndex
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("THIS WEEK SO FAR").font(.gwLabel(11)).tracking(1.3).foregroundStyle(s.muted)
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text("\(w.sessions)").font(.gwNumber(30)).foregroundStyle(s.ink)
+                        Text("session\(w.sessions == 1 ? "" : "s")").font(.gw(14, .semibold)).foregroundStyle(s.ink)
+                    }
+                }
+                Spacer()
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text("\(w.delta >= 0 ? "+" : "")\(w.delta) RP").font(.gwNumber(28)).foregroundStyle(w.delta >= 0 ? Theme.good : s.labelColor)
+                    Text(move > 0 ? "On track to rank up to \(pt.name)" : move < 0 ? "Heading down to \(pt.name)" : w.delta >= 0 ? "If the week ended now" : "You'd lose ground")
+                        .font(.gw(12)).foregroundStyle(s.muted)
+                }
+            }
+            if w.skipped {
+                Text("No sessions yet this week. Every session earns RP. A week with none costs 150 RP, and 250 if it's two weeks running.").font(.gw(13.5)).foregroundStyle(s.ink)
+            } else {
+                ForEach(Array(w.parts.enumerated()), id: \.offset) { _, p in
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack {
+                            Text(p.name).font(.gw(13.5, .semibold)).foregroundStyle(s.ink)
+                            Spacer()
+                            Text("\(p.value)/\(p.max)").font(.gw(12.5, .bold)).foregroundStyle(s.muted)
+                        }
+                        GeometryReader { g in
+                            ZStack(alignment: .leading) {
+                                Capsule().fill(Theme.fg.opacity(0.07))
+                                Capsule().fill(s.accent).frame(width: g.size.width * min(1, Double(p.value) / Double(max(1, p.max))))
+                            }
+                        }
+                        .frame(height: 4)
+                        Text(p.note).font(.gw(11.5)).foregroundStyle(s.muted)
+                    }
+                }
+                ForEach(Array(w.pens.enumerated()), id: \.offset) { _, p in
+                    HStack(alignment: .top) {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(p.name).font(.gw(13.5, .semibold)).foregroundStyle(s.ink)
+                            Text(p.note).font(.gw(11.5)).foregroundStyle(s.muted)
+                        }
+                        Spacer()
+                        Text("\(p.value)").font(.gw(13, .bold)).foregroundStyle(s.labelColor)
+                    }
+                }
+                if w.prevVol > 0 {
+                    Text(w.vol > w.prevVol ? "✓ Bigger week than last week's \(Units.formatBig(Units.display(w.prevVol, unit: store.unit))) \(store.unit): +20 RP."
+                         : "Lift \(Units.formatBig(Units.display(w.prevVol - w.vol + 1, unit: store.unit))) \(store.unit) more this week than last for +20 RP.")
+                        .font(.gw(13)).foregroundStyle(s.ink)
+                }
+            }
+            Text("Session RP counts straight away: 20 for training, up to 20 for time in the gym (30, 45, 60 min), 5 for each lift heavier than last time. You lose RP for lifts weaker than last time (−3), missing your reps (−2), skipping planned exercises (−5), missing a training day (−30), a smaller week, and a week off (−150, then −250).")
+                .font(.gw(11.5)).foregroundStyle(s.muted)
         }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: min(14, s.cardRadius)).fill(Color.black.opacity(s.isLight ? 0.04 : 0.25)))
+    }
+}
+
+struct Hexagon: Shape {
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        let w = r.width, h = r.height
+        p.move(to: CGPoint(x: r.minX + w / 2, y: r.minY))
+        p.addLine(to: CGPoint(x: r.maxX, y: r.minY + h * 0.25))
+        p.addLine(to: CGPoint(x: r.maxX, y: r.minY + h * 0.75))
+        p.addLine(to: CGPoint(x: r.minX + w / 2, y: r.maxY))
+        p.addLine(to: CGPoint(x: r.minX, y: r.minY + h * 0.75))
+        p.addLine(to: CGPoint(x: r.minX, y: r.minY + h * 0.25))
+        p.closeSubpath()
+        return p
     }
 }
 
