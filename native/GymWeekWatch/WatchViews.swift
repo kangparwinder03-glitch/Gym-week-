@@ -61,7 +61,9 @@ struct WatchTodayView: View {
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             let u = UserDefaults.standard
-            if let s = u.string(forKey: "watchScreen"), s == "log", let e = model.today?.exercises.first { open = e }
+            if u.string(forKey: "watchScreen") == "log" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { if let e = model.today?.exercises.first { open = e } }
+            }
         }
     }
 
