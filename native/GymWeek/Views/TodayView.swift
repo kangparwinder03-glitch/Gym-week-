@@ -181,7 +181,6 @@ struct HeroCard: View {
         ZStack(alignment: .topLeading) {
             // the big outlined workout name along the bottom
             HeroWord(text: rest ? "Rest" : plan.title, color: c)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
 
@@ -249,7 +248,7 @@ struct HeroCard: View {
     }
 }
 
-/// The website's huge, tilted, outlined workout name at the bottom of the hero card.
+/// The website's huge, tilted, outlined workout name along the bottom of the hero card.
 struct HeroWord: View {
     let text: String
     let color: Color
@@ -257,33 +256,36 @@ struct HeroWord: View {
     var body: some View {
         let s = Theme.skin
         let word = s.dayTitleUpper || s.titleUpper ? text.uppercased() : text
-        let font = Font.custom(s.heroWord.name, size: 92 * s.heroWord.scale)
-        ZStack(alignment: .leading) {
+        let font = Font.custom(s.heroWord.name, size: 99 * s.heroWord.scale)
+        ZStack(alignment: .bottomTrailing) {
             if s.heroWordOutline {
-                // outline: the word drawn around itself in the day's colour, then filled with the card colour
-                ForEach(0..<8, id: \.self) { i in
-                    let a = Double(i) / 8 * 2 * .pi
-                    Text(word).font(font).foregroundStyle(color.opacity(0.95))
-                        .offset(x: cos(a) * 1.3, y: sin(a) * 1.3)
+                // a darker band behind the word, like the website's
+                Rectangle().fill(Color.black.opacity(s.isLight ? 0.06 : 0.3)).frame(height: 78)
+                    .frame(maxWidth: .infinity)
+                    .rotationEffect(.degrees(-4))
+                    .offset(y: 6)
+            }
+            ZStack {
+                if s.heroWordOutline {
+                    // thin outline: the word drawn around itself in the day's colour, then filled with the card colour
+                    ForEach(0..<12, id: \.self) { i in
+                        let a = Double(i) / 12 * 2 * .pi
+                        Text(word).font(font).foregroundStyle(color)
+                            .offset(x: cos(a) * 0.9, y: sin(a) * 0.9)
+                    }
+                    .shadow(color: color.opacity(0.6), radius: 3)
+                    Text(word).font(font).foregroundStyle(s.isLight ? s.heroBottom : Color(hex: 0x16161a))
+                    Text(word).font(font).foregroundStyle(color.opacity(0.07))
+                } else {
+                    Text(word).font(font).foregroundStyle(color.opacity(s.isLight ? 0.18 : 0.13))
                 }
-                Text(word).font(font).foregroundStyle(s.heroBottom)
-                Text(word).font(font).foregroundStyle(color.opacity(0.08))
-            } else {
-                Text(word).font(font).foregroundStyle(color.opacity(s.isLight ? 0.16 : 0.12))
             }
+            .lineLimit(1)
+            .fixedSize()
+            .rotationEffect(.degrees(-4))
+            .offset(x: 10, y: 40)
         }
-        .lineLimit(1)
-        .fixedSize()
-        .shadow(color: s.heroWordOutline ? color.opacity(0.55) : .clear, radius: 6)
-        .rotationEffect(.degrees(-4), anchor: .bottomLeading)
-        .offset(x: -14, y: 26)
-        .frame(width: 10, alignment: .leading)
-        .background(alignment: .bottomLeading) {
-            if s.heroWordOutline {
-                Rectangle().fill(Color.black.opacity(0.28)).frame(width: 900, height: 66)
-                    .rotationEffect(.degrees(-4), anchor: .bottomLeading).offset(x: -30, y: 14)
-            }
-        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
     }
 }
 

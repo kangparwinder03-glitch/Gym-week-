@@ -60,7 +60,7 @@ jobs:
             xcrun simctl install "$PHONE" "build/Build/Products/Debug-iphonesimulator/Gym Week.app"
             shot() { n=$1; shift; xcrun simctl terminate "$PHONE" $BID 2>/dev/null || true; xcrun simctl launch "$PHONE" $BID "$@" >/dev/null; sleep 9; xcrun simctl io "$PHONE" screenshot "$OUT/phone_$n.png"; }
             shot 01_onboarding
-            sleep 3; shot 02_today -demoData YES; sleep 2; shot 02_today -demoData YES
+            sleep 3; shot 02_today -demoData YES; sleep 4; shot 02_today -demoData YES
             shot 03_exercise -demoData YES -openExercise YES
             shot 04_arena -demoData YES -tab 4
             shot 05_coach -demoData YES -tab 0
