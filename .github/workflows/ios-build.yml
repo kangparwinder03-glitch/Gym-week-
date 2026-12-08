@@ -60,7 +60,7 @@ jobs:
             xcrun simctl install "$PHONE" "build/Build/Products/Debug-iphonesimulator/Gym Week.app"
             shot() { n=$1; shift; xcrun simctl terminate "$PHONE" $BID 2>/dev/null || true; xcrun simctl launch "$PHONE" $BID "$@" >> "$OUT/launches.txt" 2>&1; sleep 9; xcrun simctl io "$PHONE" screenshot "$OUT/phone_$n.png"; }
             shot 01_onboarding
-            sleep 3; shot 02_today -demoData YES; sleep 4; shot 02_today -demoData YES
+            sleep 3; shot 02_today -demoData YES; sleep 8; shot 02_today -demoData YES
             shot 03_exercise -demoData YES -openExercise YES
             shot 03b_exercise2 -demoData YES -openIndex 1
             shot 04_arena -demoData YES -tab 4
@@ -116,6 +116,7 @@ jobs:
           git add -A .
           git commit -qm "Build report for ${GITHUB_SHA}"
           git push -f origin HEAD:ci-logs-${{ matrix.os }}
+          git push -f origin HEAD:ci-logs-$(echo ${{ github.sha }} | cut -c1-7) || true
 
       - name: Fail if the build failed
         run: test "$(cat $RUNNER_TEMP/status.txt)" = "0"

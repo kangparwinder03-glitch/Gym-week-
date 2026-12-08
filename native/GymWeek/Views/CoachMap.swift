@@ -205,7 +205,7 @@ struct RecoveryView: View {
             let ms = BodyArt.muscles(slug, back: back)
             return ms.isEmpty ? nil : BodyArt.rec(ms.map { R[$0]?.p ?? 1 }.min() ?? 1)
         } }
-        let W = workouts(R)
+        let plans = workouts(R)
         VStack(spacing: 12) {
             VStack(spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: 0) {
@@ -214,13 +214,13 @@ struct RecoveryView: View {
                 }
                 GWLabel("Muscles ready to train")
             }
-            if let best = W.first {
+            if let best = plans.first {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("BEST TO TRAIN NOW").font(.gwLabel(11)).tracking(1.2).foregroundStyle(Color(hex: 0x3ecf6e))
                     Text(best.title).font(.gwDisplay(24)).gwDayCase()
                     Text("\(Int((best.avg * 100).rounded()))% recovered" + (best.worstP < 1 ? " · \(ExerciseLibrary.muscleName(best.worst)) \(MuscleMath.inText(R[best.worst]!))" : "")).font(.gw(13)).foregroundStyle(s.muted)
-                    if W.count > 1 {
-                        ForEach(W.dropFirst().prefix(3), id: \.title) { w in
+                    if plans.count > 1 {
+                        ForEach(Array(plans.dropFirst().prefix(3)), id: \.title) { w in
                             HStack {
                                 Text(w.title).font(.gw(13.5, .semibold))
                                 Spacer()
@@ -335,7 +335,7 @@ struct StrengthView: View {
                 Text("No lifts yet").font(.gw(16, .bold))
                 Text("Log a few sets on the Workout tab and your strength lines start here.").font(.gw(14)).foregroundStyle(s.muted)
             } else {
-                let e = pick.flatMap { by[$0] != nil ? $0 : nil } ?? names.first { $0.lowercased().contains("bench") || $0.lowercased().contains("chest press") } ?? names[0]
+                let e = pickName(by: by, names: names)
                 let all = by[e]!
                 let c = Theme.groupColor(ExerciseLibrary.shared.info(e).group)
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -412,6 +412,12 @@ struct StrengthView: View {
             }
         }
         .card()
+    }
+
+    private func pickName(by: [String: [Pt]], names: [String]) -> String {
+        if let p = pick, by[p] != nil { return p }
+        if let b = names.first(where: { $0.lowercased().contains("bench") || $0.lowercased().contains("chest press") }) { return b }
+        return names[0]
     }
 
     private var unit: String { metric == 3 ? "reps" : store.unit }
