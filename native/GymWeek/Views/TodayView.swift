@@ -9,6 +9,8 @@ struct TodayView: View {
     @State private var finishing = false
     @State private var showSummary: Session?
     @State private var autoOpen: PlannedExercise?
+    @State private var openID: UUID?
+    @State private var userPicked = false
     @State private var focus = false
     @State private var swapping: PlannedExercise?
     @State private var howTo: LibraryExercise?
@@ -32,6 +34,7 @@ struct TodayView: View {
     private var doneSets: Int { session?.setCount ?? 0 }
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 GWHeader()
@@ -42,11 +45,13 @@ struct TodayView: View {
                 if !rows.isEmpty {
                     VStack(spacing: 14) {
                         ForEach(Array(rows.enumerated()), id: \.element.id) { i, p in
-                            ExerciseCard(index: i + 1, planned: p, date: date,
-                                         open: { autoOpen = p },
+                            let open = currentOpen == p.id
+                            ExerciseCard(index: i + 1, planned: p, date: date, dayColor: Theme.dayColor(plan), isOpen: open,
+                                         toggle: { withAnimation(.spring(duration: 0.35)) { userPicked = true; openID = open ? nil : p.id } },
                                          howTo: { howTo = ExerciseLibrary.shared.info(p.name) },
                                          edit: { showEdit = true },
                                          swap: { swapping = p })
+                                .id(p.id)
                         }
                     }
                 }
@@ -58,9 +63,15 @@ struct TodayView: View {
             .padding(.bottom, 30)
         }
         .gwScreen()
+        .onChange(of: autoOpen) { _, p in
+            guard let p else { return }
+            userPicked = true; openID = p.id
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { withAnimation { proxy.scrollTo(p.id, anchor: .top) } }
+            autoOpen = nil
+        }
+        .onChange(of: store.selectedDay) { _, _ in userPicked = false; openID = nil }
+        }
         .toolbar(.hidden, for: .navigationBar)
-        .navigationDestination(for: PlannedExercise.self) { p in ExerciseLogView(planned: p, date: date) }
-        .navigationDestination(item: $autoOpen) { p in ExerciseLogView(planned: p, date: date) }
         .sheet(isPresented: $showOrder) { SmartOrderSheet(dayIndex: dayIndex) }
         .sheet(isPresented: $showEdit) { NavigationStack { DayEditorView(dayIndex: dayIndex) } }
         .sheet(isPresented: $showAdd) {
@@ -90,6 +101,7 @@ struct TodayView: View {
         .onAppear {
             let u = UserDefaults.standard
             if u.bool(forKey: "openExercise") { u.set(false, forKey: "openExercise"); autoOpen = rows.first }
+            if u.object(forKey: "openIndex") != nil { let k = u.integer(forKey: "openIndex"); u.removeObject(forKey: "openIndex"); if rows.indices.contains(k) { autoOpen = rows[k] } }
             if u.bool(forKey: "showOrder") { u.set(false, forKey: "showOrder"); showOrder = true }
             if u.bool(forKey: "showPB") {
                 u.set(false, forKey: "showPB")
@@ -104,6 +116,9 @@ struct TodayView: View {
         let p = store.planDay(d.weekdayIndex)
         return p.exercises.first { store.sets(for: $0.name, on: d).count < $0.sets } ?? p.exercises.first
     }
+
+    /// The card that's open: the one you picked, else the one you're on.
+    private var currentOpen: UUID? { userPicked ? openID : nextExercise?.id }
 
     private var nextExercise: PlannedExercise? {
         rows.first { store.sets(for: $0.name, on: date).count < $0.sets } ?? rows.first
@@ -397,106 +412,6 @@ struct DayMenu: View {
     }
 }
 
-// MARK: - Exercise card, like the website's: icon, name, How to / Edit / Swap and the big number behind
-
-struct ExerciseCard: View {
-    @EnvironmentObject var store: Store
-    let index: Int
-    let planned: PlannedExercise
-    let date: Date
-    var open: () -> Void = {}
-    var howTo: () -> Void = {}
-    var edit: () -> Void = {}
-    var swap: () -> Void = {}
-
-    var body: some View {
-        let s = Theme.skin
-        let info = ExerciseLibrary.shared.info(planned.name)
-        let done = store.sets(for: planned.name, on: date).count
-        let t = Coach.nextTarget(planned.name, plannedSets: planned.sets, repLo: planned.repLo, repHi: planned.repHi, on: date, sessions: store.data.sessions, unit: store.unit)
-        let c = Theme.groupColor(info.group)
-        let finished = done >= planned.sets
-
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .top, spacing: 12) {
-                ExerciseIcon(group: info.group, equipment: info.equipment, size: 48)
-                Text(s.exTitleUpper ? planned.name.uppercased() : planned.name)
-                    .font(.gwTitle(19.5)).tracking(s.exTitleUpper ? 0.6 : 0)
-                    .foregroundStyle(s.ink)
-                    .lineLimit(2).minimumScaleFactor(0.8)
-                    .padding(.top, 4)
-                Spacer(minLength: 4)
-                VStack(alignment: .trailing, spacing: 6) {
-                    Button(action: howTo) {
-                        HStack(spacing: 6) {
-                            Image(systemName: "play.fill").font(.system(size: 8, weight: .bold)).foregroundStyle(.white)
-                                .frame(width: 18, height: 18).background(Circle().fill(Color(hex: 0xe8262b)))
-                            Text("How to").font(.gw(12.5, .semibold)).foregroundStyle(s.ink)
-                        }
-                        .padding(.leading, 4).padding(.trailing, 10).padding(.vertical, 4)
-                        .background(Capsule().fill(s.isLight ? s.inset : Color(hex: 0x1c1c21)))
-                        .overlay(Capsule().stroke(Theme.fg.opacity(0.08)))
-                    }
-                    textButton("Edit", action: edit)
-                    textButton("⇄ Swap", action: swap)
-                }
-                .buttonStyle(.plain)
-            }
-            VStack(alignment: .leading, spacing: 6) {
-                if finished {
-                    Text("Done · \(done) sets").font(.gw(14, .semibold)).foregroundStyle(Theme.good)
-                }
-                if let sp = store.todaySpin, date.dayStart == Date().dayStart, let c = Spin.byId(sp.id),
-                   let txt = Spin.target(c, planned, index: index - 1, data: store.data, unit: store.unit) {
-                    Text("\(c.emoji) \(txt)").font(.gw(13.5, .semibold)).foregroundStyle(s.hot)
-                }
-                if !finished, let t {
-                    (Text("TODAY'S TARGET  ").font(.gwLabel(11.5)).foregroundStyle(s.labelColor)
-                     + Text("\(store.show(t.kg)) \(store.unit) × \(t.reps)").font(.gw(15, .bold)).foregroundStyle(s.ink))
-                } else if !finished {
-                    Text("\(planned.sets) sets · \(planned.repLo)–\(planned.repHi) reps").font(.gw(14)).foregroundStyle(s.muted)
-                }
-                HStack(spacing: 4) {
-                    ForEach(0..<max(planned.sets, done), id: \.self) { k in
-                        Capsule().fill(k < done ? c : Theme.fg.opacity(0.12)).frame(width: 20, height: 5)
-                    }
-                    Spacer()
-                    Text("\(done) of \(planned.sets) sets").font(.gw(12.5)).foregroundStyle(s.muted)
-                }
-            }
-            .padding(.trailing, 60)
-        }
-        .padding(.leading, 6)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(alignment: .bottomTrailing) {
-            Text(String(format: "%02d", index))
-                .font(.custom(s.number.name, size: 80 * s.number.scale))
-                .foregroundStyle(Theme.fg.opacity(s.isLight ? 0.06 : 0.05))
-                .modifier(Lean())
-                .offset(x: 6, y: 22)
-                .allowsHitTesting(false).accessibilityHidden(true)
-        }
-        .card(tint: c, padding: 18)
-        .clipShape(RoundedRectangle(cornerRadius: min(s.cardRadius, 26), style: .continuous).inset(by: s.hardShadow != nil ? -8 : 0))
-        .overlay(alignment: .leading) {
-            if s.cardDayRing && !s.cardTopBar { Capsule().fill(c).frame(width: 3.5).padding(.vertical, 18).offset(x: -1) }
-        }
-        .contentShape(Rectangle())
-        .onTapGesture(perform: open)
-        .accessibilityElement(children: .contain)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityLabel("\(planned.name), \(done) of \(planned.sets) sets done")
-    }
-
-    private func textButton(_ t: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(t.uppercased()).font(.gw(12, .semibold)).tracking(0.7).foregroundStyle(Theme.muted)
-                .padding(.vertical, 3)
-                .overlay(alignment: .bottom) { Rectangle().fill(Theme.fg.opacity(0.15)).frame(height: 1) }
-        }
-    }
-}
-
 // MARK: - Focus mode: one exercise at a time, swipe to the next
 
 struct FocusMode: View {
@@ -511,7 +426,11 @@ struct FocusMode: View {
         NavigationStack {
             TabView(selection: $index) {
                 ForEach(Array(rows.enumerated()), id: \.element.id) { i, p in
-                    ExerciseLogView(planned: p, date: date).tag(i)
+                    ScrollView {
+                        ExerciseCard(index: i + 1, planned: p, date: date, dayColor: Theme.dayColor(store.planDay(date.weekdayIndex)), isOpen: true)
+                            .padding(16)
+                    }
+                    .tag(i)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
@@ -544,9 +463,10 @@ struct ExerciseIcon: View {
     let group: String
     let equipment: String
     var size: CGFloat = 54
+    var tint: Color? = nil
 
     var body: some View {
-        let c = Theme.groupColor(group)
+        let c = tint ?? Theme.groupColor(group)
         let s = Theme.skin
         let symbol: String = {
             switch group {

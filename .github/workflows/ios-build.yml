@@ -62,6 +62,7 @@ jobs:
             shot 01_onboarding
             sleep 3; shot 02_today -demoData YES; sleep 4; shot 02_today -demoData YES
             shot 03_exercise -demoData YES -openExercise YES
+            shot 03b_exercise2 -demoData YES -openIndex 1
             shot 04_arena -demoData YES -tab 4
             shot 05_coach -demoData YES -tab 0
             for L in extra dark club golden fight zen bp arcade comic chalk news; do shot "L_$L" -demoData YES -look $L; done
