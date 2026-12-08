@@ -1,0 +1,5 @@
+App: gymhelp 6844231849
+Build 12: processing=VALID expired=False encryption=False internal=READY_FOR_BETA_TESTING external=READY_FOR_BETA_SUBMISSION uploaded=2026-12-08T01:33:53-08:00
+Group 'Gym' internal=True allBuilds=True testers=[]
+Group 'Gym' internal=False allBuilds=None testers=['kangparwinder03@gmail.com']
+Added tester (invite email sent): kan…@gmail.com
