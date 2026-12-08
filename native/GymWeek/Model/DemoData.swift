@@ -21,9 +21,17 @@ enum DemoData {
             Meal(type: "Breakfast", txt: "3 eggs, 2 slices of toast and a banana", items: Food.parse("3 eggs, 2 slices of toast and a banana").items),
             Meal(type: "Lunch", txt: "chicken breast 200g with rice and broccoli", items: Food.parse("chicken breast 200g with rice and broccoli").items)
         ]]
-        d.meas = (0..<6).map { i in
-            MeasEntry(d: Food.iso(today.adding(days: -14 * (5 - i))), v: ["waist": 94 - Double(i) * 0.8, "arms": 37 + Double(i) * 0.3, "chest": 104 + Double(i) * 0.4, "bodyfat": 22 - Double(i) * 0.5])
+        var meas: [MeasEntry] = []
+        for i in 0..<6 {
+            let x = Double(i)
+            var v: [String: Double] = [:]
+            v["waist"] = 94 - x * 0.8
+            v["arms"] = 37 + x * 0.3
+            v["chest"] = 104 + x * 0.4
+            v["bodyfat"] = 22 - x * 0.5
+            meas.append(MeasEntry(d: Food.iso(today.adding(days: -14 * (5 - i))), v: v))
         }
+        d.meas = meas
         d.profile.targetWeightKg = 85
         // Four weeks of training on the plan's days, getting a little stronger each week.
         let start = today.weekStart.adding(days: -21)
