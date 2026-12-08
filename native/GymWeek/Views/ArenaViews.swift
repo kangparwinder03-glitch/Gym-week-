@@ -4,14 +4,12 @@ import UIKit
 // MARK: - The Arena tab: rank, ghost race, Gym Bingo, boss fights and badges
 
 struct ArenaTab: View {
-    @State private var seg = UserDefaults.standard.integer(forKey: "seg")
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 GWHeader()
                 GWTitle(text: "Arena")
-                SegmentPills(options: ["Arena", "Badges"], selection: $seg)
-                if seg == 1 { BadgesView() } else { ArenaView() }
+                ArenaView()
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 30)
