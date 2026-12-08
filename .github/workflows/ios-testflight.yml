@@ -75,7 +75,11 @@ jobs:
                             ("com.kangparwinder03.gymweek.watchkitapp\n", os.environ["WATCH_PROFILE"])):
               line = f"        PRODUCT_BUNDLE_IDENTIFIER: {bid}"
               assert line in s, line
-              s = s.replace(line, line + f'        PROVISIONING_PROFILE_SPECIFIER: "{prof}"\n')
+              s = s.replace(line, line + f'        PROVISIONING_PROFILE_SPECIFIER: "{prof}"\n'
+                            '        CODE_SIGN_STYLE: Manual\n'
+                            '        CODE_SIGN_IDENTITY: "Apple Distribution"\n'
+                            '        "CODE_SIGN_IDENTITY[sdk=iphoneos*]": "Apple Distribution"\n'
+                            '        "CODE_SIGN_IDENTITY[sdk=watchos*]": "Apple Distribution"\n')
           open(p, "w").write(s)
           PY
           xcodegen generate
@@ -88,6 +92,7 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/GymWeek.xcarchive" \
             CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="Apple Distribution" DEVELOPMENT_TEAM="$TEAM_ID" \
             archive 2>&1 | tee "$RUNNER_TEMP/archive.log"
 
       - name: Upload to App Store Connect (TestFlight)
