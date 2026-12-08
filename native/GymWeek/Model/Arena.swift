@@ -152,34 +152,71 @@ enum Arena {
         var progress = ""
     }
 
-    private typealias SquareDef = (id: String, emoji: String, label: String, help: String, check: (WeekFacts, String) -> (Bool, String), eligible: (AppData) -> Bool)
+    private struct SquareDef {
+        let id: String, emoji: String, label: String, help: String
+        let check: (WeekFacts, String) -> (Bool, String)
+        var eligible: (AppData) -> Bool = { _ in true }
+    }
+
+    private static func tick(_ b: Bool) -> String { b ? "✓" : "0/1" }
+    private static func planHas(_ d: AppData, _ k: String) -> Bool {
+        d.plan.contains { day in !day.isRest && day.exercises.contains { kind($0.name) == k } }
+    }
 
     private static let defs: [SquareDef] = {
-        let tick: (Bool) -> String = { $0 ? "✓" : "0/1" }
-        let trainDays: (AppData) -> Int = { $0.plan.filter { !$0.isRest }.count }
-        let planHas: (AppData, String) -> Bool = { d, k in d.plan.contains { !$0.isRest && $0.exercises.contains { kind($0.name) == k } } }
-        return [
-            ("s3", "📅", "3 sessions", "Train on 3 different days this week", { f, _ in (f.days >= 3, "\(min(f.days, 3))/3") }, { _ in true }),
-            ("s4", "🔥", "4 sessions", "Train on 4 different days this week", { f, _ in (f.days >= 4, "\(min(f.days, 4))/4") }, { trainDays($0) >= 4 }),
-            ("pr", "🏆", "Any PB", "Lift heavier than ever before on any exercise", { f, _ in (!f.prs.isEmpty, tick(!f.prs.isEmpty)) }, { _ in true }),
-            ("pr2", "💎", "2 PBs", "Set PBs on two different lifts", { f, _ in (Set(f.prs).count >= 2, "\(min(2, Set(f.prs).count))/2") }, { _ in true }),
-            ("prpush", "🫸", "Push PB", "A PB on a chest, shoulder or triceps lift", { f, _ in (f.prKinds.contains("push"), tick(f.prKinds.contains("push"))) }, { planHas($0, "push") }),
-            ("prpull", "🫷", "Pull PB", "A PB on a back or biceps lift", { f, _ in (f.prKinds.contains("pull"), tick(f.prKinds.contains("pull"))) }, { planHas($0, "pull") }),
-            ("prleg", "🦵", "Leg PB", "A PB on a leg lift", { f, _ in (f.prKinds.contains("legs"), tick(f.prKinds.contains("legs"))) }, { planHas($0, "legs") }),
-            ("bigwk", "⚖️", "Bigger week", "Lift more in total than last week", { f, _ in (f.prevVol > 0 && f.vol > f.prevVol, f.prevVol > 0 ? "\(min(100, Int(f.vol / f.prevVol * 100)))%" : "—") }, { _ in true }),
-            ("m8", "🗺️", "8 muscle groups", "Train 8 different muscle groups this week", { f, _ in (f.groups >= 8, "\(min(8, f.groups))/8") }, { _ in true }),
-            ("t60", "⏱️", "60-min session", "Spend an hour in the gym in one go", { f, _ in (f.bestMins >= 60, "\(min(60, f.bestMins))/60") }, { _ in true }),
-            ("set20", "🧱", "20-set day", "Log 20 or more sets in one session", { f, _ in (f.bestSets >= 20, "\(min(20, f.bestSets))/20") }, { _ in true }),
-            ("rep150", "🔁", "150-rep day", "150 reps or more in one session", { f, _ in (f.bestReps >= 150, "\(min(150, f.bestReps))/150") }, { _ in true }),
-            ("v10k", "🏋️", "10,000 day", "Move 10,000 kg (or lb) in one session", { f, u in let v = Units.display(f.bestVol, unit: u); return (v >= 10_000, "\(Units.format(min(10, v / 1000)))/10k") }, { _ in true }),
-            ("full", "✅", "Full workout", "Finish every planned exercise on one day", { f, _ in (f.fullDay, tick(f.fullDay)) }, { _ in true }),
-            ("early", "🌅", "Early bird", "Log a set before 9 am", { f, _ in (f.early, tick(f.early)) }, { _ in true }),
-            ("new", "🧪", "New exercise", "Try an exercise you've never logged before", { f, _ in (f.fresh > 0, tick(f.fresh > 0)) }, { _ in true }),
-            ("bw", "📏", "Weigh in", "Log your body weight this week", { f, _ in (f.weighIn, tick(f.weighIn)) }, { _ in true }),
-            ("b2b", "🔗", "Back to back", "Train two days in a row", { f, _ in (f.backToBack, tick(f.backToBack)) }, { d in let i = d.plan.filter { !$0.isRest }.map(\.id); return i.contains { i.contains($0 + 1) } }),
-            ("wknd", "🛋️", "Weekend warrior", "Train on Saturday or Sunday", { f, _ in (f.weekend, tick(f.weekend)) }, { $0.plan.contains { !$0.isRest && $0.id >= 5 } }),
-            ("abs", "🍫", "Core day", "Do an abs or core exercise", { f, _ in (f.abs, tick(f.abs)) }, { _ in true })
-        ]
+        var a: [SquareDef] = []
+        a.append(SquareDef(id: "s3", emoji: "📅", label: "3 sessions", help: "Train on 3 different days this week",
+                           check: { f, _ in (f.days >= 3, "\(min(f.days, 3))/3") }))
+        a.append(SquareDef(id: "s4", emoji: "🔥", label: "4 sessions", help: "Train on 4 different days this week",
+                           check: { f, _ in (f.days >= 4, "\(min(f.days, 4))/4") },
+                           eligible: { d in d.plan.filter { !$0.isRest }.count >= 4 }))
+        a.append(SquareDef(id: "pr", emoji: "🏆", label: "Any PB", help: "Lift heavier than ever before on any exercise",
+                           check: { f, _ in (!f.prs.isEmpty, tick(!f.prs.isEmpty)) }))
+        a.append(SquareDef(id: "pr2", emoji: "💎", label: "2 PBs", help: "Set PBs on two different lifts",
+                           check: { f, _ in let n = Set(f.prs).count; return (n >= 2, "\(min(2, n))/2") }))
+        a.append(SquareDef(id: "prpush", emoji: "🫸", label: "Push PB", help: "A PB on a chest, shoulder or triceps lift",
+                           check: { f, _ in let b = f.prKinds.contains("push"); return (b, tick(b)) }, eligible: { planHas($0, "push") }))
+        a.append(SquareDef(id: "prpull", emoji: "🫷", label: "Pull PB", help: "A PB on a back or biceps lift",
+                           check: { f, _ in let b = f.prKinds.contains("pull"); return (b, tick(b)) }, eligible: { planHas($0, "pull") }))
+        a.append(SquareDef(id: "prleg", emoji: "🦵", label: "Leg PB", help: "A PB on a leg lift",
+                           check: { f, _ in let b = f.prKinds.contains("legs"); return (b, tick(b)) }, eligible: { planHas($0, "legs") }))
+        a.append(SquareDef(id: "bigwk", emoji: "⚖️", label: "Bigger week", help: "Lift more in total than last week",
+                           check: { f, _ in
+                               let ok = f.prevVol > 0 && f.vol > f.prevVol
+                               let p = f.prevVol > 0 ? "\(min(100, Int(f.vol / f.prevVol * 100)))%" : "—"
+                               return (ok, p) }))
+        a.append(SquareDef(id: "m8", emoji: "🗺️", label: "8 muscle groups", help: "Train 8 different muscle groups this week",
+                           check: { f, _ in (f.groups >= 8, "\(min(8, f.groups))/8") }))
+        a.append(SquareDef(id: "t60", emoji: "⏱️", label: "60-min session", help: "Spend an hour in the gym in one go",
+                           check: { f, _ in (f.bestMins >= 60, "\(min(60, f.bestMins))/60") }))
+        a.append(SquareDef(id: "set20", emoji: "🧱", label: "20-set day", help: "Log 20 or more sets in one session",
+                           check: { f, _ in (f.bestSets >= 20, "\(min(20, f.bestSets))/20") }))
+        a.append(SquareDef(id: "rep150", emoji: "🔁", label: "150-rep day", help: "150 reps or more in one session",
+                           check: { f, _ in (f.bestReps >= 150, "\(min(150, f.bestReps))/150") }))
+        a.append(SquareDef(id: "v10k", emoji: "🏋️", label: "10,000 day", help: "Move 10,000 kg (or lb) in one session",
+                           check: { f, u in
+                               let v: Double = Units.display(f.bestVol, unit: u)
+                               let shown: String = Units.format(min(10, v / 1000))
+                               return (v >= 10_000, shown + "/10k") }))
+        a.append(SquareDef(id: "full", emoji: "✅", label: "Full workout", help: "Finish every planned exercise on one day",
+                           check: { f, _ in (f.fullDay, tick(f.fullDay)) }))
+        a.append(SquareDef(id: "early", emoji: "🌅", label: "Early bird", help: "Log a set before 9 am",
+                           check: { f, _ in (f.early, tick(f.early)) }))
+        a.append(SquareDef(id: "new", emoji: "🧪", label: "New exercise", help: "Try an exercise you've never logged before",
+                           check: { f, _ in (f.fresh > 0, tick(f.fresh > 0)) }))
+        a.append(SquareDef(id: "bw", emoji: "📏", label: "Weigh in", help: "Log your body weight this week",
+                           check: { f, _ in (f.weighIn, tick(f.weighIn)) }))
+        a.append(SquareDef(id: "b2b", emoji: "🔗", label: "Back to back", help: "Train two days in a row",
+                           check: { f, _ in (f.backToBack, tick(f.backToBack)) },
+                           eligible: { d in
+                               let i: [Int] = d.plan.filter { !$0.isRest }.map(\.id)
+                               return i.contains { i.contains($0 + 1) } }))
+        a.append(SquareDef(id: "wknd", emoji: "🛋️", label: "Weekend warrior", help: "Train on Saturday or Sunday",
+                           check: { f, _ in (f.weekend, tick(f.weekend)) },
+                           eligible: { d in d.plan.contains { !$0.isRest && $0.id >= 5 } }))
+        a.append(SquareDef(id: "abs", emoji: "🍫", label: "Core day", help: "Do an abs or core exercise",
+                           check: { f, _ in (f.abs, tick(f.abs)) }))
+        return a
     }()
 
     /// The 16 squares for a week, picked the same way every time for that week.
