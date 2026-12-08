@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import Charts
 
 struct BodyTab: View {
@@ -7,23 +8,30 @@ struct BodyTab: View {
     @State private var date = Date()
     @State private var healthNote = ""
     @FocusState private var focused: Bool
+    @State private var seg = UserDefaults.standard.integer(forKey: "bseg")   // Weight · Measure · Food
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 GWHeader()
                 GWTitle(text: "Body")
-                addCard
-                chartCard
-                bmiCard
-                history
+                SegmentPills(options: ["Weight", "Measure", "Food"], selection: $seg)
+                switch seg {
+                case 1: MeasureView()
+                case 2: FoodView()
+                default:
+                    addCard
+                    chartCard
+                    bmiCard
+                    history
+                }
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 30)
         }
         .gwScreen()
         .toolbar(.hidden, for: .navigationBar)
-        .toolbar { ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focused = false } } }
+        .toolbar { ToolbarItemGroup(placement: .keyboard) { Spacer(); Button("Done") { focused = false; UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) } } }
     }
 
     private var addCard: some View {

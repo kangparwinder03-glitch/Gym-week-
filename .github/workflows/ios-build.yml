@@ -70,6 +70,8 @@ jobs:
             shot 05b_recovery -demoData YES -tab 0 -cseg 2
             shot 05c_strength -demoData YES -tab 0 -cseg 3
             shot 05d_deload -demoData YES -tab 0 -cseg 4
+            shot 06b_measure -demoData YES -tab 1 -bseg 1
+            shot 06c_food -demoData YES -tab 1 -bseg 2
             for L in extra dark club golden fight zen bp arcade comic chalk news; do shot "L_$L" -demoData YES -look $L; done
             shot X_women -demoData YES -sex f
             # import a website backup and show the result

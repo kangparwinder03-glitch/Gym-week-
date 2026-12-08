@@ -160,6 +160,35 @@ enum WebImport {
                                                        rest: 90, equipment: n.lowercased().contains("cable") ? "cable" : "machine", steps: []))
         }
         out.profile.onboarded = true
+        // Food log, food targets and body measurements
+        let num = { (x: Any?) -> Double in (x as? NSNumber)?.doubleValue ?? Double(x as? String ?? "") ?? 0 }
+        if let F = S["food"] as? [String: Any] {
+            var food: [String: [Meal]] = [:]
+            for (d, v) in F {
+                let meals = (v as? [[String: Any]] ?? []).map { m in
+                    Meal(type: m["type"] as? String ?? "Snack", txt: m["txt"] as? String ?? "",
+                         items: (m["items"] as? [[String: Any]] ?? []).map { i in
+                            FoodItem(n: i["n"] as? String ?? "food", g: num(i["g"]), k: num(i["k"]), p: num(i["p"]), c: num(i["c"]), f: num(i["f"]), fi: num(i["fi"]), s: num(i["s"]))
+                         },
+                         at: (m["t"] as? NSNumber).map { Date(timeIntervalSince1970: $0.doubleValue / 1000) } ?? Food.date(d) ?? Date())
+                }.filter { !$0.items.isEmpty }
+                if !meals.isEmpty { food[d] = meals }
+            }
+            if !food.isEmpty { out.food = food }
+        }
+        if let c = S["foodCfg"] as? [String: Any] {
+            out.foodCfg = FoodCfg(h: num(c["h"]) > 0 ? num(c["h"]) : out.profile.heightCm, age: num(c["age"]) > 0 ? Int(num(c["age"])) : 30,
+                                  act: num(c["act"]) > 0 ? num(c["act"]) : 1.55, goal: c["goal"] as? String ?? "cut")
+        }
+        if let M = S["meas"] as? [[String: Any]] {
+            let ms = M.compactMap { m -> MeasEntry? in
+                guard let d = m["d"] as? String, let v = m["v"] as? [String: Any] else { return nil }
+                var vv: [String: Double] = [:]
+                for (k, x) in v where num(x) > 0 { vv[k] = num(x) }
+                return vv.isEmpty ? nil : MeasEntry(d: d, v: vv)
+            }
+            if !ms.isEmpty { out.meas = ms.sorted { $0.d < $1.d } }
+        }
         out.arena = nil   // badges you already earned on the website are counted quietly, not shown as new
         return out
     }

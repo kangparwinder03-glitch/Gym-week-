@@ -144,6 +144,9 @@ struct AppData: Codable {
     var customExercises: [LibraryExercise] = []
     var coach: CoachState? = nil
     var arena: ArenaState? = nil
+    var food: [String: [Meal]]? = nil      // by day, yyyy-MM-dd
+    var foodCfg: FoodCfg? = nil
+    var meas: [MeasEntry]? = nil
 }
 
 // MARK: - Dates
