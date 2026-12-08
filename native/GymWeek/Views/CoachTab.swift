@@ -4,33 +4,34 @@ import UIKit
 /// Coach: how much each muscle got this week, what's stalling, and what to do about it.
 struct CoachTab: View {
     @EnvironmentObject var store: Store
-    @State private var week = 0     // 0 = this week, 1 = last week
+    @State private var seg = UserDefaults.standard.integer(forKey: "cseg")     // This week · Last week · Recovery · Strength · Deload
 
     var body: some View {
-        let ref = week == 0 ? Date() : Date().adding(days: -7)
+        let last = seg == 1
+        let ref = last ? Date().adding(days: -7) : Date()
         let rows = Coach.weeklySets(sessions: store.data.sessions, weekOf: ref)
-        let trained = rows.filter { $0.sets > 0 }.count
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 GWHeader()
                 GWTitle(text: "Coach")
-                SegmentPills(options: ["This week", "Last week"], selection: $week)
-                VStack(spacing: 4) {
-                    HStack(alignment: .firstTextBaseline, spacing: 0) {
-                        Text("\(trained)").font(.gwTitle(64))
-                        Text("/\(rows.count)").font(.gwTitle(30)).foregroundStyle(Theme.muted)
-                    }
-                    GWLabel("Muscle groups trained")
+                ScrollView(.horizontal, showsIndicators: false) {
+                    SegmentPills(options: ["This week", "Last week", "Recovery", "Strength", "Deload"], selection: $seg)
+                        .frame(minWidth: 460)
                 }
-                .frame(maxWidth: .infinity)
-                .card(tint: Theme.accent)
-                if week == 0 {
+                switch seg {
+                case 0, 1:
+                    WeekMapView(last: last).id(seg)
+                    muscleSets(rows)
+                    if seg == 0 { tips }
+                case 2:
+                    RecoveryView()
+                case 3:
+                    StrengthView()
+                default:
                     CoachTrends()
                     TunerCard()
+                    TuneLog()
                 }
-                muscleSets(rows)
-                if week == 0 { TuneLog() }
-                tips
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 30)
