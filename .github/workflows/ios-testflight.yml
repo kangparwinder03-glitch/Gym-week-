@@ -10,6 +10,9 @@ name: Send to TestFlight
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   testflight:
     runs-on: macos-15-intel
@@ -37,6 +40,16 @@ jobs:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
+          # Sanity check of the secrets (only lengths and shape are printed, never values)
+          {
+            echo "TEAM_ID length: ${#TEAM_ID}  (should be 10)"
+            echo "KEY_ID length: ${#KEY_ID}  (should be 10)"
+            echo "ISSUER_ID length: ${#ISSUER_ID}  (should be 36)"
+            echo "p8 first line: $(head -1 "$RUNNER_TEMP/keys/AuthKey.p8")"
+            echo "p8 last line: $(tail -1 "$RUNNER_TEMP/keys/AuthKey.p8")"
+            echo "p8 line count: $(wc -l < "$RUNNER_TEMP/keys/AuthKey.p8")"
+          } > "$RUNNER_TEMP/secrets-check.txt"
+          set -o pipefail
           xcodebuild -project GymWeek.xcodeproj -scheme GymWeek -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/GymWeek.xcarchive" \
@@ -46,7 +59,7 @@ jobs:
             -authenticationKeyIssuerID "$ISSUER_ID" \
             DEVELOPMENT_TEAM="$TEAM_ID" \
             CURRENT_PROJECT_VERSION="${GITHUB_RUN_NUMBER}" \
-            archive
+            archive 2>&1 | tee "$RUNNER_TEMP/archive.log"
 
       - name: Upload to App Store Connect (TestFlight)
         working-directory: native
@@ -55,6 +68,7 @@ jobs:
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
+          set -o pipefail
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -73,5 +87,25 @@ jobs:
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey.p8" \
             -authenticationKeyID "$KEY_ID" \
-            -authenticationKeyIssuerID "$ISSUER_ID"
+            -authenticationKeyIssuerID "$ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP/export.log"
           echo "Uploaded build ${GITHUB_RUN_NUMBER}. It appears in TestFlight after Apple finishes processing (usually 10-30 minutes)."
+
+      - name: Save the TestFlight report to the ci-logs-testflight branch
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/report" && cd "$RUNNER_TEMP/report"
+          cp "$RUNNER_TEMP/secrets-check.txt" . 2>/dev/null || true
+          for f in archive export; do
+            if [ -f "$RUNNER_TEMP/$f.log" ]; then
+              tail -150 "$RUNNER_TEMP/$f.log" > "$f-tail.txt"
+              grep -iE "error|fail|provision|signing|certificate|team|profile|denied|unauthor|forbidden" "$RUNNER_TEMP/$f.log" | grep -v "^Ld \|^CompileSwift" | head -200 > "$f-errors.txt" || true
+            fi
+          done
+          echo "${GITHUB_SHA} run ${GITHUB_RUN_NUMBER}" > commit.txt
+          git init -q -b tmp
+          git remote add origin "$(git -C "$GITHUB_WORKSPACE" remote get-url origin)"
+          git config http.https://github.com/.extraheader "$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)"
+          git config user.name "Gym Week CI"
+          git config user.email "ci@users.noreply.github.com"
+          git add -A . && git commit -qm "TestFlight report run ${GITHUB_RUN_NUMBER}"
+          git push -f origin HEAD:ci-logs-testflight
