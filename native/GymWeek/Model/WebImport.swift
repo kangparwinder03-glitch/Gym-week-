@@ -160,6 +160,7 @@ enum WebImport {
                                                        rest: 90, equipment: n.lowercased().contains("cable") ? "cable" : "machine", steps: []))
         }
         out.profile.onboarded = true
+        out.arena = nil   // badges you already earned on the website are counted quietly, not shown as new
         return out
     }
 
