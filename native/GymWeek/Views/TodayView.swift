@@ -270,10 +270,10 @@ struct HeroWord: View {
                     // thin outline: the word drawn around itself in the day's colour, then filled with the card colour
                     ForEach(0..<12, id: \.self) { i in
                         let a = Double(i) / 12 * 2 * .pi
-                        Text(word).font(font).foregroundStyle(color)
-                            .offset(x: cos(a) * 0.9, y: sin(a) * 0.9)
+                        Text(word).font(font).foregroundStyle(color.opacity(0.9))
+                            .offset(x: cos(a) * 0.8, y: sin(a) * 0.8)
                     }
-                    .shadow(color: color.opacity(0.6), radius: 3)
+                    .shadow(color: color.opacity(0.35), radius: 2)
                     Text(word).font(font).foregroundStyle(s.isLight ? s.heroBottom : Color(hex: 0x16161a))
                     Text(word).font(font).foregroundStyle(color.opacity(0.07))
                 } else {
