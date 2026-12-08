@@ -88,8 +88,9 @@ struct SettingsTab: View {
                     ShareLink(item: url) { Label("Save or send the backup", systemImage: "square.and.arrow.up") }
                 }
                 Button("Restore from a backup file") { importing = true }
+                Button("Bring my data from the Gym Week website") { importing = true }
             } header: { Text("Your data") } footer: {
-                Text("Everything is stored on this phone. Make a backup now and then and keep it in Files or iCloud Drive.")
+                Text("Everything is stored on this phone. Make a backup now and then and keep it in Files or iCloud Drive. To move from the website: open it, go to Settings › Backup data, save the file, then tap Bring my data and choose it. Your plan, workouts, every set, weigh-ins, name and look come across.")
             }
 
             if !message.isEmpty { Section { Text(message).font(.gw(13)) } }
@@ -107,7 +108,7 @@ struct SettingsTab: View {
         .navigationTitle("Settings")
         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { r in
-            if case .success(let url) = r { message = store.importFile(url) ? "Backup restored." : "That file isn't a Gym Week backup." }
+            if case .success(let url) = r { message = store.importFile(url) ? "Done. Your data is in." : "That file isn't a Gym Week backup." }
         }
         .confirmationDialog("Delete all your workouts, weigh-ins and settings?", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Delete everything", role: .destructive) { store.resetEverything() }

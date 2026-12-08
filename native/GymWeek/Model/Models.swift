@@ -87,6 +87,7 @@ struct PlanDay: Codable, Identifiable, Hashable {
     var title: String
     var isRest: Bool
     var exercises: [PlannedExercise] = []
+    var color: String? = nil      // the workout's colour, like the website's (hex)
 }
 
 struct BodyWeight: Codable, Identifiable, Hashable {

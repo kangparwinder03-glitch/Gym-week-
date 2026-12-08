@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct OnboardingView: View {
     @EnvironmentObject var store: Store
@@ -11,6 +12,8 @@ struct OnboardingView: View {
     @State private var goal: Goal = .muscle
     @State private var days = 4
     @FocusState private var nameFocus: Bool
+    @State private var importing = false
+    @State private var importFailed = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -55,8 +58,17 @@ struct OnboardingView: View {
             }
             .font(.gw(17, .semibold))
             Spacer()
+            Button { importing = true } label: {
+                Label("I use the Gym Week website: bring my data", systemImage: "square.and.arrow.down")
+                    .font(.gw(15, .semibold)).foregroundStyle(Theme.accent)
+            }
+            Text("On the website: Settings › Backup data, save the file, then choose it here.").font(.gw(13)).foregroundStyle(Theme.muted)
         }
         .padding(24)
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { r in
+            if case .success(let url) = r { importFailed = !store.importFile(url) }
+        }
+        .alert("That file isn't a Gym Week backup", isPresented: $importFailed) { Button("OK") {} }
     }
 
     private var about: some View {

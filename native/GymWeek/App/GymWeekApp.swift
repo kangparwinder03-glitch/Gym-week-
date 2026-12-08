@@ -7,6 +7,8 @@ struct GymWeekApp: App {
     @StateObject private var store = Store.shared
     @StateObject private var timer = RestTimer.shared
     @Environment(\.scenePhase) private var phase
+    @State private var openedFile: URL?
+    @State private var importNote: String?
 
     init() {
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
@@ -42,6 +44,15 @@ struct GymWeekApp: App {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.6, execute: w)
                 }
             }
+            .onOpenURL { url in if url.isFileURL { openedFile = url } }
+            .confirmationDialog("Bring in your Gym Week data from this file?", isPresented: Binding(get: { openedFile != nil }, set: { if !$0 { openedFile = nil } }), titleVisibility: .visible) {
+                Button("Bring it in") {
+                    if let u = openedFile { importNote = store.importFile(u) ? "Your data is in." : "That file isn't a Gym Week backup." }
+                    openedFile = nil
+                }
+                Button("Cancel", role: .cancel) { openedFile = nil }
+            } message: { Text("This replaces the plan and workouts in the app with the ones in the file.") }
+            .alert(importNote ?? "", isPresented: Binding(get: { importNote != nil }, set: { if !$0 { importNote = nil } })) { Button("OK") {} }
             .onChange(of: phase) { _, p in
                 if p == .background { store.saveNow() }
                 if p == .active { PhoneConnectivity.shared.pushToday() }
@@ -136,6 +147,7 @@ enum Theme {
     /// Colour for a planned day, from what it mostly trains.
     static func dayColor(_ d: PlanDay) -> Color {
         if d.isRest { return Color(red: 0.43, green: 0.42, blue: 0.40) }
+        if let h = d.color, let v = UInt32(h.trimmingCharacters(in: CharacterSet(charactersIn: "#")), radix: 16) { return Color(hex: v) }
         var count: [String: Int] = [:]
         for e in d.exercises { count[ExerciseLibrary.shared.info(e.name).group, default: 0] += 1 }
         let top = count.max { $0.value < $1.value }?.key ?? "other"

@@ -38,6 +38,11 @@ final class Store: ObservableObject {
             data.customExercises[i].compound = true
         }
         if DemoData.requested { data = DemoData.make() }
+        // for testing the website import: -importWebFile name.json (a file in the app's Documents)
+        if let f = UserDefaults.standard.string(forKey: "importWebFile") {
+            let url = Store.fileURL.deletingLastPathComponent().appendingPathComponent(f)
+            if let d = try? Data(contentsOf: url), let a = try? WebImport.convert(d, keeping: data) { data = a }
+        }
         if let l = UserDefaults.standard.string(forKey: "look") { data.profile.look = l }   // for screenshots: -look arcade
         if UserDefaults.standard.object(forKey: "day") != nil { selectedDay = UserDefaults.standard.integer(forKey: "day") }
         ExerciseLibrary.shared.custom = data.customExercises
@@ -186,7 +191,15 @@ final class Store: ObservableObject {
         defer { if ok { url.stopAccessingSecurityScopedResource() } }
         let dec = JSONDecoder()
         dec.dateDecodingStrategy = .iso8601
-        guard let d = try? Data(contentsOf: url), let a = try? dec.decode(AppData.self, from: d) else { return false }
+        guard let d = try? Data(contentsOf: url) else { return false }
+        if WebImport.looksLikeWebsite(d) {
+            guard let a = try? WebImport.convert(d, keeping: data) else { return false }
+            data = a
+            ExerciseLibrary.shared.custom = a.customExercises
+            Theme.apply(a.profile)
+            return true
+        }
+        guard let a = try? dec.decode(AppData.self, from: d) else { return false }
         data = a
         ExerciseLibrary.shared.custom = a.customExercises
         return true
