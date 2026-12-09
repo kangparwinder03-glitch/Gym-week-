@@ -15,7 +15,9 @@ final class Store: ObservableObject {
     @Published var undoItem: UndoItem?          // "Set removed · Undo" for 5 seconds
     @Published var toast: String?               // a short note, e.g. "Superset · straight to Leg curl"
     @Published var jump: String?
-    @Published var arenaPops: [ArenaPop] = []     // week settled, cardio treat or punishment                // open this exercise's card next (supersets)
+    @Published var arenaPops: [ArenaPop] = []
+    @Published var fightCard: Scorecard?                // Fight Night: the judges' scorecard
+    @Published var extraFX: Bool?                       // Extra look: sparks (false) or PB fireworks (true)     // week settled, cardio treat or punishment                // open this exercise's card next (supersets)
 
     var onChange: (() -> Void)?
     private var saveTask: Task<Void, Never>?

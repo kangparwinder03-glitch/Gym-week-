@@ -39,6 +39,7 @@ struct TodayView: View {
                 PlateStrip()
                 SpinBanner()
                 dayHeader
+                if !plan.isRest { CreedLine(date: date) }
                 if !rows.isEmpty {
                     VStack(spacing: 14) {
                         ForEach(Array(rows.enumerated()), id: \.element.id) { i, p in
@@ -272,6 +273,7 @@ struct HeroCard: View {
 
             HStack(alignment: .top, spacing: 10) {
                 VStack(alignment: .leading, spacing: 6) {
+                    HeroDeco()
                     (Text(hi.uppercased() + (name.isEmpty ? "" : ", ")).foregroundStyle(s.id == "comic" || s.id == "news" ? s.who : s.muted)
                      + Text(name.uppercased()).foregroundStyle(s.ink))
                         .font(.gwLabel(12.5)).tracking(1.2)

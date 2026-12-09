@@ -119,6 +119,21 @@ struct RankCard: View {
                 }
             }
             Text("Level goes up with every kg (1 kg = 1 XP) and never drops. Rank moves with RP each week.").font(.gw(12)).foregroundStyle(s.muted)
+            if s.id == "fight" && !st.history.isEmpty {
+                let w = st.history.filter { $0.delta >= 0 }.count
+                let streak = st.history.reversed().prefix { $0.delta >= 0 }.count
+                let avg = st.history.reduce(0) { $0 + $1.delta } / st.history.count
+                HStack(spacing: 8) {
+                    ForEach([("\(w)–\(st.history.count - w)", "Fight record"), ("\(streak)", "Win streak"), ("\(avg)", "Avg score")], id: \.1) { v, l in
+                        VStack(spacing: 0) {
+                            Text(v).font(.custom("Teko-SemiBold", size: 28)).foregroundStyle(s.ink)
+                            Text(l.uppercased()).font(.gwLabel(9.5)).foregroundStyle(s.muted)
+                        }
+                        .frame(maxWidth: .infinity).padding(.vertical, 6)
+                        .overlay(Rectangle().stroke(s.accent.opacity(0.5)))
+                    }
+                }
+            }
         }
         .card(tint: tier.color)
     }

@@ -77,6 +77,9 @@ jobs:
             shot 04d_spin -demoData YES -tab 4 -arenaScroll spin
             shot 04e_dice -demoData YES -tab 4 -arenaScroll dice
             for L in extra dark club golden fight zen bp arcade comic chalk news; do shot "L_$L" -demoData YES -look $L; done
+            shot P_arcade -demoData YES -look arcade -showPB YES
+            shot P_comic -demoData YES -look comic -showPB YES
+            shot P_news -demoData YES -look news -showPB YES
             shot X_women -demoData YES -sex f
             # import a website backup and show the result
             DOCS="$(xcrun simctl get_app_container "$PHONE" $BID data)/Documents"; mkdir -p "$DOCS"

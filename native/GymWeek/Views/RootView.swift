@@ -32,9 +32,19 @@ struct RootView: View {
             .animation(.spring(duration: 0.35), value: timer.isRunning)
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)
+        .overlay { CRTOverlay() }
         .overlay {
-            if let c = store.celebration { CelebrationView(c: c) { store.celebration = nil } }
-            else { ArenaPopView() }
+            if let f = store.extraFX { ExtraFX(pb: f) { store.extraFX = nil } }
+        }
+        .overlay {
+            if let c = store.celebration {
+                let parts = c.detail.components(separatedBy: ", ")
+                PopCard(tag: c.headline.lowercased().contains("badge") ? "Badge unlocked" : (c.headline.lowercased().contains("rep") ? "Rep PB" : "New PB"),
+                        big: parts.first ?? c.detail, ex: c.exercise, sub: parts.dropFirst().joined(separator: ", ").capitalizedFirst,
+                        isRep: c.headline.lowercased().contains("rep")) { store.celebration = nil }
+            } else if let f = store.fightCard {
+                ScorecardView(card: f) { store.fightCard = nil }
+            } else { ArenaPopView() }
         }
         .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { store.checkArenaPops() } }
         .sheet(isPresented: $showSettings) { NavigationStack { SettingsTab() } }

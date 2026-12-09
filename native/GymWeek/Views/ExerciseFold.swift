@@ -32,10 +32,13 @@ struct ExerciseCard: View {
             HStack(alignment: .top, spacing: 12) {
                 ExerciseIcon(group: info.group, equipment: info.equipment, size: 46, tint: c)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(s.exTitleUpper ? planned.name.uppercased() : planned.name)
-                        .font(.gwTitle(19.5)).tracking(s.exTitleUpper ? 0.7 : 0)
-                        .foregroundStyle(s.ink)
-                        .lineLimit(2).minimumScaleFactor(0.8)
+                    HStack(spacing: 6) {
+                        Text(s.exTitleUpper ? planned.name.uppercased() : planned.name)
+                            .font(.gwTitle(19.5)).tracking(s.exTitleUpper ? 0.7 : 0)
+                            .foregroundStyle(s.ink)
+                            .lineLimit(2).minimumScaleFactor(0.8)
+                        RoundBadge(done: done.count, target: planned.sets)
+                    }
                     if let ss = store.supersetInfo(planned.name, day: store.planDay(date.weekdayIndex)) {
                         Text("\(ss.letter)\(ss.n) · SUPERSET WITH \(ss.partner.uppercased())").font(.gwLabel(10.5)).tracking(0.8)
                             .foregroundStyle(s.onAccent).lineLimit(1).minimumScaleFactor(0.7)
@@ -424,8 +427,12 @@ struct ExercisePanel: View {
         return VStack(spacing: 6) {
             ForEach(Array(sets.enumerated()), id: \.element.id) { i, st in
                 HStack(spacing: 10) {
-                    Text("\(i + 1)").font(.gwButton(13)).foregroundStyle(s.onPill).frame(width: 22, height: 22)
-                        .background(Circle().fill(s.pill))
+                    if s.id == "chalk" {
+                        Text(LookKit.tally(i + 1)).font(.custom("CabinSketch-Bold", size: 14)).foregroundStyle(s.ink).frame(minWidth: 22, minHeight: 22)
+                    } else {
+                        Text("\(i + 1)").font(.gwButton(13)).foregroundStyle(s.onPill).frame(width: 22, height: 22)
+                            .background(Circle().fill(s.pill))
+                    }
                     Text("\(store.show(st.kg)) \(store.unit) × \(st.reps)").font(.gw(15, .semibold)).foregroundStyle(s.ink)
                     if let k = st.k, k == "d" || k == "f" {
                         Text(k == "d" ? "DROP" : "FAIL").font(.gwLabel(10)).tracking(0.8).foregroundStyle(.white)
@@ -499,9 +506,14 @@ struct ExercisePanel: View {
 
     private func log() {
         let kg = Units.toKg(weight, unit: store.unit)
-        store.logSet(exercise: planned.name, kg: kg, reps: reps, on: date)
+        let pb = store.logSet(exercise: planned.name, kg: kg, reps: reps, on: date)
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         let n = sets.count
+        if LookKit.id == "extra" { store.extraFX = pb != nil }
+        if LookKit.id == "fight" && n == planned.sets {
+            let card = store.scorecard(planned.name, on: date)
+            DispatchQueue.main.asyncAfter(deadline: .now() + (pb != nil ? 4 : 0.35)) { store.fightCard = card }
+        }
         // supersets: go straight to the partner, rest after the pair
         if let ss = store.supersetInfo(planned.name, day: store.planDay(date.weekdayIndex)),
            let partner = store.dayRows(date).first(where: { $0.name == ss.partner }) {

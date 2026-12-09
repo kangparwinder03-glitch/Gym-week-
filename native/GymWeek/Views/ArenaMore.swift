@@ -325,27 +325,12 @@ struct ArenaPopView: View {
 
     var body: some View {
         if let p = store.arenaPops.first {
-            ZStack {
-                Color.black.opacity(0.55).ignoresSafeArea().onTapGesture(perform: next)
-                VStack(spacing: 10) {
-                    Text(p.emoji).font(.system(size: 54))
-                    Text(p.title.uppercased()).font(.custom("Anton-Regular", size: 34))
-                        .foregroundStyle(LinearGradient(colors: [Color(hex: 0xffd36b), Color(hex: 0xff6a2b)], startPoint: .top, endPoint: .bottom))
-                    FlipBoard(text: p.big).id(p.id)
-                    Text(p.sub).font(.gw(14, .semibold)).foregroundStyle(.white).multilineTextAlignment(.center)
-                    Text("Tap to close").font(.gw(13)).foregroundStyle(.white.opacity(0.6)).padding(.top, 4)
-                }
-                .padding(24).frame(maxWidth: 300)
-                .background(RoundedRectangle(cornerRadius: 24).fill(LinearGradient(colors: [Color(white: 0.14), Color(white: 0.07)], startPoint: .top, endPoint: .bottom)))
-                .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color(hex: 0xd9a827).opacity(0.7), lineWidth: 1.5))
-                .shadow(color: Color(hex: 0xff6a2b).opacity(0.35), radius: 30)
-                .onTapGesture(perform: next)
-                .transition(.scale.combined(with: .opacity))
+            PopCard(tag: p.title, big: p.big, ex: "", sub: p.sub, emoji: p.emoji) {
+                withAnimation(.spring(duration: 0.3)) { _ = store.arenaPops.removeFirst() }
             }
-            .onAppear { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+            .id(p.id)
         }
     }
-    private func next() { withAnimation(.spring(duration: 0.3)) { _ = store.arenaPops.removeFirst() } }
 }
 
 /// The website's flip-board reveal: each digit spins through numbers, then lands.
