@@ -34,7 +34,9 @@ struct RootView: View {
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .overlay {
             if let c = store.celebration { CelebrationView(c: c) { store.celebration = nil } }
+            else { ArenaPopView() }
         }
+        .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { store.checkArenaPops() } }
         .sheet(isPresented: $showSettings) { NavigationStack { SettingsTab() } }
         .sheet(isPresented: $showSearch) { NavigationStack { LibraryBrowser() } }
         .environment(\.openSettings, { showSettings = true })

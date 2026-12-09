@@ -97,6 +97,9 @@ enum Rank {
         let missP = missed * 30
         let fin = !cur
         let smallP = fin && w.prevVol > 0 && w.vol < w.prevVol * 0.9 ? 20 : 0
+        let cs = CardioScore.state(data, week: st)
+        let cd = min(20, Int((Double(cs.pts) / 5).rounded()))
+        let cardP = fin ? (cs.pts < 50 ? 15 : cs.pts < 100 ? 5 : 0) : 0
         let lines = Arena.bingoLines(Arena.bingo(data, week: st)).count
         let bgo = min(75, lines * 5)
         if weak > 0 { w.pens.append(Penalty(name: "Weaker than last time", value: -weak * 3, note: "\(weak) lift\(weak == 1 ? "" : "s") lighter than last time · −3 each")) }
@@ -104,15 +107,17 @@ enum Rank {
         if skip > 0 { w.pens.append(Penalty(name: "Skipped exercises", value: -skip * 5, note: "\(skip) planned exercise\(skip == 1 ? "" : "s") not done · −5 each")) }
         if missed > 0 { w.pens.append(Penalty(name: "Missed training days", value: -missP, note: "\(missed) planned day\(missed == 1 ? "" : "s") with no session · −30 each")) }
         if smallP > 0 { w.pens.append(Penalty(name: "Smaller week", value: -smallP, note: "\(Int(w.vol)) kg vs \(Int(w.prevVol)) kg last week")) }
+        if cardP > 0 { w.pens.append(Penalty(name: "Not enough cardio", value: -cardP, note: "\(cs.pts)/100 cardio score")) }
         let plus = sp + bp + bgo
         w.live = plus - dayPen - missP
-        w.delta = plus + cp + kp + big - dayPen - missP - smallP
+        w.delta = plus + cp + kp + big + cd - dayPen - missP - smallP - cardP
         w.parts = [
             Part(name: "Sessions", value: sp, max: max(40, planned * 40), note: "\(w.sessions) session\(w.sessions == 1 ? "" : "s") · 20 each, up to +20 for time in the gym" + (longest > 0 ? " (longest \(longest) min)" : "")),
             Part(name: "Beat last time", value: bp, max: max(25, planned * 25), note: nb > 0 ? "\(nb) lift\(nb == 1 ? "" : "s") heavier than last time · +5 each" : "Add even a little weight to a lift: +5 RP"),
             Part(name: "Consistency", value: cp, max: 30, note: "\(min(w.sessions, planned)) of \(planned) training days"),
             Part(name: "Bigger week", value: big, max: 20, note: w.prevVol > 0 ? (big > 0 ? "\(Int(w.vol)) kg vs \(Int(w.prevVol)) kg last week" : "\(max(0, Int((w.prevVol - w.vol + 1).rounded(.up)))) kg more to beat last week") : "Nothing to compare yet"),
             Part(name: "Streak", value: kp, max: 25, note: run > 0 ? "\(run) week\(run == 1 ? "" : "s") in a row before this one" : "Train next week to start a streak"),
+            Part(name: "Cardio", value: cd, max: 20, note: "\(cs.pts)/100 cardio score"),
             Part(name: "Gym bingo", value: bgo, max: 75, note: bgo > 0 ? "\(bgo) RP from bingo lines" : "Complete a line on your bingo card: +5 RP")
         ]
         return w
@@ -147,7 +152,7 @@ enum Rank {
     static func level(_ data: AppData) -> (level: Int, xp: Int, into: Double) {
         let kg = data.sessions.reduce(0) { $0 + $1.volumeKg }
         let x = Arena.xp(data)
-        let bonus = x.ghostWins * 750 + x.bingoLines * 500 + x.fullCards * 2000 + x.bosses * 1500 + x.spinXP + x.diceXP + x.tunes * 100
+        let bonus = x.ghostWins * 750 + x.bingoLines * 500 + x.fullCards * 2000 + x.bosses * 1500 + x.spinXP + x.diceXP + x.cardioXP + x.tunes * 100
         let xp = Int(kg) + bonus
         return (xp / 10000 + 1, xp, Double(xp % 10000) / 10000)
     }

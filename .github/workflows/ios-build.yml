@@ -71,6 +71,9 @@ jobs:
             shot 05c_strength -demoData YES -tab 0 -cseg 3
             shot 05d_deload -demoData YES -tab 0 -cseg 4
             shot 06b_measure -demoData YES -tab 1 -bseg 1
+            shot 07_vault -demoData YES -tab 3 -pseg 2
+            shot 08_pops -demoData YES -tab 4 -showPops YES
+            shot 04f_explorer -demoData YES -tab 4 -arenaScroll explorer
             shot 04d_spin -demoData YES -tab 4 -arenaScroll spin
             shot 04e_dice -demoData YES -tab 4 -arenaScroll dice
             for L in extra dark club golden fight zen bp arcade comic chalk news; do shot "L_$L" -demoData YES -look $L; done

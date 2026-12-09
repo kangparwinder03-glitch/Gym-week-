@@ -22,17 +22,30 @@ enum Ladders {
 
 struct ProgressTab: View {
     @EnvironmentObject var store: Store
-    @State private var seg = UserDefaults.standard.integer(forKey: "pseg")
+    @State private var seg = min(1, UserDefaults.standard.integer(forKey: "pseg"))
+    @State private var vault = UserDefaults.standard.integer(forKey: "pseg") == 2
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 GWHeader()
                 MonthlyWrapCard()
-                SegmentPills(options: ["Milestones", "Calendar", "PBs"], selection: $seg)
+                HStack(spacing: 8) {
+                    SegmentPills(options: ["Milestones", "Calendar"], selection: $seg)
+                    Button { vault = true } label: {
+                        HStack(spacing: 4) {
+                            Diamond().fill(Color(hex: 0xd9a827)).frame(width: 8, height: 8)
+                            Text("PBS").font(.gwButton(14)).tracking(0.8)
+                        }
+                        .foregroundStyle(Color(hex: 0xf3d27a))
+                        .padding(.horizontal, 14).frame(height: 44)
+                        .background(Capsule().fill(Color(hex: 0x2a1d0e)))
+                        .overlay(Capsule().stroke(Color(hex: 0xd9a827).opacity(0.6)))
+                    }
+                    .buttonStyle(.plain)
+                }
                 switch seg {
                 case 1: CalendarView()
-                case 2: PBsView()
                 default: MilestonesView()
                 }
             }
@@ -41,6 +54,7 @@ struct ProgressTab: View {
         }
         .gwScreen()
         .toolbar(.hidden, for: .navigationBar)
+        .fullScreenCover(isPresented: $vault) { PBVaultView() }
     }
 }
 

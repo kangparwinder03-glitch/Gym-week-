@@ -34,12 +34,14 @@ struct ArenaView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             RankCard()
+            MonstersCard()
+            MuscleExplorerCard().id("explorer")
+            CardioScoreCard()
             SpinWheelCard().id("spin")
             FinisherDiceCard().id("dice")
-            GhostCard()
             BingoCard()
+            GhostCard()
             BossCard()
-            MonstersCard()
         }
     }
 }

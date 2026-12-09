@@ -177,6 +177,7 @@ struct ExercisePanel: View {
     @State private var showGraph = false
     @State private var warmUp = false
     @State private var warmDone: Set<Int> = []
+    @State private var showMax = false
 
     private var info: LibraryExercise { ExerciseLibrary.shared.info(planned.name) }
     private var sets: [LoggedSet] { store.sets(for: planned.name, on: date) }
@@ -239,11 +240,15 @@ struct ExercisePanel: View {
                 (Text("\(sets.count) of \(planned.sets)").font(.gw(15.5, .bold)) + Text(" sets · \(planned.repLo)–\(planned.repHi) reps").font(.gw(15.5)).foregroundColor(s.muted))
                     .lineLimit(1).minimumScaleFactor(0.8)
                 Spacer(minLength: 4)
-                if let b = Coach.bests(planned.name, sessions: store.data.sessions), b.e1rm > 0 {
-                    Text("1RM ≈ \(store.show(b.e1rm)) \(store.unit)").font(.gwButton(12)).tracking(0.6).foregroundStyle(Theme.gold)
-                        .padding(.horizontal, 9).padding(.vertical, 4)
-                        .overlay(Capsule().stroke(Theme.gold.opacity(0.8)))
-                        .lineLimit(1)
+                if let b = MaxCalc.best(planned.name, store.data) {
+                    Button { showMax = true } label: {
+                        Text("1RM ≈ \(store.show(b.v)) \(store.unit)").font(.gwButton(12)).tracking(0.6).foregroundStyle(Theme.gold)
+                            .padding(.horizontal, 9).padding(.vertical, 4)
+                            .overlay(Capsule().stroke(Theme.gold.opacity(0.8)))
+                            .lineLimit(1)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Estimated max \(store.show(b.v)) \(store.unit). Open max calculator")
                 }
                 Button { withAnimation { showPlates.toggle() } } label: {
                     Text("PLATES").font(.gwButton(12)).tracking(0.8).foregroundStyle(s.muted)
@@ -287,6 +292,7 @@ struct ExercisePanel: View {
             if showGraph { ExerciseHistory(name: planned.name) }
         }
         .onAppear(perform: prime)
+        .sheet(isPresented: $showMax) { MaxCalculator(exercise: planned.name) }
     }
 
     private var restText: String { "\(restSeconds / 60):\(String(format: "%02d", restSeconds % 60)) min" }
