@@ -1,0 +1,120 @@
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/Workout.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/WorkoutExtras.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Intermediates.noindex/GymWeek.build/Debug-iphonesimulator/GymWeek.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling OnboardingView.swift, PhoneConnectivity.swift, PhotoViews.swift, PlanViews.swift, ProgressTab.swift, ProgressViews.swift, Rank.swift, RestTimer.swift, RootView.swift, SettingsTab.swift (in target 'GymWeek' from project 'GymWeek')
+
+SwiftCompile normal x86_64 Compiling\ Arena.swift,\ ArenaGames.swift,\ ArenaMore.swift,\ ArenaViews.swift,\ BodyMap.swift,\ BodyTab.swift,\ Coach.swift,\ CoachMap.swift,\ CoachPlus.swift,\ CoachTab.swift,\ DemoData.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/Arena.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ArenaGames.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ArenaMore.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ArenaViews.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/BodyMap.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/BodyTab.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/Coach.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/CoachMap.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/CoachPlus.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/CoachTab.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/DemoData.swift (in target 'GymWeek' from project 'GymWeek')
+
+SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/Arena.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ArenaGames.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ArenaMore.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ArenaViews.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/BodyMap.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/BodyTab.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/Coach.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/CoachMap.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/CoachPlus.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/CoachTab.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/DemoData.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Skins.swift, SpinViews.swift, Store.swift, Templates.swift, TodayView.swift, WatchPayload.swift, WebImport.swift, Workout.swift, WorkoutExtras.swift, GeneratedAssetSymbols.swift (in target 'GymWeek' from project 'GymWeek')
+
+SwiftCompile normal arm64 Compiling\ OnboardingView.swift,\ PhoneConnectivity.swift,\ PhotoViews.swift,\ PlanViews.swift,\ ProgressTab.swift,\ ProgressViews.swift,\ Rank.swift,\ RestTimer.swift,\ RootView.swift,\ SettingsTab.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/OnboardingView.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Services/PhoneConnectivity.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/PhotoViews.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/PlanViews.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ProgressTab.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ProgressViews.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/Rank.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Services/RestTimer.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/RootView.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/SettingsTab.swift (in target 'GymWeek' from project 'GymWeek')
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/OnboardingView.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Services/PhoneConnectivity.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/PhotoViews.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/PlanViews.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ProgressTab.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ProgressViews.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/Rank.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Services/RestTimer.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/RootView.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/SettingsTab.swift (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Arena.swift, ArenaGames.swift, ArenaMore.swift, ArenaViews.swift, BodyMap.swift, BodyTab.swift, Coach.swift, CoachMap.swift, CoachPlus.swift, CoachTab.swift, DemoData.swift (in target 'GymWeek' from project 'GymWeek')
+
+LinkAssetCatalog /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Assets.xcassets (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-linkAssetCatalog --thinned /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Intermediates.noindex/GymWeek.build/Debug-iphonesimulator/GymWeek.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Intermediates.noindex/GymWeek.build/Debug-iphonesimulator/GymWeek.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Intermediates.noindex/GymWeek.build/Debug-iphonesimulator/GymWeek.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Intermediates.noindex/GymWeek.build/Debug-iphonesimulator/GymWeek.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Intermediates.noindex/GymWeek.build/Debug-iphonesimulator/GymWeek.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Intermediates.noindex/GymWeek.build/Debug-iphonesimulator/GymWeek.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app --plist-output /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Intermediates.noindex/GymWeek.build/Debug-iphonesimulator/GymWeek.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym Week.app/AppIcon60x60@2x.png (in target 'GymWeek' from project 'GymWeek')
+note: Emplaced /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym Week.app/Assets.car (in target 'GymWeek' from project 'GymWeek')
+note: Emplaced /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym Week.app/AppIcon76x76@2x~ipad.png (in target 'GymWeek' from project 'GymWeek')
+
+** BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/LookExtras.swift (in target 'GymWeek' from project 'GymWeek')
+	SwiftCompile normal arm64 Compiling\ ExerciseFold.swift,\ ExerciseLibrary.swift,\ ExerciseLogView.swift,\ Food.swift,\ FoodViews.swift,\ GymWeekApp.swift,\ HealthService.swift,\ JourneyViews.swift,\ LookExtras.swift,\ Models.swift,\ MonsterViews.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ExerciseFold.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/ExerciseLibrary.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ExerciseLogView.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/Food.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/FoodViews.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/App/GymWeekApp.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Services/HealthService.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/JourneyViews.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/LookExtras.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/Models.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/MonsterViews.swift (in target 'GymWeek' from project 'GymWeek')
+	Building project GymWeek with scheme GymWeek and configuration Debug
+(3 failures)
