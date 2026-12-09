@@ -341,8 +341,8 @@ struct TreadmillCard: View {
         if let i = w.inc { t += ", \(Units.format(i))% incline" }
         t += "."
         if let k = w.kmh {
-            let km: Double = (k * w.min / 60 * 10).rounded() / 10
-            t += " That's \(Units.format(km)) km walked."
+            let km: Double = (store.distOut(k * w.min / 60) * 10).rounded() / 10
+            t += " That's \(Units.format(km)) \(store.du) walked."
         } else { t += " Add your speed to count distance." }
         return t
     }
@@ -387,7 +387,7 @@ struct BeatLastWeekCard: View {
                 }
                 if hasLast {
                     row("dumbbell.fill", "Lifted", Units.display(vol, unit: store.unit), Units.display(lv, unit: store.unit), store.unit, s.accent) { Units.formatBig($0) }
-                    row("figure.walk", "Walked", wk, lwk, "km", Color(hex: 0x9a73e6)) { Units.format(($0 * 10).rounded() / 10) }
+                    row("figure.walk", "Walked", store.distOut(wk), store.distOut(lwk), store.du, Color(hex: 0x9a73e6)) { Units.format(($0 * 10).rounded() / 10) }
                 } else {
                     Text("Your targets appear here after your first full week.").font(.gw(13.5)).foregroundStyle(s.muted)
                 }

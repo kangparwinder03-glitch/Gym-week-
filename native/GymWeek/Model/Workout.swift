@@ -404,6 +404,9 @@ extension Store {
 
     // MARK: Walking (incline treadmill)
 
+    var du: String { (data.dist ?? "mi") == "km" ? "km" : "mi" }
+    func distOut(_ km: Double) -> Double { du == "km" ? km : km / 1.609344 }
+
     var walkGoalMin: Int { data.walkGoal ?? 150 }
     func walkMinutes(weekOf d: Date) -> Double {
         let ws = d.weekStart

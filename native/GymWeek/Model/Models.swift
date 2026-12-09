@@ -158,6 +158,11 @@ struct AppData: Codable {
     var gear: Gear? = nil                         // your gym's machines: real weight steps
     var exSteps: [String: Double]? = nil          // a weight step set for one machine
     var notes: [String: String]? = nil            // a note on an exercise
+    var dist: String? = nil                       // "km" or "mi" (default mi, like the website)
+    var journeys: [Journey]? = nil
+    var jyActive: String? = nil
+    var jyHideLejog: Bool? = nil
+    var photos: [ProgressPhoto]? = nil            // progress photos (the pictures are files in the app's folder)
 }
 
 struct TodayMods: Codable, Hashable {

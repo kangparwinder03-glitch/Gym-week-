@@ -22,7 +22,7 @@ enum Ladders {
 
 struct ProgressTab: View {
     @EnvironmentObject var store: Store
-    @State private var seg = min(1, UserDefaults.standard.integer(forKey: "pseg"))
+    @State private var seg = UserDefaults.standard.integer(forKey: "pseg") == 2 ? 0 : UserDefaults.standard.integer(forKey: "pseg") == 3 ? 2 : UserDefaults.standard.integer(forKey: "pseg")
     @State private var vault = UserDefaults.standard.integer(forKey: "pseg") == 2
 
     var body: some View {
@@ -31,7 +31,7 @@ struct ProgressTab: View {
                 GWHeader()
                 MonthlyWrapCard()
                 HStack(spacing: 8) {
-                    SegmentPills(options: ["Milestones", "Calendar"], selection: $seg)
+                    SegmentPills(options: ["Milestones", "Calendar", "Journey"], selection: $seg)
                     Button { vault = true } label: {
                         HStack(spacing: 4) {
                             Diamond().fill(Color(hex: 0xd9a827)).frame(width: 8, height: 8)
@@ -46,6 +46,7 @@ struct ProgressTab: View {
                 }
                 switch seg {
                 case 1: CalendarView()
+                case 2: JourneyView()
                 default: MilestonesView()
                 }
             }

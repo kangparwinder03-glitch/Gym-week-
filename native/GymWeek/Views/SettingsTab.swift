@@ -90,7 +90,11 @@ struct SettingsTab: View {
                 .buttonStyle(.plain)
 
                 SettingsLabel("Units")
-                SettingsCard { row("Weights") { SettingsSeg(options: [("kg", "kg"), ("lb", "lb")], selection: $store.data.profile.unit) } }
+                SettingsCard {
+                    row("Weights") { SettingsSeg(options: [("kg", "kg"), ("lb", "lb")], selection: $store.data.profile.unit) }
+                    Divider().overlay(s.line)
+                    row("Distance") { SettingsSeg(options: [("km", "km"), ("mi", "mi")], selection: Binding(get: { store.data.dist ?? "mi" }, set: { store.data.dist = $0 })) }
+                }
 
                 SettingsLabel("Training")
                 SettingsCard {

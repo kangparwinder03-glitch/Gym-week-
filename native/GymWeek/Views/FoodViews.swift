@@ -332,6 +332,7 @@ struct MeasureView: View {
                 Text("Measure first thing in the morning, same spot each time. Waist at the belly button, arms flexed at the widest point.").font(.gw(11.5)).foregroundStyle(s.muted)
             }
             .card()
+            PhotosSection()
         }
         .sheet(isPresented: $adding) { MeasureEntrySheet().presentationDetents([.large]) }
     }
