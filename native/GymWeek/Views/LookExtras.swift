@@ -312,9 +312,10 @@ struct Starburst: Shape {
         var p = Path()
         let c = CGPoint(x: r.midX, y: r.midY), n = 14
         for i in 0..<(n * 2) {
-            let a = Double(i) / Double(n * 2) * 2 * .pi
-            let rad = i % 2 == 0 ? 1.0 : 0.72
-            let pt = CGPoint(x: c.x + cos(a) * r.width / 2 * rad, y: c.y + sin(a) * r.height / 2 * rad)
+            let a: CGFloat = CGFloat(i) / CGFloat(n * 2) * 2 * .pi
+            let rad: CGFloat = i % 2 == 0 ? 1.0 : 0.72
+            let hw: CGFloat = r.width / 2 * rad, hh: CGFloat = r.height / 2 * rad
+            let pt = CGPoint(x: c.x + cos(a) * hw, y: c.y + sin(a) * hh)
             if i == 0 { p.move(to: pt) } else { p.addLine(to: pt) }
         }
         p.closeSubpath()
