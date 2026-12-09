@@ -44,6 +44,7 @@ struct ProgressTab: View {
                     }
                     .buttonStyle(.plain)
                 }
+                OneTimeTip(id: "prog", text: "Milestones, Calendar and Journey live here. Tap PBs to open your PB Vault.")
                 switch seg {
                 case 1: CalendarView()
                 case 2: JourneyView()
@@ -203,6 +204,7 @@ struct MilestonesView: View {
 
             WeekTally(week: week, lastWeekKg: last.reduce(0) { $0 + $1.volumeKg })
             GymTimeCard()
+            StreaksCard()
             YearRecap()
             LiftedByMonth()
             TrophyCabinet()

@@ -37,9 +37,12 @@ struct TodayView: View {
                 GWHeader()
                 HeroCard(go: { store.selectedDay = Date().weekdayIndex; autoOpen = todayNext })
                 PlateStrip()
+                OneTimeTip(id: "days", text: "Long-press a day to change its workout or make it a rest day.")
+                TodayTopCards()
                 SpinBanner()
                 dayHeader
                 if !plan.isRest { CreedLine(date: date) }
+                if rows.count > 1 { OneTimeTip(id: "fold", text: "Tap an exercise to open it. The one you're on opens by itself.") }
                 if !rows.isEmpty {
                     VStack(spacing: 14) {
                         ForEach(Array(rows.enumerated()), id: \.element.id) { i, p in
