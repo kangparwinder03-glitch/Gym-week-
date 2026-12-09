@@ -25,6 +25,7 @@ struct RootView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 8) {
+                UndoToast()
                 if timer.isRunning { RestBar().transition(.move(edge: .bottom).combined(with: .opacity)) }
                 GWTabBar(tab: $tab)
             }

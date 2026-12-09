@@ -52,12 +52,15 @@ struct LoggedSet: Codable, Identifiable, Hashable {
     var reps: Int
     var at: Date = Date()
     var fromWatch: Bool = false
+    var k: String? = nil          // set type: "d" drop set, "f" to failure (nil = working set)
+    var c: CardioEntry? = nil     // a cardio or Hyrox entry instead of weight × reps
 }
 
 struct ExerciseLog: Codable, Identifiable, Hashable {
     var id = UUID()
     var name: String
     var sets: [LoggedSet] = []
+    var warm: [LoggedSet]? = nil  // warm-up sets: never count towards PBs, volume or the coach
 }
 
 struct Session: Codable, Identifiable, Hashable {
@@ -147,6 +150,45 @@ struct AppData: Codable {
     var food: [String: [Meal]]? = nil      // by day, yyyy-MM-dd
     var foodCfg: FoodCfg? = nil
     var meas: [MeasEntry]? = nil
+    var today: [String: TodayMods]? = nil         // today-only swaps and extras, by day (yyyy-MM-dd)
+    var supersets: [String: [[String]]]? = nil    // pairs of exercises, by workout name
+    var walk: [String: WalkLog]? = nil            // incline treadmill, by day
+    var walkGoal: Int? = nil                      // weekly walking goal in minutes
+    var plateau: [String: PlateauPlan]? = nil     // 2-week plateau breakers, by exercise
+    var gear: Gear? = nil                         // your gym's machines: real weight steps
+    var exSteps: [String: Double]? = nil          // a weight step set for one machine
+    var notes: [String: String]? = nil            // a note on an exercise
+}
+
+struct TodayMods: Codable, Hashable {
+    var sw: [String: String] = [:]      // original → replacement, today only
+    var add: [String] = []              // extra exercises, today only
+    var pk: [String: [String]] = [:]    // add-on packs switched on today
+}
+
+struct CardioEntry: Codable, Hashable {
+    var min: Double? = nil, km: Double? = nil, m: Double? = nil, cal: Double? = nil
+    var lvl: Double? = nil, reps: Double? = nil, kg: Double? = nil, fl: Double? = nil
+}
+
+struct WalkLog: Codable, Hashable {
+    var min: Double
+    var kmh: Double? = nil
+    var inc: Double? = nil
+}
+
+struct PlateauPlan: Codable, Hashable {
+    var type: String        // "heavy" or "reset"
+    var w: Double
+    var lo: Int, hi: Int, sets: Int
+    var start: Date         // week it started
+    var base: Double
+    var baseR: Int
+}
+
+struct Gear: Codable, Hashable {
+    var brand = "matrix"
+    var stack = 5.0, add = 2.5, cable = 2.5, db = 2.0, plate = 1.25
 }
 
 // MARK: - Dates

@@ -101,6 +101,12 @@ struct SettingsTab: View {
                     row("Workout order") {
                         Picker("Order", selection: $store.data.profile.orderStyle) { ForEach(OrderStyle.allCases) { Text($0.label).tag($0) } }.labelsHidden().tint(s.ink)
                     }
+                    Divider().overlay(s.line)
+                    row("Weekly walking goal") {
+                        Stepper("\(store.walkGoalMin) min", value: Binding(get: { store.walkGoalMin }, set: { store.data.walkGoal = $0 }), in: 0...1000, step: 10).fixedSize()
+                    }
+                    Divider().overlay(s.line)
+                    GearSettings()
                 }
 
                 SettingsLabel("iPhone & Apple Watch")

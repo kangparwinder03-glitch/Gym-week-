@@ -140,6 +140,7 @@ enum Theme {
         case "quads", "hams", "calves": return Color(hex: 0xffd43b)
         case "glutes": return Color(hex: 0xff922b)
         case "abs": return Color(hex: 0x38d9a9)
+        case "cardio": return Color(hex: 0xff5f8f)
         default: return Color(hex: 0xb197fc)
         }
     }

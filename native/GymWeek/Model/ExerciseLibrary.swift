@@ -19,6 +19,7 @@ final class ExerciseLibrary {
             builtIn = f.exercises
             routines = f.routines
         }
+        builtIn += CardioKit.library.filter { c in !builtIn.contains { $0.name == c.name } }
     }
 
     func find(_ name: String) -> LibraryExercise? {
@@ -33,7 +34,7 @@ final class ExerciseLibrary {
 
     static let groups: [(String, String)] = [
         ("chest", "Chest"), ("back", "Back"), ("shoulders", "Shoulders"), ("biceps", "Biceps"), ("triceps", "Triceps"),
-        ("forearms", "Forearms"), ("quads", "Quads"), ("hams", "Hamstrings"), ("glutes", "Glutes"), ("calves", "Calves"), ("abs", "Abs"), ("other", "Other")
+        ("forearms", "Forearms"), ("quads", "Quads"), ("hams", "Hamstrings"), ("glutes", "Glutes"), ("calves", "Calves"), ("abs", "Abs"), ("cardio", "Cardio & Hyrox"), ("other", "Other")
     ]
     static func groupName(_ g: String) -> String { groups.first { $0.0 == g }?.1 ?? g.capitalized }
 

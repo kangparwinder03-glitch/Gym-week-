@@ -31,14 +31,22 @@ struct ExerciseCard: View {
             // head
             HStack(alignment: .top, spacing: 12) {
                 ExerciseIcon(group: info.group, equipment: info.equipment, size: 46, tint: c)
-                Text(s.exTitleUpper ? planned.name.uppercased() : planned.name)
-                    .font(.gwTitle(19.5)).tracking(s.exTitleUpper ? 0.7 : 0)
-                    .foregroundStyle(s.ink)
-                    .lineLimit(2).minimumScaleFactor(0.8)
-                    .padding(.top, isOpen ? 12 : 8)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                    .onTapGesture(perform: toggle)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(s.exTitleUpper ? planned.name.uppercased() : planned.name)
+                        .font(.gwTitle(19.5)).tracking(s.exTitleUpper ? 0.7 : 0)
+                        .foregroundStyle(s.ink)
+                        .lineLimit(2).minimumScaleFactor(0.8)
+                    if let ss = store.supersetInfo(planned.name, day: store.planDay(date.weekdayIndex)) {
+                        Text("\(ss.letter)\(ss.n) · SUPERSET WITH \(ss.partner.uppercased())").font(.gwLabel(10.5)).tracking(0.8)
+                            .foregroundStyle(s.onAccent).lineLimit(1).minimumScaleFactor(0.7)
+                            .padding(.horizontal, 7).padding(.vertical, 3)
+                            .background(Capsule().fill(s.accent))
+                    }
+                }
+                .padding(.top, isOpen ? 12 : 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: toggle)
                 VStack(alignment: .trailing, spacing: 6) {
                     Button(action: howTo) { HowToPill() }
                     if isOpen {
@@ -172,12 +180,15 @@ struct ExercisePanel: View {
 
     private var info: LibraryExercise { ExerciseLibrary.shared.info(planned.name) }
     private var sets: [LoggedSet] { store.sets(for: planned.name, on: date) }
+    private var warms: [LoggedSet] { store.warmSets(planned.name, on: date) }
     private var target: Coach.Target? {
         Coach.nextTarget(planned.name, plannedSets: planned.sets, repLo: planned.repLo, repHi: planned.repHi, on: date, sessions: store.data.sessions, unit: store.unit)
     }
+    /// Your gym's real weight step for this machine, in the display unit.
     private var step: Double {
-        if store.unit == "lb" { return info.increment >= 5 ? 10 : 5 }
-        return info.increment > 0 ? info.increment : 2.5
+        let kg = GearKit.step(planned.name, data: store.data)
+        if store.unit == "lb" { return kg >= 4 ? 10 : 5 }
+        return kg > 0 ? kg : 2.5
     }
     private var restSeconds: Int { info.rest > 0 ? info.rest : store.data.profile.restSeconds }
 
@@ -214,6 +225,13 @@ struct ExercisePanel: View {
                 .overlay(RoundedRectangle(cornerRadius: min(12, s.wellRadius), style: .continuous).stroke(s.muted.opacity(0.55), style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
             }
 
+            PlateauBox(exercise: planned, step: Units.toKg(step, unit: store.unit))
+            if let n = RepRec.nudge(planned.name, lo: planned.repLo, hi: planned.repHi, sessions: store.data.sessions.filter { $0.day < date.dayStart }) {
+                Label(n, systemImage: "arrow.up.arrow.down").font(.gw(13)).foregroundStyle(s.ink)
+                    .padding(10).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(s.accent.opacity(0.08)))
+            }
+
             if sets.isEmpty, let t = target, t.kg >= (store.unit == "kg" ? 20 : 45) { warmUpCard(t) }
 
             // sets · rep range · 1RM · plates
@@ -240,7 +258,11 @@ struct ExercisePanel: View {
                 (Text("PB ").foregroundStyle(s.muted) + Text("\(store.show(b.kg)) \(store.unit)").font(.gw(15, .bold)).foregroundStyle(s.ink)).font(.gw(15))
             }
 
+            if !warms.isEmpty { warmRows }
             if !sets.isEmpty { setRows }
+            if !sets.isEmpty && !UserDefaults.standard.bool(forKey: "setTypeHint") {
+                Text("Tip: press and hold a set to mark it warm-up, drop set or to failure.").font(.gw(12)).foregroundStyle(s.muted)
+            }
 
             HStack(spacing: 10) {
                 stepper(value: Units.format(weight), label: store.unit, minus: { weight = max(0, weight - step) }, plus: { weight += step })
@@ -399,9 +421,14 @@ struct ExercisePanel: View {
                     Text("\(i + 1)").font(.gwButton(13)).foregroundStyle(s.onPill).frame(width: 22, height: 22)
                         .background(Circle().fill(s.pill))
                     Text("\(store.show(st.kg)) \(store.unit) × \(st.reps)").font(.gw(15, .semibold)).foregroundStyle(s.ink)
+                    if let k = st.k, k == "d" || k == "f" {
+                        Text(k == "d" ? "DROP" : "FAIL").font(.gwLabel(10)).tracking(0.8).foregroundStyle(.white)
+                            .padding(.horizontal, 6).padding(.vertical, 2)
+                            .background(Capsule().fill(k == "d" ? Color(hex: 0x4dabf7) : Color(hex: 0xe5484d)))
+                    }
                     if st.fromWatch { Image(systemName: "applewatch").font(.system(size: 12)).foregroundStyle(s.muted) }
                     Spacer()
-                    Button(role: .destructive) { store.deleteSet(exercise: planned.name, setID: st.id, on: date) } label: {
+                    Button(role: .destructive) { store.deleteSetUndoable(planned.name, setID: st.id, index: i, on: date) } label: {
                         Image(systemName: "xmark").font(.system(size: 11, weight: .bold)).foregroundStyle(s.muted).frame(width: 30, height: 30)
                     }
                     .buttonStyle(.plain)
@@ -409,6 +436,44 @@ struct ExercisePanel: View {
                 }
                 .padding(.leading, 8).padding(.vertical, 4)
                 .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Theme.fg.opacity(0.04)))
+                .contentShape(RoundedRectangle(cornerRadius: 10))
+                .contextMenu {
+                    Text("Set \(i + 1) · \(store.show(st.kg)) \(store.unit) × \(st.reps)")
+                    Button("💪 Working set" + (st.k == nil || st.k == "n" ? " ✓" : "")) { kind(st, nil) }
+                    Button("🔥 Warm-up (doesn't count towards PBs or volume)") { kind(st, "w") }
+                    Button("📉 Drop set" + (st.k == "d" ? " ✓" : "")) { kind(st, "d") }
+                    Button("🛑 To failure" + (st.k == "f" ? " ✓" : "")) { kind(st, "f") }
+                    Divider()
+                    Button(role: .destructive) { store.deleteSetUndoable(planned.name, setID: st.id, index: i, on: date) } label: { Label("Delete set", systemImage: "trash") }
+                    Button(role: .destructive) { store.resetExercise(planned.name, on: date) } label: { Label("Reset this exercise for the day", systemImage: "arrow.counterclockwise") }
+                }
+            }
+        }
+    }
+
+    private func kind(_ st: LoggedSet, _ k: String?) {
+        UserDefaults.standard.set(true, forKey: "setTypeHint")
+        store.setKind(planned.name, setID: st.id, kind: k, on: date)
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+    }
+
+    private var warmRows: some View {
+        let s = Theme.skin
+        return VStack(spacing: 6) {
+            ForEach(warms) { st in
+                HStack(spacing: 10) {
+                    Text("W").font(.gwButton(12)).foregroundStyle(.black).frame(width: 22, height: 22).background(Circle().fill(Color(hex: 0xffd43b)))
+                    Text("\(store.show(st.kg)) \(store.unit) × \(st.reps)").font(.gw(14.5, .semibold)).foregroundStyle(s.muted)
+                    Text("WARM-UP").font(.gwLabel(10)).tracking(0.8).foregroundStyle(s.muted)
+                    Spacer()
+                }
+                .padding(.leading, 8).padding(.vertical, 6)
+                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.fg.opacity(0.1), style: StrokeStyle(lineWidth: 1, dash: [3, 3])))
+                .contentShape(RoundedRectangle(cornerRadius: 10))
+                .contextMenu {
+                    Button { store.unwarm(planned.name, setID: st.id, delete: false, on: date) } label: { Label("Move back to working sets", systemImage: "arrow.uturn.left") }
+                    Button(role: .destructive) { store.unwarm(planned.name, setID: st.id, delete: true, on: date) } label: { Label("Delete warm-up", systemImage: "trash") }
+                }
             }
         }
     }
@@ -431,6 +496,17 @@ struct ExercisePanel: View {
         store.logSet(exercise: planned.name, kg: kg, reps: reps, on: date)
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         let n = sets.count
+        // supersets: go straight to the partner, rest after the pair
+        if let ss = store.supersetInfo(planned.name, day: store.planDay(date.weekdayIndex)),
+           let partner = store.dayRows(date).first(where: { $0.name == ss.partner }) {
+            let np = store.sets(for: partner.name, on: date).count
+            if np < partner.sets && (np < n || n >= planned.sets) {
+                timer.stop()
+                store.toast = "Superset · straight to \(partner.name)"
+                store.jump = partner.name
+                return
+            }
+        }
         let next = n >= planned.sets ? "Next exercise" : "\(planned.name), set \(n + 1)"
         if date.dayStart == Date().dayStart { timer.start(seconds: restSeconds, next: next) }
     }

@@ -107,7 +107,7 @@ extension Store {
         let have = Set(day.exercises.map(\.name))
         return r.ids.compactMap { Dice.byId($0)?.exercise }.filter { !$0.isEmpty && !have.contains($0) }.map { n in
             let i = ExerciseLibrary.shared.info(n)
-            return PlannedExercise(name: n, sets: max(1, i.sets), repLo: i.repLo, repHi: i.repHi)
+            return PlannedExercise(id: .stable("dice|" + n), name: n, sets: max(1, i.sets), repLo: i.repLo, repHi: i.repHi)
         }
     }
 }

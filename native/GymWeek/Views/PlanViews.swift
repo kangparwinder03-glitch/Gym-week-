@@ -74,12 +74,25 @@ struct DayEditorView: View {
                                 Stepper("\(p.sets) sets", value: $p.sets, in: 1...10).fixedSize()
                                 Spacer()
                                 Menu("\(p.repLo)–\(p.repHi) reps") {
+                                    let rec = RepRec.rec(p.name)
+                                    Button("Suggested: \(rec.lo)–\(rec.hi) reps (\(rec.why))") { p.repLo = rec.lo; p.repHi = rec.hi }
                                     ForEach([(3, 5), (4, 6), (6, 8), (6, 10), (8, 12), (10, 15), (12, 20), (15, 25)], id: \.0) { r in
                                         Button("\(r.0)–\(r.1) reps") { p.repLo = r.0; p.repHi = r.1 }
                                     }
                                 }
                             }
                             .font(.gw(15))
+                            HStack {
+                                let partner = (store.data.supersets?[day.title] ?? []).first { $0.contains(p.name) }.map { $0[0] == p.name ? $0[1] : $0[0] }
+                                Menu(partner.map { "Superset with \($0)" } ?? "Superset: none") {
+                                    Button("None") { store.setSuperset(p.name, with: nil, title: day.title) }
+                                    ForEach(day.exercises.filter { $0.name != p.name }) { o in
+                                        Button(o.name) { store.setSuperset(p.name, with: o.name, title: day.title) }
+                                    }
+                                }
+                                .font(.gw(13.5, .semibold))
+                                Spacer()
+                            }
                         }
                     }
                     .onDelete { day.exercises.remove(atOffsets: $0) }

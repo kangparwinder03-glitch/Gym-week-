@@ -15,21 +15,18 @@ struct TodayView: View {
     @State private var swapping: PlannedExercise?
     @State private var howTo: LibraryExercise?
     @State private var showWeek = false
+    @State private var swapForGood: PlannedExercise?
+    @State private var showPacks = false
+    @State private var finishSheet = false
+    @State private var dropping = false
 
     private var dayIndex: Int { store.selectedDay }
     private var date: Date { store.date(ofWeekday: dayIndex) }
     private var plan: PlanDay { store.planDay(dayIndex) }
     private var session: Session? { store.session(on: date) }
 
-    /// Planned exercises plus any extras you logged that day.
-    private var rows: [PlannedExercise] {
-        var r = plan.exercises
-        for e in session?.exercises ?? [] where !r.contains(where: { $0.name == e.name }) {
-            let i = ExerciseLibrary.shared.info(e.name)
-            r.append(PlannedExercise(name: e.name, sets: i.sets, repLo: i.repLo, repHi: i.repHi))
-        }
-        return r
-    }
+    /// Your plan with today's swaps and extras, superset pairs together, then anything else you logged.
+    private var rows: [PlannedExercise] { store.dayRows(date) }
     private var plannedSets: Int { rows.reduce(0) { $0 + $1.sets } }
     private var doneSets: Int { session?.setCount ?? 0 }
 
@@ -46,18 +43,33 @@ struct TodayView: View {
                     VStack(spacing: 14) {
                         ForEach(Array(rows.enumerated()), id: \.element.id) { i, p in
                             let open = currentOpen == p.id
-                            ExerciseCard(index: i + 1, planned: p, date: date, dayColor: Theme.dayColor(plan), isOpen: open,
-                                         toggle: { withAnimation(.spring(duration: 0.35)) { userPicked = true; openID = open ? nil : p.id } },
-                                         howTo: { howTo = ExerciseLibrary.shared.info(p.name) },
-                                         edit: { showEdit = true },
-                                         swap: { swapping = p })
-                                .id(p.id)
+                            VStack(spacing: 6) {
+                                TodayNote(exercise: p.name, date: date)
+                                if CardioKit.isCardio(p.name) {
+                                    CardioCard(index: i + 1, name: p.name, date: date)
+                                } else {
+                                    ExerciseCard(index: i + 1, planned: p, date: date, dayColor: Theme.dayColor(plan), isOpen: open,
+                                                 toggle: { withAnimation(.spring(duration: 0.35)) { userPicked = true; openID = open ? nil : p.id } },
+                                                 howTo: { howTo = ExerciseLibrary.shared.info(p.name) },
+                                                 edit: { showEdit = true },
+                                                 swap: { swapping = p })
+                                }
+                            }
+                            .id(p.id)
                         }
                     }
                 }
-                Button { showAdd = true } label: { Label("Add exercise", systemImage: "plus") }
-                    .buttonStyle(BigButtonStyle(filled: false))
+                finishEarlyButton
+                HStack(spacing: 10) {
+                    Button { showAdd = true } label: { Label("Add exercise", systemImage: "plus") }
+                        .buttonStyle(BigButtonStyle(filled: false))
+                    Button { showPacks = true } label: { Label("Add-on packs", systemImage: "square.stack.3d.up") }
+                        .buttonStyle(BigButtonStyle(filled: false))
+                }
                 finishArea
+                TreadmillCard(date: date).id("tread\(dayIndex)")
+                BeatLastWeekCard()
+                WeekArchive()
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 30)
@@ -70,6 +82,12 @@ struct TodayView: View {
             autoOpen = nil
         }
         .onChange(of: store.selectedDay) { _, _ in userPicked = false; openID = nil }
+        .onChange(of: store.jump) { _, j in
+            guard let j, let p = rows.first(where: { $0.name == j }) else { return }
+            store.jump = nil
+            withAnimation(.spring(duration: 0.35)) { userPicked = true; openID = p.id }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { withAnimation { proxy.scrollTo(p.id, anchor: .top) } }
+        }
         }
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showOrder) { SmartOrderSheet(dayIndex: dayIndex) }
@@ -89,6 +107,12 @@ struct TodayView: View {
         .sheet(item: $howTo) { e in NavigationStack { ExerciseInfoView(info: e) } }
         .sheet(isPresented: $showWeek) { NavigationStack { PlanView() } }
         .sheet(item: $swapping) { old in
+            SwapSheet(exercise: old, date: date) { swapForGood = old }
+        }
+        .sheet(isPresented: $showPacks) { PacksSheet(date: date) }
+        .sheet(isPresented: $finishSheet) { FinishDaySheet(rows: rows.filter { !CardioKit.isCardio($0.name) }, date: date) { finish() }.presentationDetents([.medium, .large]) }
+        .overlay { if dropping { PlateDrop { dropping = false; showSummary = store.session(on: date) }.transition(.opacity) } }
+        .sheet(item: $swapForGood) { old in
             LibraryPicker(title: "Swap \(old.name)", startGroup: ExerciseLibrary.shared.info(old.name).group) { e in
                 var d = plan
                 if let i = d.exercises.firstIndex(where: { $0.id == old.id }) {
@@ -138,6 +162,17 @@ struct TodayView: View {
             Text(isRest ? "Recover, eat well and sleep. Add an exercise if you want to train anyway."
                  : "\(Units.formatBig(Units.display(session?.volumeKg ?? 0, unit: store.unit))) \(store.unit) lifted this day · \(doneSets)/\(plannedSets) sets")
                 .font(.gw(14)).foregroundStyle(Theme.muted)
+            if let ses = session, let t = store.sessionTime(ses) {
+                let live = date.dayStart == Date().dayStart && !ses.isFinished && Date().timeIntervalSince(t.end) < 75 * 60
+                if live {
+                    TimelineView(.periodic(from: .now, by: 1)) { tl in
+                        let secs = Int(tl.date.timeIntervalSince(t.start))
+                        Label("\(secs / 60):\(String(format: "%02d", secs % 60)) in the gym", systemImage: "clock").font(.gw(13.5, .semibold)).foregroundStyle(Theme.skin.labelColor)
+                    }
+                } else {
+                    Label("\(t.min) min session", systemImage: "clock").font(.gw(13.5)).foregroundStyle(Theme.muted)
+                }
+            }
             if !isRest {
                 HStack(spacing: 10) {
                     if rows.count >= 2 {
@@ -152,23 +187,59 @@ struct TodayView: View {
         }
     }
 
+    /// Started, but some exercises still open: offer to end the session here, like the website.
+    @ViewBuilder private var finishEarlyButton: some View {
+        let lifts = rows.filter { !CardioKit.isCardio($0.name) }
+        let started = lifts.contains { !store.sets(for: $0.name, on: date).isEmpty }
+        let open = lifts.filter { store.sets(for: $0.name, on: date).count < $0.sets }
+        let done = lifts.count - open.count
+        if started && !open.isEmpty && !(session?.isFinished ?? false) && date.dayStart <= Date().dayStart {
+            Button { finishSheet = true } label: {
+                HStack(spacing: 12) {
+                    Text("🏁").font(.system(size: 26))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Finish today's workout").font(.gw(16, .bold)).foregroundStyle(Theme.ink)
+                        Text("\(done) of \(lifts.count) exercises done · end the session here").font(.gw(13)).foregroundStyle(Theme.muted)
+                    }
+                    Spacer()
+                }
+                .padding(14)
+                .background(RoundedRectangle(cornerRadius: 16).fill(Theme.fg.opacity(0.04)))
+                .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.skin.line, style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
     @ViewBuilder private var finishArea: some View {
         if let s = session, s.setCount > 0 {
             if s.isFinished {
-                Label("Workout saved\(s.savedToHealth ? " to Apple Health" : "")", systemImage: "checkmark.seal.fill")
-                    .font(.gw(16, .bold)).foregroundStyle(Theme.good).frame(maxWidth: .infinity).padding(.vertical, 8)
+                VStack(spacing: 6) {
+                    Label("Workout saved\(s.savedToHealth ? " to Apple Health" : "")", systemImage: "checkmark.seal.fill")
+                        .font(.gw(16, .bold)).foregroundStyle(Theme.good)
+                    HStack(spacing: 16) {
+                        Button("Session summary") { showSummary = s }.font(.gw(14, .bold)).foregroundStyle(Theme.accent)
+                        Button("Reopen") { store.reopenWorkout(on: date) }.font(.gw(14, .bold)).foregroundStyle(Theme.muted)
+                    }
+                }
+                .frame(maxWidth: .infinity).padding(.vertical, 8)
             } else {
                 Button {
-                    finishing = true
-                    Task {
-                        await store.finishWorkout(on: date)
-                        finishing = false
-                        showSummary = store.session(on: date)
-                    }
+                    let lifts = rows.filter { !CardioKit.isCardio($0.name) }
+                    if lifts.contains(where: { store.sets(for: $0.name, on: date).count < $0.sets }) { finishSheet = true } else { finish() }
                 } label: { Text(finishing ? "Saving…" : "Finish workout") }
                     .buttonStyle(BigButtonStyle(hot: true))
                     .disabled(finishing)
             }
+        }
+    }
+
+    private func finish() {
+        finishing = true
+        Task {
+            await store.finishWorkout(on: date)
+            finishing = false
+            withAnimation { dropping = true }
         }
     }
 }
@@ -332,6 +403,13 @@ struct PlateStrip: View {
                     .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.plain)
+                .contextMenu {
+                    Text("\(dayNamesLong[i]): change the workout")
+                    ForEach(DayMenu.workouts(store.data.plan)) { w in
+                        Button(w.title + (w.title == p.title ? " ✓" : "")) { var d = store.planDay(i); d.title = w.title; d.isRest = false; d.exercises = w.exercises; store.updatePlanDay(d) }
+                    }
+                    Button("Rest day" + (p.isRest ? " ✓" : "")) { var d = store.planDay(i); d.title = "Rest"; d.isRest = true; d.exercises = []; store.updatePlanDay(d) }
+                }
                 .accessibilityLabel("\(dayNamesLong[i]), \(p.isRest ? "rest" : p.title), \(sets) sets done")
             }
         }
@@ -397,6 +475,9 @@ struct DayMenu: View {
             }
             Button(action: showEdit) { Label("Edit this day", systemImage: "slider.horizontal.3") }
             Button(action: showWeek) { Label("Edit my week", systemImage: "calendar") }
+            if store.session(on: store.date(ofWeekday: dayIndex)) != nil {
+                Button(role: .destructive) { store.resetDay(store.date(ofWeekday: dayIndex)) } label: { Label("Reset this day's sets", systemImage: "arrow.counterclockwise") }
+            }
         } label: {
             HStack(spacing: 10) {
                 Circle().fill(Theme.dayColor(plan)).frame(width: 10, height: 10).shadow(color: Theme.dayColor(plan).opacity(0.8), radius: 4)

@@ -111,7 +111,7 @@ enum Coach {
             }
         }
         var out: [(group: String, sets: Double)] = []
-        for g in ExerciseLibrary.groups where g.0 != "other" { out.append((group: g.0, sets: totals[g.0] ?? 0)) }
+        for g in ExerciseLibrary.groups where g.0 != "other" && g.0 != "cardio" { out.append((group: g.0, sets: totals[g.0] ?? 0)) }
         return out
     }
 

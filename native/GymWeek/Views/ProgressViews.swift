@@ -180,13 +180,14 @@ struct MilestonesView: View {
 
             HStack(spacing: 10) {
                 GoalTile(label: "Sets", value: doneSets, goal: goalSets, unit: "", color: s.accent)
-                GoalTile(label: "Sessions", value: Set(week.filter { $0.setCount > 0 }.map(\.day)).count, goal: store.data.plan.filter { !$0.isRest }.count, unit: "", color: Color(hex: 0x4dabf7))
+                GoalTile(label: "Walking", value: Int(store.walkMinutes(weekOf: Date())), goal: store.walkGoalMin, unit: " min", color: Color(hex: 0x9a73e6))
             }
             if !workouts.isEmpty {
                 Text("Weekly goal: one session each of \(workouts.joined(separator: ", "))").font(.gw(14)).foregroundStyle(s.muted)
             }
 
             WeekTally(week: week, lastWeekKg: last.reduce(0) { $0 + $1.volumeKg })
+            GymTimeCard()
             YearRecap()
             LiftedByMonth()
             TrophyCabinet()
