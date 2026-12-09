@@ -97,6 +97,7 @@ struct BodyWeight: Codable, Identifiable, Hashable {
     var id = UUID()
     var date: Date
     var kg: Double
+    var waist: Double? = nil      // cm, optional
 }
 
 enum Goal: String, Codable, CaseIterable, Identifiable {

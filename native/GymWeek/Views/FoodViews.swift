@@ -286,6 +286,7 @@ struct FoodSetup: View {
 
 struct MeasureView: View {
     @EnvironmentObject var store: Store
+    var showPhotos = true
     @State private var sel = "waist"
     @State private var adding = false
 
@@ -332,7 +333,7 @@ struct MeasureView: View {
                 Text("Measure first thing in the morning, same spot each time. Waist at the belly button, arms flexed at the widest point.").font(.gw(11.5)).foregroundStyle(s.muted)
             }
             .card()
-            PhotosSection()
+            if showPhotos { PhotosSection() }
         }
         .sheet(isPresented: $adding) { MeasureEntrySheet().presentationDetents([.large]) }
     }
