@@ -164,6 +164,60 @@ enum GearKit {
         return "stack"
     }
 
+    // Real weight-stack numbers. Matrix builds stacks in pounds and prints whole kg (5, 11, 18, 25 …);
+    // Technogym, Life Fitness, Hammer, Precor and Cybex use 5 kg plates, most with a 2.5 kg add-on; Pulse and others 5 kg plates.
+    private static let m10 = #"shoulder press|lateral raise machine|ab crunch|abdominal|rotary torso|triceps press|tricep dip machine|hamstring curl|seated leg curl|back extension machine|hip abductor|hip adductor|calf|bicep curl machine|preacher"#
+    private static let cableRe = #"pushdown|face pull|crossover|cable (lateral|front|curl|crunch|kickback|fly|woodchop|rear|upright|hip|squat|pull)|overhead cable|single-arm (pushdown|cable)|pallof|rope|straight-arm|external rotation"#
+    enum Fam: String, CaseIterable { case m15, m10, k5, k5a }
+
+    static func ladder(_ f: Fam, lb: Bool, add: Double) -> [Double] {
+        var out = Set<Double>()
+        let maxV: Double = lb ? 500 : 230
+        switch f {
+        case .m15, .m10:
+            let stepLb: Double = f == .m15 ? 15 : 10
+            for i in 0..<80 {
+                let p = 10 + Double(i) * stepLb
+                let v = lb ? p : (p * 0.45359237).rounded()
+                if v > maxV { break }
+                out.insert(v)
+            }
+        case .k5, .k5a:
+            let st: Double = lb ? 10 : 5, ad: Double = f == .k5a ? (lb ? 5 : add) : 0
+            for i in 0..<120 {
+                let b = st + Double(i) * st
+                if b > maxV { break }
+                out.insert(b); if ad > 0 { out.insert(b + ad) }
+            }
+            out.insert(st)
+        }
+        return out.sorted()
+    }
+
+    /// This machine's stack in the display unit, or nil for plain steps (free weights, or logs that fit no known stack).
+    static func ladder(_ e: String, data: AppData) -> [Double]? {
+        if CardioKit.isCardio(e) { return nil }
+        let k = kind(e)
+        guard k == "stack" || k == "cable" else { return nil }
+        if data.exSteps?[e] != nil { return nil }
+        let lb = data.profile.unit == "lb"
+        let g = data.gear ?? Gear()
+        let brand = g.brand
+        let n = e.lowercased()
+        let def: Fam = brand == "matrix" ? (n.range(of: m10, options: .regularExpression) != nil ? .m10 : .m15) : (["technogym", "lifefitness", "hammer", "precor", "cybex"].contains(brand) ? (g.add > 0 ? .k5a : .k5) : .k5)
+        // learn the stack from what you've logged on it
+        let ws = Set(data.sessions.flatMap { $0.exercises.filter { $0.name == e }.flatMap(\.sets) }.map { lb ? ($0.kg * Units.lbPerKg).rounded() : $0.kg }.filter { $0 > 0 })
+        if ws.count >= 2 {
+            let fits = { (f: Fam) -> Int in let L = ladder(f, lb: lb, add: g.add); return ws.filter { w in L.contains { abs($0 - w) < 0.01 } }.count }
+            if fits(def) >= 2 { return ladder(def, lb: lb, add: g.add) }
+            let best = Fam.allCases.map { ($0, fits($0)) }.max { $0.1 < $1.1 }!
+            if best.1 >= 2 && Double(best.1) >= Double(ws.count) * 0.6 { return ladder(best.0, lb: lb, add: g.add) }
+            return nil
+        }
+        if n.range(of: cableRe, options: .regularExpression) != nil && brand == "matrix" { return nil }
+        return ladder(def, lb: lb, add: g.add)
+    }
+
     /// The next step up for this exercise, in kg, in the weights you can actually set.
     static func step(_ e: String, data: AppData) -> Double {
         if let s = data.exSteps?[e], s > 0 { return s }

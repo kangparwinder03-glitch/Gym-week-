@@ -273,7 +273,7 @@ struct ExercisePanel: View {
             }
 
             HStack(spacing: 10) {
-                stepper(value: Units.format(weight), label: store.unit, minus: { weight = max(0, weight - step) }, plus: { weight += step })
+                stepper(value: Units.format(weight), label: store.unit, minus: { weight = stepped(-1) }, plus: { weight = stepped(1) })
                 stepper(value: "\(reps)", label: "reps", minus: { reps = max(1, reps - 1) }, plus: { reps += 1 })
             }
             Button(action: log) { Text("Add set") }.buttonStyle(BigButtonStyle(height: 50))
@@ -527,6 +527,15 @@ struct ExercisePanel: View {
         }
         let next = n >= planned.sets ? "Next exercise" : "\(planned.name), set \(n + 1)"
         if date.dayStart == Date().dayStart { timer.start(seconds: restSeconds, next: next) }
+    }
+
+    /// Moves along the machine's real stack numbers when we know them, else by the plate step.
+    private func stepped(_ dir: Int) -> Double {
+        if let L = GearKit.ladder(planned.name, data: store.data), !L.isEmpty {
+            if dir > 0 { return L.first { $0 > weight + 0.01 } ?? L.last! }
+            return L.last { $0 < weight - 0.01 } ?? 0
+        }
+        return max(0, ((weight + Double(dir) * step) * 100).rounded() / 100)
     }
 
     /// The website's three-part stepper: − | value | +
