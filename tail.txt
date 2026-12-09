@@ -1,0 +1,120 @@
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-caveat.txt /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/OFL-cabinsketch.txt /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-cabinsketch.txt (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-cabinsketch.txt /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/OFL-bangers.txt /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-bangers.txt (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-bangers.txt /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/OFL-architectsdaughter.txt /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-architectsdaughter.txt (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-architectsdaughter.txt /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/OFL-alfaslabone.txt /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-alfaslabone.txt (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-alfaslabone.txt /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/OFL-Playfair.txt /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-Playfair.txt (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-Playfair.txt /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/OFL-Barlow.txt /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-Barlow.txt (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-Barlow.txt /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/OFL-Anton.txt /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-Anton.txt (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/OFL-Anton.txt /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/LICENSE-body-highlighter.txt /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/LICENSE-body-highlighter.txt (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/LICENSE-body-highlighter.txt /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/IBMPlexSansCondensed-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/IBMPlexSansCondensed-Regular.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/IBMPlexSansCondensed-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/IBMPlexSansCondensed-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/IBMPlexSansCondensed-Bold.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/IBMPlexSansCondensed-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/IBMPlexMono-Medium.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/IBMPlexMono-Medium.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/IBMPlexMono-Medium.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/ComicNeue-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/ComicNeue-Regular.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/ComicNeue-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/ComicNeue-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/ComicNeue-Bold.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/ComicNeue-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/Caveat-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Caveat-Bold.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Caveat-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/CabinSketch-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/CabinSketch-Bold.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/CabinSketch-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/BarlowCondensed-SemiBold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/BarlowCondensed-SemiBold.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/BarlowCondensed-SemiBold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/BarlowCondensed-ExtraBoldItalic.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/BarlowCondensed-ExtraBoldItalic.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/BarlowCondensed-ExtraBoldItalic.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/BarlowCondensed-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/BarlowCondensed-Bold.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/BarlowCondensed-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/BarlowCondensed-BlackItalic.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/BarlowCondensed-BlackItalic.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/BarlowCondensed-BlackItalic.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/Barlow-SemiBold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Barlow-SemiBold.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Barlow-SemiBold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/Barlow-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Barlow-Regular.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Barlow-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/Barlow-Medium.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Barlow-Medium.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Barlow-Medium.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/Barlow-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Barlow-Bold.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Barlow-Bold.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/Bangers-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Bangers-Regular.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Bangers-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/ArchitectsDaughter-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/ArchitectsDaughter-Regular.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/ArchitectsDaughter-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/Anton-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Anton-Regular.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/Anton-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+CpResource /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app/AlfaSlabOne-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/AlfaSlabOne-Regular.ttf (in target 'GymWeek' from project 'GymWeek')
+    cd /Users/runner/work/Gym-week-/Gym-week-/native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Resources/Fonts/AlfaSlabOne-Regular.ttf /Users/runner/work/Gym-week-/Gym-week-/native/build/Build/Products/Debug-iphonesimulator/Gym\ Week.app
+
+SwiftDriverJobDiscovery normal arm64 Compiling OnboardingView.swift, PhoneConnectivity.swift, PhotoViews.swift, PlanViews.swift, ProgressTab.swift, ProgressViews.swift, Rank.swift, RestTimer.swift, RootView.swift, SettingsTab.swift (in target 'GymWeek' from project 'GymWeek')
+
+** BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal x86_64 /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/LookExtras.swift (in target 'GymWeek' from project 'GymWeek')
+	SwiftCompile normal x86_64 Compiling\ ExerciseFold.swift,\ ExerciseLibrary.swift,\ ExerciseLogView.swift,\ Food.swift,\ FoodViews.swift,\ GymWeekApp.swift,\ HealthService.swift,\ JourneyViews.swift,\ LookExtras.swift,\ Models.swift,\ MonsterViews.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ExerciseFold.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/ExerciseLibrary.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/ExerciseLogView.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/Food.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/FoodViews.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/App/GymWeekApp.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Services/HealthService.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/JourneyViews.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/LookExtras.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Model/Models.swift /Users/runner/work/Gym-week-/Gym-week-/native/GymWeek/Views/MonsterViews.swift (in target 'GymWeek' from project 'GymWeek')
+	Building project GymWeek with scheme GymWeek and configuration Debug
+(3 failures)
