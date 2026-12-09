@@ -324,16 +324,7 @@ struct TreadmillCard: View {
                 field("Incline %", $incline, .decimalPad)
             }
             Button("Save") { save() }.buttonStyle(BigButtonStyle(height: 46))
-            Group {
-                if let w, w.min > 0 {
-                    let km = (w.kmh ?? 0) * w.min / 60
-                    Text("Logged \(Units.format(w.min)) min" + (w.kmh.map { " at \(Units.format($0)) km/h" } ?? "") + (w.inc.map { ", \(Units.format($0))% incline" } ?? "") + "."
-                         + (w.kmh != nil ? " That's \(Units.format((km * 10).rounded() / 10)) km walked." : " Add your speed to count distance."))
-                } else {
-                    Text("Add minutes, speed and incline.")
-                }
-            }
-            .font(.gw(13)).foregroundStyle(s.muted)
+            Text(summary(w)).font(.gw(13)).foregroundStyle(s.muted)
         }
         .card(tint: c)
         .onAppear {
@@ -341,6 +332,19 @@ struct TreadmillCard: View {
             primed = true
             mins = Units.format(w.min); speed = w.kmh.map { Units.format($0) } ?? ""; incline = w.inc.map { Units.format($0) } ?? ""
         }
+    }
+
+    private func summary(_ w: WalkLog?) -> String {
+        guard let w, w.min > 0 else { return "Add minutes, speed and incline." }
+        var t = "Logged \(Units.format(w.min)) min"
+        if let k = w.kmh { t += " at \(Units.format(k)) km/h" }
+        if let i = w.inc { t += ", \(Units.format(i))% incline" }
+        t += "."
+        if let k = w.kmh {
+            let km: Double = (k * w.min / 60 * 10).rounded() / 10
+            t += " That's \(Units.format(km)) km walked."
+        } else { t += " Add your speed to count distance." }
+        return t
     }
 
     private func field(_ ph: String, _ b: Binding<String>, _ kb: UIKeyboardType) -> some View {

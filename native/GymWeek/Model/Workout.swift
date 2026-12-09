@@ -45,7 +45,7 @@ enum CardioKit {
     }
 
     static let fieldLabel: [String: String] = ["min": "Time", "km": "Distance", "m": "Distance", "cal": "Calories", "lvl": "Level", "reps": "Reps", "kg": "Weight", "fl": "Floors"]
-    static func unit(_ f: String, store: Store) -> String {
+    @MainActor static func unit(_ f: String, store: Store) -> String {
         switch f { case "min": return "min"; case "km": return "km"; case "m": return "m"; case "cal": return "kcal"; case "kg": return store.unit; default: return "" }
     }
     static func get(_ c: CardioEntry, _ f: String) -> Double? {

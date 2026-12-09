@@ -375,45 +375,238 @@ struct LibraryBrowser: View {
 }
 
 struct ExerciseInfoView: View {
-    let info: LibraryExercise
+    @EnvironmentObject var store: Store
+    @Environment(\.dismiss) private var dismiss
+    @State var info: LibraryExercise
+    @State private var tab = 0
+    @State private var picked: String?
+    @State private var showGraph = false
+
     var body: some View {
+        let s = Theme.skin
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                HStack(spacing: 14) {
-                    ExerciseIcon(group: info.group, equipment: info.equipment, size: 60)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(info.name).font(.gwTitle(26)).gwTitleCase()
-                        Text("\(ExerciseLibrary.groupName(info.group)) · \(info.equipment.capitalized) · \(info.sets) × \(info.repLo)–\(info.repHi)")
-                            .font(.gw(13, .semibold)).foregroundStyle(Theme.groupColor(info.group))
+            VStack(alignment: .leading, spacing: 14) {
+                Text(info.name).font(.gwDisplay(28)).gwDayCase().modifier(Lean()).foregroundStyle(s.ink)
+                FlowLayout(spacing: 6) {
+                    ForEach(chips, id: \.self) { c in
+                        Text(c).font(.gw(12.5, .semibold)).foregroundStyle(s.muted)
+                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .background(Capsule().fill(Theme.fg.opacity(0.07)))
                     }
                 }
-                VStack(alignment: .leading, spacing: 12) {
-                    GWLabel("How to")
-                    if info.steps.isEmpty { Text("No how-to steps for this one yet.").foregroundStyle(Theme.muted) }
-                    ForEach(Array(info.steps.enumerated()), id: \.offset) { i, s in
-                        HStack(alignment: .top, spacing: 12) {
-                            Text("\(i + 1)").font(.gwButton(18)).foregroundStyle(Theme.onAccent).frame(width: 28, height: 28).background(Circle().fill(Theme.gradient))
-                            Text(s).font(.gw(16))
-                        }
-                    }
+                SegmentPills(options: ["How to", "Muscles", "Swaps", "You"], selection: $tab)
+                switch tab {
+                case 1: musclesTab
+                case 2: swapsTab
+                case 3: youTab
+                default: howTab
                 }
-                .card()
-                if !info.primary.isEmpty {
-                    VStack(alignment: .leading, spacing: 6) {
-                        GWLabel("Muscles")
-                        Text("Works: " + info.primary.map(ExerciseLibrary.muscleName).joined(separator: ", ")).font(.gw(16, .semibold))
-                        if !info.secondary.isEmpty {
-                            Text("Helpers: " + info.secondary.map(ExerciseLibrary.muscleName).joined(separator: ", ")).font(.gw(15)).foregroundStyle(Theme.muted)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .card(tint: Theme.groupColor(info.group))
-                }
+                addRow
             }
-            .padding(16)
+            .padding(18)
         }
         .gwScreen()
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .cancellationAction) { Button { dismiss() } label: { Image(systemName: "xmark") } } }
+        .sheet(isPresented: $showGraph) { NavigationStack { ScrollView { ExerciseHistory(name: info.name).padding(16) }.gwScreen().navigationTitle(info.name).navigationBarTitleDisplayMode(.inline) } }
+    }
+
+    private var chips: [String] {
+        var c = [ExerciseLibrary.groupName(info.group), HowTo.equipment(info.equipment)]
+        if info.group != "cardio" {
+            c.append("\(info.sets) × \(info.repLo)–\(info.repHi) reps")
+            c.append("rest \(Units.format((Double(info.rest) / 30).rounded() / 2)) min")
+        }
+        return c
+    }
+
+    private func h(_ t: String) -> some View { Text(t.uppercased()).font(.gwLabel(11.5)).tracking(1.4).foregroundStyle(Theme.skin.muted).padding(.top, 4) }
+
+    @ViewBuilder private var howTab: some View {
+        let s = Theme.skin
+        let fam = HowTo.family(info.name)
+        if !info.steps.isEmpty {
+            h("Steps")
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(Array(info.steps.enumerated()), id: \.offset) { i, t in
+                    HStack(alignment: .top, spacing: 8) {
+                        Text("\(i + 1).").font(.gw(16, .semibold)).foregroundStyle(s.ink).frame(width: 20, alignment: .trailing)
+                        Text(t).font(.gw(16)).foregroundStyle(s.ink)
+                    }
+                }
+            }
+        }
+        if let f = fam {
+            h("Common mistakes")
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(f.mist, id: \.self) { m in
+                    HStack(alignment: .top, spacing: 10) {
+                        Text("✕").font(.gw(15, .bold)).foregroundStyle(Color(hex: 0xe5484d))
+                        Text(m).font(.gw(15.5)).foregroundStyle(s.ink)
+                    }
+                }
+            }
+            h("Breathing and tempo")
+            Text(f.breath).font(.gw(16)).foregroundStyle(s.ink)
+        }
+        Text("Set the machine or bench to fit your body, start light, and stop if anything hurts.").font(.gw(13.5)).foregroundStyle(s.muted)
+    }
+
+    @ViewBuilder private var musclesTab: some View {
+        let s = Theme.skin
+        let main = Set(info.primary), help = Set(info.secondary)
+        let fill = { (back: Bool) -> (String) -> Color? in { slug in
+            let ms = BodyArt.muscles(slug, back: back)
+            if ms.isEmpty { return nil }
+            if ms.contains(where: { main.contains($0) }) { return Color(hex: 0xe23b3b) }
+            if ms.contains(where: { help.contains($0) }) { return Color(hex: 0x2f6bff) }
+            return Color(hex: 0x3b4252)
+        } }
+        VStack(spacing: 8) {
+            HStack(spacing: 10) {
+                VStack(spacing: 4) { BodyFigure(back: false, fill: fill(false), picked: $picked); Text("FRONT").font(.gwLabel(11)).foregroundStyle(s.muted) }
+                VStack(spacing: 4) { BodyFigure(back: true, fill: fill(true), picked: $picked); Text("BACK").font(.gwLabel(11)).foregroundStyle(s.muted) }
+            }
+            .frame(height: 300)
+            .padding(10)
+            .background(RoundedRectangle(cornerRadius: 14).fill(Theme.fg.opacity(0.03)))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(s.line))
+            Text(picked.map { BodyArt.regionName[$0] ?? $0 } ?? "Tap a muscle to see its name").font(.gw(13.5)).foregroundStyle(s.muted)
+            if !info.primary.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) { Circle().fill(Color(hex: 0xe23b3b)).frame(width: 9, height: 9); (Text("Works: ").bold() + Text(info.primary.map(ExerciseLibrary.muscleName).joined(separator: ", "))) }
+                    if !info.secondary.isEmpty {
+                        HStack(spacing: 6) { Circle().fill(Color(hex: 0x2f6bff)).frame(width: 9, height: 9); (Text("Helps: ").bold() + Text(info.secondary.map(ExerciseLibrary.muscleName).joined(separator: ", "))) }
+                    }
+                }
+                .font(.gw(14.5)).foregroundStyle(s.ink)
+            }
+        }
+    }
+
+    @ViewBuilder private var swapsTab: some View {
+        let s = Theme.skin
+        let alts = HowTo.alternatives(info)
+        let mine = Set(store.data.plan.flatMap { $0.exercises.map(\.name) })
+        if alts.isEmpty {
+            Text("No close swaps in the library for this one.").font(.gw(15)).foregroundStyle(s.muted)
+        } else {
+            Text("Same muscles, different kit. Handy when the machine's taken.").font(.gw(14.5)).foregroundStyle(s.muted)
+            VStack(spacing: 0) {
+                ForEach(alts) { a in
+                    Button { withAnimation { info = a; tab = 0 } } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(a.name).font(.gw(15.5, .bold)).foregroundStyle(s.ink)
+                                Text(HowTo.equipment(a.equipment) + (mine.contains(a.name) ? " · in your plan" : "") + (a.equipment == "machine" || a.equipment == "cable" ? " · easier to learn" : ""))
+                                    .font(.gw(12.5)).foregroundStyle(s.muted)
+                            }
+                            Spacer()
+                            Text("›").font(.gw(20)).foregroundStyle(s.muted)
+                        }
+                        .padding(.vertical, 10)
+                        .overlay(alignment: .bottom) { Rectangle().fill(s.line).frame(height: 1) }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var youTab: some View {
+        let s = Theme.skin
+        let hist = store.data.sessions.filter { $0.exercises.contains { $0.name == info.name && !$0.sets.isEmpty } }.sorted { $0.day > $1.day }
+        let all = hist.flatMap { $0.exercises.filter { $0.name == info.name }.flatMap(\.sets) }
+        let pb = all.map(\.kg).max()
+        let est = all.filter { $0.kg > 0 && $0.reps > 0 && $0.reps <= 12 }.map { $0.reps == 1 ? $0.kg : $0.kg * (1 + Double($0.reps) / 30) }.max()
+        if hist.isEmpty {
+            Text("You haven't logged \(info.name) yet. Once you do, your PB, recent sets and estimated max show up here.").font(.gw(15)).foregroundStyle(s.muted)
+        } else {
+            HStack(spacing: 8) {
+                kv(pb.map { store.show($0) } ?? "–", "PB \(store.unit)")
+                kv(est.map { "\(Int(Units.display($0, unit: store.unit).rounded()))" } ?? "–", "est. max")
+                kv("\(hist.count)", "sessions")
+            }
+            h("Recent sessions")
+            VStack(spacing: 0) {
+                ForEach(hist.prefix(6)) { ses in
+                    let sets = ses.exercises.filter { $0.name == info.name }.flatMap(\.sets)
+                    let top = sets.max { ($0.kg, $0.reps) < ($1.kg, $1.reps) }
+                    HStack {
+                        Text(ses.day.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated))).font(.gw(14.5)).foregroundStyle(s.ink)
+                        Spacer()
+                        (Text(top.map { "\(store.show($0.kg)) \(store.unit) × \($0.reps)" } ?? "").bold() + Text(" · \(sets.count) set\(sets.count == 1 ? "" : "s")").foregroundColor(s.muted)).font(.gw(14))
+                    }
+                    .padding(.vertical, 6)
+                }
+            }
+            Button("Open strength graph") { showGraph = true }.font(.gw(14.5, .semibold)).foregroundStyle(s.ink).underline()
+        }
+    }
+
+    private func kv(_ v: String, _ l: String) -> some View {
+        VStack(spacing: 3) {
+            Text(v).font(.gwNumber(24)).foregroundStyle(Theme.skin.ink)
+            Text(l.uppercased()).font(.gwLabel(10)).foregroundStyle(Theme.skin.muted)
+        }
+        .frame(maxWidth: .infinity, minHeight: 64).well(radius: 12)
+    }
+
+    @ViewBuilder private var addRow: some View {
+        let s = Theme.skin
+        let workouts = DayMenu.workouts(store.data.plan)
+        if !workouts.isEmpty {
+            Divider().overlay(s.line).padding(.top, 6)
+            FlowLayout(spacing: 6) {
+                Text("Add to").font(.gw(13.5)).foregroundStyle(s.muted).padding(.vertical, 7)
+                ForEach(workouts) { w in
+                    let has = w.exercises.contains { $0.name == info.name }
+                    Button((has ? "✓ " : "+ ") + w.title) { add(to: w.title) }
+                        .font(.gw(13.5, .semibold)).foregroundStyle(s.ink)
+                        .padding(.horizontal, 12).padding(.vertical, 7)
+                        .overlay(Capsule().stroke(s.line))
+                        .disabled(has)
+                }
+            }
+        }
+    }
+
+    private func add(to title: String) {
+        for d in store.data.plan where d.title == title && !d.isRest && !d.exercises.contains(where: { $0.name == info.name }) {
+            var x = d
+            x.exercises.append(PlannedExercise(name: info.name, sets: info.sets, repLo: info.repLo, repHi: info.repHi))
+            store.updatePlanDay(x)
+        }
+        store.toast = "\(info.name) added to \(title)"
+    }
+}
+
+/// How-to texts from the website: common mistakes and breathing for each kind of movement.
+enum HowTo {
+    struct Fam: Decodable { let go: String; let back: String; let mist: [String]; let breath: String }
+    private struct File: Decodable { let fam: [String: Fam]; let ex: [String: String] }
+    private static let file: File? = {
+        guard let u = Bundle.main.url(forResource: "howto", withExtension: "json"), let d = try? Data(contentsOf: u) else { return nil }
+        return try? JSONDecoder().decode(File.self, from: d)
+    }()
+    static func family(_ name: String) -> Fam? {
+        guard let f = file else { return nil }
+        if CardioKit.isCardio(name) { return f.fam["cardio"] }
+        return f.fam[f.ex[name] ?? "press"]
+    }
+    static func equipment(_ e: String) -> String {
+        ["machine": "Machine", "cable": "Cable", "barbell": "Barbell", "smith": "Smith machine", "dumbbell": "Dumbbells", "bodyweight": "Bodyweight", "other": "Other kit", "cardio": "Cardio machine", "hyrox": "Hyrox"][e] ?? e.capitalized
+    }
+    /// Same muscles, different kit (the website's scoring).
+    static func alternatives(_ x: LibraryExercise) -> [LibraryExercise] {
+        let main = Set(x.primary)
+        let scored: [(Int, LibraryExercise)] = ExerciseLibrary.shared.all.compactMap { r in
+            guard r.name != x.name, r.group != "cardio", r.group == x.group || r.primary.contains(where: { main.contains($0) }) else { return nil }
+            let ov = r.primary.filter { main.contains($0) }.count
+            let sc = ov * 3 + (r.group == x.group ? 2 : 0) + (r.equipment != x.equipment ? 1 : 0)
+            return sc >= 3 ? (sc, r) : nil
+        }
+        return scored.sorted { $0.0 != $1.0 ? $0.0 > $1.0 : $0.1.name < $1.1.name }.prefix(8).map(\.1)
     }
 }
